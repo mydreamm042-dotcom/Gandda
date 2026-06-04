@@ -93,6 +93,42 @@ input:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(200,150
 input::placeholder{color:var(--i3);}
 select option{background:#2A1F0E;}
 
+/* ── 멀티스텝 폼 ── */
+.step-indicator{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:2rem;}
+.step-dot{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;}
+.step-dot-circle{width:32px;height:32px;border-radius:50%;border:1px solid rgba(200,150,12,.3);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--i3);background:rgba(26,18,8,.6);transition:all .35s;}
+.step-dot.active .step-dot-circle{border-color:var(--g2);color:var(--g2);background:rgba(200,150,12,.15);box-shadow:0 0 10px rgba(200,150,12,.25);}
+.step-dot.done .step-dot-circle{border-color:var(--g);background:rgba(200,150,12,.22);color:var(--g3);}
+.step-dot-label{font-size:10px;color:var(--i3);letter-spacing:1px;white-space:nowrap;}
+.step-dot.active .step-dot-label{color:var(--g2);}
+.step-connector{width:48px;height:1px;background:rgba(200,150,12,.2);margin:0 4px;margin-bottom:18px;transition:background .35s;}
+.step-connector.done{background:rgba(200,150,12,.55);}
+
+.form-step{display:none;}
+.form-step.active{display:block;animation:stepIn .4s ease;}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+
+.step-nav{display:flex;gap:10px;margin-top:1.5rem;}
+.step-nav .nav-prev{flex:0 0 auto;padding:1rem 1.4rem;background:transparent;border:1px solid rgba(200,150,12,.25);border-radius:4px;font-family:'Nanum Myeongjo',serif;font-size:14px;color:var(--i3);cursor:pointer;letter-spacing:2px;transition:border-color .2s,color .2s;}
+.step-nav .nav-prev:hover{border-color:var(--g);color:var(--g2);}
+.step-nav .nav-next{flex:1;padding:1.1rem;background:transparent;border:1px solid var(--g);border-radius:4px;font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:var(--g2);letter-spacing:4px;cursor:pointer;position:relative;overflow:hidden;transition:color .35s;}
+.step-nav .nav-next::before{content:'';position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:0;}
+.step-nav .nav-next:hover::before{transform:scaleX(1);}
+.step-nav .nav-next:hover{color:var(--s2);}
+.step-nav .nav-next span{position:relative;z-index:1;}
+
+/* 라디오 버튼 그룹 */
+.radio-group{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-btn{flex:1;min-width:80px;padding:.85rem .5rem;background:rgba(26,18,8,.6);border:1px solid rgba(200,150,12,.25);border-radius:4px;font-family:'Nanum Myeongjo',serif;font-size:14px;color:var(--i2);text-align:center;cursor:pointer;transition:all .2s;letter-spacing:1px;user-select:none;}
+.radio-btn:hover{border-color:var(--g2);color:var(--g2);}
+.radio-btn.selected{background:rgba(200,150,12,.18);border-color:var(--g2);color:var(--g2);}
+
+/* 스텝3 확인 카드 */
+.confirm-table{display:flex;flex-direction:column;gap:12px;margin:1.4rem 0;}
+.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;background:rgba(26,18,8,.45);border:1px solid rgba(200,150,12,.18);border-radius:4px;}
+.confirm-key{font-size:12px;color:var(--i3);letter-spacing:2px;}
+.confirm-val{font-size:15px;color:var(--g3);letter-spacing:1px;}
+
 /* ── CTA 버튼 ── */
 .cta-btn{width:100%;padding:1.15rem;margin-top:1.5rem;background:transparent;border:1px solid var(--g);border-radius:4px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--g2);letter-spacing:5px;cursor:pointer;position:relative;overflow:hidden;transition:color .35s;}
 .cta-btn::before{content:'';position:absolute;inset:0;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:0;}
@@ -288,47 +324,117 @@ select option{background:#2A1F0E;}
     </div>
   </div>
 
-  <!-- 입력폼 -->
-  <div class="form-card reveal">
-    <div class="form-head">
-      <div class="form-head-title">생년월일 입력</div>
-      <div class="form-head-sub">황금돼지의 기운과 당신의 사주를 대조합니다</div>
-    </div>
-    <div class="form-grid">
-      <div class="fg"><label>출생 연도</label><input type="number" id="year" placeholder="예: 1990" min="1900" max="2024"></div>
-      <div class="fg">
-        <label>출생 월</label>
-        <select id="month">
-          <option value="">월 선택</option>
-          <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
-          <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
-          <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
-          <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
-        </select>
+  <!-- 입력폼 (멀티스텝) -->
+  <div class="form-card reveal" id="form-card">
+
+    <!-- 진행 표시 -->
+    <div class="step-indicator">
+      <div class="step-dot active" id="sd1">
+        <div class="step-dot-circle">1</div>
+        <div class="step-dot-label">기본 정보</div>
       </div>
-      <div class="fg"><label>출생 일</label><input type="number" id="day" placeholder="예: 15" min="1" max="31"></div>
-      <div class="fg">
-        <label>출생 시간</label>
-        <select id="hour">
-          <option value="">시간 선택</option>
-          <option value="0">자시 (23~01시)</option><option value="1">축시 (01~03시)</option>
-          <option value="2">인시 (03~05시)</option><option value="3">묘시 (05~07시)</option>
-          <option value="4">진시 (07~09시)</option><option value="5">사시 (09~11시)</option>
-          <option value="6">오시 (11~13시)</option><option value="7">미시 (13~15시)</option>
-          <option value="8">신시 (15~17시)</option><option value="9">유시 (17~19시)</option>
-          <option value="10">술시 (19~21시)</option><option value="11">해시 (21~23시)</option>
-        </select>
+      <div class="step-connector" id="sc1"></div>
+      <div class="step-dot" id="sd2">
+        <div class="step-dot-circle">2</div>
+        <div class="step-dot-label">연애 정보</div>
       </div>
-      <div class="fg full">
-        <label>성별</label>
-        <select id="gender">
-          <option value="">성별 선택</option>
-          <option value="m">남성</option>
-          <option value="f">여성</option>
-        </select>
+      <div class="step-connector" id="sc2"></div>
+      <div class="step-dot" id="sd3">
+        <div class="step-dot-circle">3</div>
+        <div class="step-dot-label">확인</div>
       </div>
     </div>
-    <button class="cta-btn" onclick="readFortune()"><span>사주 풀이 열람하기</span></button>
+
+    <!-- STEP 1 -->
+    <div class="form-step active" id="step1">
+      <div class="form-head">
+        <div class="form-head-title">성함과 생년월일을</div>
+        <div class="form-head-sub">황금돼지의 기운과 당신의 사주를 대조합니다</div>
+      </div>
+      <div class="form-grid">
+        <div class="fg full"><label>성함</label><input type="text" id="uname" placeholder="이름을 입력하세요" autocomplete="off"></div>
+        <div class="fg"><label>출생 연도</label><input type="number" id="year" placeholder="예: 1990" min="1900" max="2025"></div>
+        <div class="fg">
+          <label>출생 월</label>
+          <select id="month">
+            <option value="">월 선택</option>
+            <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+            <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+            <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
+            <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+          </select>
+        </div>
+        <div class="fg"><label>출생 일</label><input type="number" id="day" placeholder="예: 15" min="1" max="31"></div>
+        <div class="fg">
+          <label>출생 시간</label>
+          <select id="hour">
+            <option value="">시간 선택</option>
+            <option value="-1">시간 모름</option>
+            <option value="0">자시 (23~01시)</option><option value="1">축시 (01~03시)</option>
+            <option value="2">인시 (03~05시)</option><option value="3">묘시 (05~07시)</option>
+            <option value="4">진시 (07~09시)</option><option value="5">사시 (09~11시)</option>
+            <option value="6">오시 (11~13시)</option><option value="7">미시 (13~15시)</option>
+            <option value="8">신시 (15~17시)</option><option value="9">유시 (17~19시)</option>
+            <option value="10">술시 (19~21시)</option><option value="11">해시 (21~23시)</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label>성별</label>
+          <div class="radio-group" id="gender-group">
+            <div class="radio-btn" data-val="m" onclick="selectRadio('gender-group',this)">남성</div>
+            <div class="radio-btn" data-val="f" onclick="selectRadio('gender-group',this)">여성</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-next" style="flex:1" onclick="goStep(2)"><span>다음으로 →</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step" id="step2">
+      <div class="form-head">
+        <div class="form-head-title">현재 연애 상태는</div>
+        <div class="form-head-sub">인연운과 결혼운 풀이에 활용됩니다</div>
+      </div>
+      <div class="form-grid">
+        <div class="fg full">
+          <label>연애 상태</label>
+          <div class="radio-group" id="rel-group">
+            <div class="radio-btn" data-val="solo" onclick="selectRadio('rel-group',this)">솔로</div>
+            <div class="radio-btn" data-val="dating" onclick="selectRadio('rel-group',this)">연애 중</div>
+            <div class="radio-btn" data-val="married" onclick="selectRadio('rel-group',this)">기혼</div>
+          </div>
+        </div>
+        <div class="fg full" id="rel-duration-wrap" style="display:none;">
+          <label>교제 기간</label>
+          <select id="rel-duration">
+            <option value="">선택</option>
+            <option value="short">6개월 미만</option>
+            <option value="mid">6개월~2년</option>
+            <option value="long">2년 이상</option>
+          </select>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="nav-prev" onclick="goStep(1)">← 이전</button>
+        <button class="nav-next" onclick="goStep(3)"><span>다음으로 →</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 3 확인 -->
+    <div class="form-step" id="step3">
+      <div class="form-head">
+        <div class="form-head-title">입력 정보 확인</div>
+        <div class="form-head-sub">황금돼지가 사주를 펼칩니다</div>
+      </div>
+      <div class="confirm-table" id="confirm-table"></div>
+      <div class="step-nav">
+        <button class="nav-prev" onclick="goStep(2)">← 이전</button>
+        <button class="nav-next" onclick="readFortune()"><span>사주 풀이 열람하기</span></button>
+      </div>
+    </div>
+
   </div>
 
   <!-- 결과 -->
@@ -793,15 +899,94 @@ function hash(str) { let h=0; for(let i=0;i<str.length;i++) h=(h*31+str.charCode
 function stars(n) { const f=Math.round(n/20); return '★'.repeat(Math.max(0,Math.min(5,f)))+'☆'.repeat(5-Math.max(0,Math.min(5,f))); }
 function pick(arr, h, shift) { return arr[((h>>shift)>>>0)%arr.length]; }
 
+/* ── 멀티스텝 폼 ── */
+let currentStep = 1;
+
+function selectRadio(groupId, el) {
+  document.querySelectorAll('#'+groupId+' .radio-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  if (groupId === 'rel-group') {
+    const dur = document.getElementById('rel-duration-wrap');
+    dur.style.display = el.dataset.val === 'dating' ? 'flex' : 'none';
+  }
+}
+
+function getRadioVal(groupId) {
+  const sel = document.querySelector('#'+groupId+' .radio-btn.selected');
+  return sel ? sel.dataset.val : '';
+}
+
+function goStep(n) {
+  if (n > currentStep) {
+    if (currentStep === 1) {
+      const yr = document.getElementById('year').value;
+      const mo = document.getElementById('month').value;
+      const dy = document.getElementById('day').value;
+      const hr = document.getElementById('hour').value;
+      const gn = getRadioVal('gender-group');
+      if (!yr || !mo || !dy || hr === '' || !gn) {
+        alert('1단계: 모든 항목을 입력하여 주십시오.'); return;
+      }
+    }
+    if (currentStep === 2 && n === 3) {
+      const relV = getRadioVal('rel-group');
+      if (!relV) { alert('연애 상태를 선택하여 주십시오.'); return; }
+      buildConfirm();
+    }
+  }
+  document.getElementById('step'+currentStep).classList.remove('active');
+  document.getElementById('sd'+currentStep).classList.remove('active');
+  document.getElementById('sd'+currentStep).classList.add('done');
+  if (n > currentStep && currentStep <= 2) {
+    document.getElementById('sc'+currentStep).classList.add('done');
+  }
+  currentStep = n;
+  document.getElementById('step'+currentStep).classList.add('active');
+  document.getElementById('sd'+currentStep).classList.add('active');
+  document.getElementById('sd'+currentStep).classList.remove('done');
+  if (n < 3) {
+    for (let i = n; i <= 2; i++) {
+      document.getElementById('sd'+(i+1)).classList.remove('done');
+      document.getElementById('sc'+i).classList.remove('done');
+    }
+  }
+  document.getElementById('form-card').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function buildConfirm() {
+  const HOUR_NAMES = ['자시(23~01시)','축시(01~03시)','인시(03~05시)','묘시(05~07시)','진시(07~09시)','사시(09~11시)','오시(11~13시)','미시(13~15시)','신시(15~17시)','유시(17~19시)','술시(19~21시)','해시(21~23시)'];
+  const REL_LABEL = {solo:'솔로', dating:'연애 중', married:'기혼'};
+  const DUR_LABEL = {short:'6개월 미만', mid:'6개월~2년', long:'2년 이상', '':''};
+  const yr = document.getElementById('year').value;
+  const mo = document.getElementById('month').value;
+  const dy = document.getElementById('day').value;
+  const hrV = document.getElementById('hour').value;
+  const hrLabel = hrV === '-1' ? '시간 모름' : HOUR_NAMES[parseInt(hrV)];
+  const nm = document.getElementById('uname').value || '미입력';
+  const gn = getRadioVal('gender-group') === 'm' ? '남성' : '여성';
+  const rel = getRadioVal('rel-group');
+  const dur = document.getElementById('rel-duration').value;
+  const durTxt = dur ? ` · ${DUR_LABEL[dur]||dur}` : '';
+  document.getElementById('confirm-table').innerHTML = [
+    ['성함', nm],
+    ['생년월일', `${yr}년 ${mo}월 ${dy}일`],
+    ['출생 시간', hrLabel],
+    ['성별', gn],
+    ['연애 상태', (REL_LABEL[rel]||rel) + durTxt],
+  ].map(([k,v]) => `<div class="confirm-row"><span class="confirm-key">${k}</span><span class="confirm-val">${v}</span></div>`).join('');
+}
+
 /* ── 메인 함수 ── */
 function readFortune() {
   const year   = parseInt(document.getElementById('year').value);
   const monthV = document.getElementById('month').value;
   const day    = parseInt(document.getElementById('day').value);
-  const hourV  = document.getElementById('hour').value;
-  const gender = document.getElementById('gender').value;
+  let   hourV  = document.getElementById('hour').value;
+  const gender = getRadioVal('gender-group');
 
-  if (!year || !monthV || !day || hourV === '' || !gender) {
+  if (hourV === '-1') hourV = '6'; // 시간 모름 → 오시(낮) 기본값
+
+  if (!year || !monthV || !day || !gender) {
     alert('모든 항목을 입력하여 주십시오.');
     return;
   }
