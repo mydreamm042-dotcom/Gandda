@@ -155,13 +155,27 @@ select option{background:#2A1F0E;}
 
 /* ── 오행 바 ── */
 .five-section{margin-bottom:1.75rem;}
-.five-title{font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:12px;opacity:.85;}
-.five-bars{display:flex;flex-direction:column;gap:10px;}
-.five-bar-row{display:flex;align-items:center;gap:12px;}
-.five-bar-label{font-size:13px;color:var(--i2);width:58px;flex-shrink:0;letter-spacing:1px;}
-.five-bar-track{flex:1;height:8px;background:rgba(200,150,12,.12);border-radius:4px;overflow:hidden;}
-.five-bar-fill{height:100%;border-radius:4px;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
-.five-bar-val{font-size:12px;color:var(--i3);width:28px;text-align:right;}
+.five-title{font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:14px;opacity:.85;}
+
+/* 오행 다이어그램 (오각형 배치) */
+.five-diagram-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:1.4rem;}
+.five-pentagon{position:relative;width:220px;height:220px;margin:0 auto;}
+.five-penta-svg{position:absolute;top:0;left:0;width:100%;height:100%;}
+.five-node{position:absolute;width:48px;height:48px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:2px solid;}
+.five-node-char{font-size:18px;font-weight:900;line-height:1;}
+.five-node-cnt{font-size:10px;margin-top:1px;opacity:.85;}
+
+/* 오행 컬럼 바 차트 */
+.five-bar-chart{display:flex;align-items:flex-end;gap:8px;height:80px;padding:0 4px;border-bottom:1px solid rgba(200,150,12,.2);margin-bottom:.5rem;}
+.five-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:3px;}
+.five-col-bar{width:100%;border-radius:3px 3px 0 0;transition:height 1.4s cubic-bezier(.4,0,.2,1);}
+.five-col-cnt{font-size:11px;color:var(--i3);font-weight:700;}
+.five-col-label{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.five-col-label-ko{font-size:11px;color:var(--i2);}
+.five-bar-labels{display:flex;gap:8px;padding:4px 4px 0;}
+.five-bar-label-item{flex:1;text-align:center;}
+.five-bar-label-ko{font-size:11px;color:var(--i2);}
+.five-bar-label-hanja{font-size:10px;color:var(--i3);opacity:.7;}
 
 /* ── 점수 ── */
 .score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.75rem;}
@@ -257,14 +271,14 @@ select option{background:#2A1F0E;}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(200,150,12,.18);}
 
 /* ── 대운표 ── */
-.daewoon-timeline{display:flex;gap:0;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:thin;scrollbar-color:rgba(200,150,12,.3) transparent;margin:1.2rem 0 1.6rem;}
-.daewoon-item{flex:0 0 auto;min-width:76px;text-align:center;border-right:1px solid rgba(200,150,12,.15);padding:.9rem .4rem .7rem;}
-.daewoon-item:last-child{border-right:none;}
-.daewoon-age{font-size:10px;color:var(--g);letter-spacing:1px;margin-bottom:7px;}
-.daewoon-cg{font-size:20px;font-weight:800;color:var(--g3);line-height:1;}
-.daewoon-jj{font-size:18px;font-weight:800;color:var(--i2);margin-top:4px;}
-.daewoon-name{font-size:11px;color:var(--i3);margin-top:5px;letter-spacing:.5px;}
-.daewoon-item.current{background:rgba(200,150,12,.12);border-radius:4px;border-right-color:transparent;}
+.daewoon-table-wrap{overflow-x:auto;margin:1.2rem 0 1.6rem;-webkit-overflow-scrolling:touch;}
+.daewoon-table{width:100%;border-collapse:collapse;min-width:460px;}
+.daewoon-table th,.daewoon-table td{border:1px solid rgba(200,150,12,.18);padding:.55rem .4rem;text-align:center;font-size:13px;}
+.daewoon-table thead th{background:rgba(200,150,12,.12);color:var(--g);font-size:11px;letter-spacing:2px;font-weight:700;}
+.daewoon-table tbody tr:nth-child(1) td{color:var(--g3);font-weight:700;font-size:14px;}
+.daewoon-table tbody tr:nth-child(2) td{color:var(--i2);font-size:13px;}
+.daewoon-table tbody tr:nth-child(3) td{color:var(--i3);font-size:12px;}
+.daewoon-table td.current-col{background:rgba(200,150,12,.14);}
 
 /* ── 신강/신약 ── */
 .singang-wrap{margin:1.4rem 0 .6rem;}
@@ -543,7 +557,16 @@ body.has-results{padding-bottom:64px;}
       <!-- 오행 분포 -->
       <div class="five-section reveal">
         <div class="five-title">오행 분포</div>
-        <div class="five-bars" id="five-bars"></div>
+        <div class="five-diagram-wrap">
+          <div class="five-pentagon" id="five-pentagon">
+            <svg class="five-penta-svg" id="five-penta-lines" viewBox="0 0 220 220"></svg>
+          </div>
+          <!-- 컬럼 바 차트 -->
+          <div style="width:100%;">
+            <div class="five-bar-chart" id="five-bar-chart"></div>
+            <div class="five-bar-labels" id="five-bar-labels"></div>
+          </div>
+        </div>
       </div>
 
       <!-- 점수 -->
@@ -657,7 +680,9 @@ body.has-results{padding-bottom:64px;}
         <div class="wealth-period" id="wealth-period"></div>
         <div class="divider">대운표 — 10년 단위 운세 흐름</div>
         <div class="pig-line" id="daewoon-intro" style="font-size:16px;margin-bottom:.8rem;"></div>
-        <div class="daewoon-timeline" id="daewoon-timeline"></div>
+        <div class="daewoon-table-wrap">
+          <table class="daewoon-table" id="daewoon-timeline"></table>
+        </div>
         <div class="fortune-tile" id="tile-warn">
           <div class="ft-title">반드시 피해야 할 것</div>
           <div class="ft-body" id="fc-warn"></div>
@@ -1133,6 +1158,93 @@ const CRISIS_BY_CG = {
 };
 
 /* ══ 렌더 함수 ══ */
+/* ══ 오행 다이어그램 렌더 ══ */
+function renderFiveDiagram(fiveCnt) {
+  // 오각형 꼭짓점 위치 (목=상단, 시계방향: 목화토금수)
+  // 사주에서 전통 순서대로: 목(상단) → 화(오른쪽 위) → 토(오른쪽 아래) → 금(왼쪽 아래) → 수(왼쪽 위)
+  // 오행 인덱스: 0=목(木) 1=화(火) 2=토(土) 3=금(金) 4=수(水)
+  const cx = 110, cy = 108, r = 78;
+  const angles = [-90, -90+72, -90+144, -90+216, -90+288]; // 목부터 시계방향
+  const order = [0,1,2,3,4]; // 목화토금수
+  const pts = order.map((_, i) => ({
+    x: cx + r * Math.cos(angles[i] * Math.PI / 180),
+    y: cy + r * Math.sin(angles[i] * Math.PI / 180),
+    fi: order[i]
+  }));
+
+  // SVG 라인 (상생: 목→화→토→금→수→목, 상극: 목극토, 화극금, 토극수, 금극목, 수극화)
+  const svg = document.getElementById('five-penta-lines');
+  const W = 220, H = 220;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  // 상생 화살표 (연결선)
+  let svgHTML = '<defs><marker id="arr-g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(100,180,100,.6)"/></marker><marker id="arr-r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(180,80,80,.5)"/></marker></defs>';
+
+  // 상생 순서: 0→1→2→3→4→0 (목화토금수목)
+  const genOrder = [0,1,2,3,4];
+  for (let i = 0; i < 5; i++) {
+    const a = pts[genOrder[i]], b = pts[genOrder[(i+1)%5]];
+    const dx = b.x-a.x, dy = b.y-a.y, len = Math.sqrt(dx*dx+dy*dy);
+    const nx = dx/len, ny = dy/len, pad = 27;
+    svgHTML += `<line x1="${a.x+nx*pad}" y1="${a.y+ny*pad}" x2="${b.x-nx*pad}" y2="${b.y-ny*pad}" stroke="rgba(100,180,100,.45)" stroke-width="1.5" marker-end="url(#arr-g)"/>`;
+  }
+  // 상극: 목극토(0→2), 화극금(1→3), 토극수(2→4), 금극목(3→0), 수극화(4→1)
+  const克 = [[0,2],[1,3],[2,4],[3,0],[4,1]];
+  克.forEach(([ai, bi]) => {
+    const a = pts[ai], b = pts[bi];
+    const dx = b.x-a.x, dy = b.y-a.y, len = Math.sqrt(dx*dx+dy*dy);
+    const nx = dx/len, ny = dy/len, pad = 27;
+    svgHTML += `<line x1="${a.x+nx*pad}" y1="${a.y+ny*pad}" x2="${b.x-nx*pad}" y2="${b.y-ny*pad}" stroke="rgba(180,80,80,.4)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>`;
+  });
+  svg.innerHTML = svgHTML;
+
+  // 노드 배치
+  const pentagon = document.getElementById('five-pentagon');
+  pentagon.querySelectorAll('.five-node').forEach(n => n.remove());
+  const nodeColors = [
+    {bg:'rgba(60,140,60,.2)',border:'rgba(100,180,100,.7)',text:'#7BC86B'},
+    {bg:'rgba(180,40,40,.15)',border:'rgba(200,80,80,.6)',text:'#E88080'},
+    {bg:'rgba(180,140,20,.15)',border:'rgba(200,160,30,.6)',text:'#D4A820'},
+    {bg:'rgba(180,150,50,.15)',border:'rgba(200,160,50,.55)',text:'#C8A040'},
+    {bg:'rgba(30,80,160,.15)',border:'rgba(60,120,200,.6)',text:'#88AADD'},
+  ];
+  pts.forEach((p, i) => {
+    const fi = p.fi;
+    const nc = nodeColors[fi];
+    const node = document.createElement('div');
+    node.className = 'five-node';
+    node.style.cssText = `left:${p.x}px;top:${p.y}px;background:${nc.bg};border-color:${nc.border};`;
+    node.innerHTML = `<span class="five-node-char" style="color:${nc.text}">${FIVE[fi]}</span><span class="five-node-cnt" style="color:${nc.text}">${fiveCnt[fi]}개</span>`;
+    pentagon.appendChild(node);
+  });
+
+  // 컬럼 바 차트
+  const maxCnt = Math.max(...fiveCnt, 1);
+  const BAR_MAX_H = 68;
+  const chartEl = document.getElementById('five-bar-chart');
+  const labelsEl = document.getElementById('five-bar-labels');
+  chartEl.innerHTML = fiveCnt.map((cnt, i) => {
+    const nc = nodeColors[i];
+    return `<div class="five-col">
+      <div class="five-col-cnt" style="color:${nc.text}">${cnt}</div>
+      <div class="five-col-bar" id="fcb${i}" style="height:0px;background:${nc.bg};border:1px solid ${nc.border};min-height:4px;"></div>
+    </div>`;
+  }).join('');
+  labelsEl.innerHTML = fiveCnt.map((_, i) => {
+    const nc = nodeColors[i];
+    return `<div class="five-bar-label-item">
+      <div class="five-bar-label-ko" style="color:${nc.text}">${FIVE_KO[i]}</div>
+      <div class="five-bar-label-hanja">${FIVE[i]}</div>
+    </div>`;
+  }).join('');
+  setTimeout(() => {
+    fiveCnt.forEach((cnt, i) => {
+      const h = maxCnt > 0 ? Math.max(4, Math.round(cnt/maxCnt*BAR_MAX_H)) : 4;
+      document.getElementById('fcb'+i).style.height = h + 'px';
+    });
+  }, 250);
+}
+
 function renderSingang(pillars, fiveCnt) {
   const ratio = calcSingang(pillars, fiveCnt);
   setTimeout(() => {
@@ -1257,15 +1369,45 @@ function renderDaewoon(pillars, gender, year) {
   const currentYear = 2026;
   document.getElementById('daewoon-intro').textContent =
     `${startAge}세부터 10년 단위로 대운이 바뀝니다. 지금 어느 대운에 있는지 확인하십시오.`;
-  document.getElementById('daewoon-timeline').innerHTML = periods.map(p => {
-    const endYear = year + p.age + 10;
-    const isCurrent = currentYear >= (year + p.age) && currentYear < endYear;
-    return `<div class="daewoon-item${isCurrent?' current':''}">
-      <div class="daewoon-age">${p.age}세~</div>
-      <div class="daewoon-cg">${CG_NAME[p.cg]}(${CG_SHORT[p.cg]})</div>
-      <div class="daewoon-jj">${JJ_NAME[p.jj]}(${JJ_SHORT[p.jj]})</div>
-    </div>`;
-  }).join('');
+
+  const uname = (document.getElementById('uname') && document.getElementById('uname').value) || '나';
+
+  // 각 대운의 시작 연도 계산
+  const dPeriods = periods.map(p => {
+    const startYr = year + p.age;
+    const endYr   = startYr + 10;
+    const isCurrent = currentYear >= startYr && currentYear < endYr;
+    return { ...p, startYr, isCurrent };
+  });
+
+  const ccls = (p) => p.isCurrent ? ' class="current-col"' : '';
+
+  const table = document.getElementById('daewoon-timeline');
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th style="width:52px">구분</th>
+        ${dPeriods.map(p => `<th${ccls(p)}>${p.isCurrent?'▶ 현재':''}</th>`).join('')}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--g);font-size:11px;letter-spacing:1px;">년도</td>
+        ${dPeriods.map(p => `<td${ccls(p)}>${p.startYr}</td>`).join('')}
+      </tr>
+      <tr>
+        <td style="color:var(--g);font-size:11px;letter-spacing:1px;">나이</td>
+        ${dPeriods.map(p => `<td${ccls(p)}>${p.age}세</td>`).join('')}
+      </tr>
+      <tr>
+        <td style="color:var(--g);font-size:11px;letter-spacing:1px;">천간</td>
+        ${dPeriods.map(p => `<td${ccls(p)}>${CG_NAME[p.cg]}(${CG_SHORT[p.cg]})</td>`).join('')}
+      </tr>
+      <tr>
+        <td style="color:var(--g);font-size:11px;letter-spacing:1px;">지지</td>
+        ${dPeriods.map(p => `<td${ccls(p)}>${JJ_NAME[p.jj]}(${JJ_SHORT[p.jj]})</td>`).join('')}
+      </tr>
+    </tbody>`;
 }
 
 /* ══ 하단 고정 CTA 타이머 ══ */
@@ -1407,20 +1549,8 @@ function readFortune() {
     </div>
   `).join('');
 
-  /* 오행 바 */
-  const maxCnt = Math.max(...fiveCnt);
-  document.getElementById('five-bars').innerHTML = fiveCnt.map((cnt, i) => `
-    <div class="five-bar-row reveal d${i+1}">
-      <div class="five-bar-label">${FIVE_KO[i]}(${FIVE[i]})</div>
-      <div class="five-bar-track"><div class="five-bar-fill" id="fb${i}" style="width:0%;background:${FIVE_COLOR[i]};"></div></div>
-      <div class="five-bar-val">${cnt}</div>
-    </div>
-  `).join('');
-  setTimeout(() => {
-    fiveCnt.forEach((cnt, i) => {
-      document.getElementById('fb'+i).style.width = (maxCnt > 0 ? Math.round(cnt/maxCnt*100) : 0) + '%';
-    });
-  }, 200);
+  /* 오행 다이어그램 + 컬럼 바 */
+  renderFiveDiagram(fiveCnt);
 
   /* 타이틀 */
   const zodiac = ZODIAC[(((year-4)%12)+12)%12];
