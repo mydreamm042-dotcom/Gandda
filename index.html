@@ -298,28 +298,35 @@ select option{background:#2A1F0E;}
 
 /* ── 찾아올 위기 ── */
 .crisis-list{display:flex;flex-direction:column;gap:10px;margin:1.2rem 0;}
-.crisis-item{display:flex;gap:14px;align-items:flex-start;padding:.95rem 1.1rem;background:rgba(100,20,20,.12);border:1px solid rgba(139,32,32,.25);border-radius:4px;}
+.crisis-item{display:flex;gap:14px;align-items:flex-start;padding:.95rem 1.1rem;background:rgba(100,20,20,.12);border:1px solid rgba(139,32,32,.25);border-radius:4px;transition:filter .6s;}
 .crisis-num{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:900;color:rgba(200,80,80,.7);line-height:1.2;min-width:26px;flex-shrink:0;}
 .crisis-body{font-size:16px;color:var(--i2);line-height:2.3;word-break:keep-all;}
 
-/* ── 운명의 짝 배지 ── */
-.fate-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0 1.2rem;}
-.fate-badge{padding:6px 14px;border:1px solid rgba(200,150,12,.3);border-radius:20px;font-size:13px;color:var(--g3);letter-spacing:1px;}
+/* ── 운명의 짝 카드 ── */
+.fate-card{background:rgba(26,18,8,.5);border:1px solid rgba(200,150,12,.28);border-radius:6px;padding:1.4rem 1.5rem;margin-bottom:1.2rem;}
+.fate-card-title{font-size:14px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:1.2rem;text-align:center;}
+.fate-photo-center{display:flex;justify-content:center;margin-bottom:1.4rem;}
+.fate-photo-wrap{width:160px;height:200px;border-radius:8px;overflow:hidden;border:1px solid rgba(200,150,12,.35);position:relative;}
+.fate-photo-wrap img{width:100%;height:100%;object-fit:cover;transition:filter .6s;}
+.fate-photo-wrap img.blurred{filter:blur(12px) brightness(.85);}
+.fate-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(26,18,8,.4));pointer-events:none;}
+.fate-category{margin-bottom:.9rem;}
+.fate-category-label{font-size:11px;color:var(--i3);letter-spacing:2px;margin-bottom:.4rem;}
+.fate-badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+.fate-badge{padding:6px 14px;border:1px solid rgba(200,150,12,.3);border-radius:20px;font-size:13px;color:var(--g3);letter-spacing:1px;transition:filter .6s;}
 .fate-badge.app{border-color:rgba(200,150,12,.45);color:var(--g2);}
 .fate-badge.job{border-color:rgba(74,124,63,.4);color:#7BC86B;}
 .fate-badge.pers{border-color:rgba(36,113,163,.4);color:#88BBDD;}
 
-/* ── 운명의 짝 사진 카드 ── */
-.fate-photo-card{display:flex;gap:1.4rem;align-items:flex-start;margin-bottom:1.4rem;}
-.fate-photo-wrap{flex:0 0 auto;width:100px;height:120px;border-radius:6px;overflow:hidden;border:1px solid rgba(200,150,12,.35);background:rgba(26,18,8,.6);position:relative;}
-.fate-photo-wrap img{width:100%;height:100%;object-fit:cover;filter:sepia(8%) contrast(1.05);}
-.fate-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(26,18,8,.5));pointer-events:none;}
-.fate-photo-info{flex:1;}
-.fate-photo-label{font-size:11px;letter-spacing:3px;color:var(--g);margin-bottom:.6rem;}
-@media(max-width:480px){
-  .fate-photo-card{gap:1rem;}
-  .fate-photo-wrap{width:80px;height:100px;}
-}
+/* ── 요소별 블러 ── */
+.el-blur{filter:blur(5px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
+.el-blur-strong{filter:blur(10px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
+
+/* ── 황금돼지 말풍선 ── */
+.pig-bubble-wrap{display:flex;justify-content:center;padding:2rem 1rem 1.5rem;}
+.pig-bubble{background:rgba(42,31,14,.9);border:1px solid rgba(200,150,12,.4);border-radius:16px;padding:1.4rem 2rem;text-align:center;font-size:18px;color:var(--g3);line-height:2.2;letter-spacing:1px;font-weight:700;max-width:340px;position:relative;word-break:keep-all;}
+.pig-bubble::before{content:'';position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:rgba(200,150,12,.4);}
+.pig-bubble::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(42,31,14,.9);}
 
 /* ── 하단 고정 CTA ── */
 .fixed-cta{position:fixed;bottom:0;left:0;right:0;z-index:9000;background:linear-gradient(to top,rgba(16,10,3,.99),rgba(22,14,5,.96));border-top:1px solid rgba(200,150,12,.4);padding:.8rem 1.25rem .9rem;display:none;backdrop-filter:blur(6px);}
@@ -335,62 +342,28 @@ select option{background:#2A1F0E;}
 .fixed-cta-btn{flex:0 0 auto;padding:.7rem 1.25rem;background:var(--g);border:none;border-radius:3px;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;color:var(--s2);letter-spacing:2px;cursor:pointer;transition:background .2s;white-space:nowrap;}
 .fixed-cta-btn:hover{background:var(--g2);}
 
-/* ── PAYWALL / 부분 블러 구조 ── */
-
-/* 미리보기 블록 — 위는 선명, 아래로 갈수록 블러+페이드 */
-.teaser-block{position:relative;overflow:hidden;margin-bottom:0;}
-.teaser-block-inner{position:relative;z-index:1;}
-.teaser-fade{
-  position:absolute;bottom:0;left:0;right:0;height:68%;
-  background:linear-gradient(to bottom,transparent 0%,rgba(26,18,8,.25) 25%,rgba(26,18,8,.72) 55%,rgba(26,18,8,.97) 82%,rgba(26,18,8,1) 100%);
-  backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
-  mask-image:linear-gradient(to bottom,transparent 0%,black 28%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 28%);
-  pointer-events:none;z-index:2;
-}
-.teaser-fade.unlocked{display:none;}
-
-/* 잠긴 콘텐츠 블록 */
-.locked-block{position:relative;overflow:hidden;max-height:260px;margin-bottom:0;}
-.locked-block-inner{filter:blur(6px);user-select:none;pointer-events:none;transition:filter .8s;}
-.locked-block-inner.unlocked{filter:none;pointer-events:auto;user-select:auto;}
-.locked-fade{
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(26,18,8,.1) 0%,rgba(26,18,8,.6) 30%,rgba(26,18,8,1) 60%);
-  backdrop-filter:blur(5px);
-  -webkit-backdrop-filter:blur(5px);
-  mask-image:linear-gradient(to bottom,transparent 0%,black 20%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 20%);
-  pointer-events:none;z-index:2;
-}
-.locked-fade.unlocked{display:none;}
-.locked-block.unlocked{max-height:none!important;overflow:visible!important;}
-
-/* 구매 패널 */
-.purchase-panel{background:linear-gradient(to bottom,rgba(26,18,8,1) 0%,rgba(42,31,14,.95) 100%);border:1px solid rgba(200,150,12,.28);border-radius:0 0 6px 6px;padding:2.2rem 1.75rem 2.5rem;text-align:center;margin-bottom:1.5rem;}
+/* ── 구매 패널 ── */
+.purchase-panel{background:var(--s2);border-top:1px solid rgba(200,150,12,.25);padding:1.8rem 1.75rem 7rem;text-align:center;margin-bottom:0;}
 .purchase-panel.hidden{display:none;}
-.pw-lock{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(200,150,12,.35);border-radius:20px;padding:5px 18px;font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:1.2rem;}
-.pw-peek-label{font-size:13px;color:var(--i3);letter-spacing:2px;margin-bottom:1.4rem;line-height:2;}
-.pw-title{font-size:21px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.8rem;line-height:1.6;}
-.pw-content-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.6rem;}
-.pw-content-chip{font-size:12px;color:var(--i2);background:rgba(200,150,12,.08);border:1px solid rgba(200,150,12,.2);border-radius:3px;padding:5px 12px;letter-spacing:1px;}
+.pw-lock{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(200,150,12,.35);border-radius:20px;padding:5px 18px;font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:1rem;}
+.pw-title{font-size:20px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.6rem;line-height:1.6;}
+.pw-content-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;}
+.pw-content-chip{font-size:12px;color:var(--i2);background:rgba(200,150,12,.08);border:1px solid rgba(200,150,12,.18);border-radius:3px;padding:5px 12px;letter-spacing:1px;}
 .pw-price-wrap{margin-bottom:1.4rem;}
 .pw-price-orig{font-size:14px;color:var(--i3);text-decoration:line-through;letter-spacing:1px;margin-bottom:.2rem;}
 .pw-price{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;color:var(--g2);line-height:1;}
 .pw-price-sub{font-size:12px;color:var(--i3);letter-spacing:2px;margin-top:.3rem;}
-.pay-btn{display:block;width:100%;padding:1.1rem;background:linear-gradient(90deg,var(--g),#D4A017);border:none;border-radius:4px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:var(--s2);letter-spacing:5px;cursor:pointer;margin-bottom:.8rem;transition:opacity .2s;box-shadow:0 4px 20px rgba(200,150,12,.35);}
+.pay-btn{display:block;width:100%;padding:1.1rem;background:linear-gradient(90deg,var(--g),#D4A017);border:none;border-radius:4px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:var(--s2);letter-spacing:5px;cursor:pointer;margin-bottom:.8rem;box-shadow:0 4px 20px rgba(200,150,12,.35);transition:opacity .2s;}
 .pay-btn:hover{opacity:.88;}
 .pay-skip{display:block;font-size:12px;color:var(--i3);letter-spacing:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.5;}
 .pay-skip:hover{opacity:.9;}
-.pay-skip:hover{opacity:1;}
 
 /* ── 토스트 ── */
 .toast{display:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g);color:var(--s2);border-radius:3px;padding:.75rem 2.25rem;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;letter-spacing:3px;z-index:9999;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap;}
 .toast.show{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
 
 /* ── 고정 CTA 여백 ── */
-body.has-results{padding-bottom:70px;}
+body.has-results{padding-bottom:64px;}
 
 /* ── 반응형 ── */
 @media(max-width:480px){
@@ -590,106 +563,69 @@ body.has-results{padding-bottom:70px;}
       <div id="teaser-lines"></div>
     </div>
 
-    <!-- ② 미리보기 블록 — 위는 선명, 아래로 블러+페이드 -->
-    <div class="teaser-block reveal" id="teaser-block">
-      <div class="teaser-block-inner rblock" style="border-radius:6px 6px 0 0;margin-bottom:0;border-bottom:none;">
-        <div class="rblock-eye">심층 분석 · 일부 미리보기</div>
-        <div class="rblock-title">투자운 · 사업운 · 신강신약 · 용신</div>
+    <!-- ② 신강/신약 + 용신 (완전 공개) + 게이지 (부분 블러) -->
+    <div class="rblock reveal" id="block-invest">
+      <div class="rblock-eye">심층 분석 · 일부 미리보기</div>
+      <div class="rblock-title">일간 강도 · 용신 · 투자운 · 사업운</div>
 
-        <!-- 신강/신약 슬라이더 — 완전 공개 -->
-        <div class="singang-wrap">
-          <div class="singang-labels"><span>신약 (身弱)</span><span>신강 (身强)</span></div>
-          <div class="singang-track">
-            <div class="singang-fill" id="singang-fill"></div>
-            <div class="singang-marker" id="singang-marker"></div>
-          </div>
-          <div class="singang-desc" id="singang-desc"></div>
-          <div class="singang-sub" id="singang-sub"></div>
+      <div class="singang-wrap">
+        <div class="singang-labels"><span>신약 (身弱)</span><span>신강 (身强)</span></div>
+        <div class="singang-track">
+          <div class="singang-fill" id="singang-fill"></div>
+          <div class="singang-marker" id="singang-marker"></div>
         </div>
-
-        <!-- 용신/희신/기신 — 완전 공개 -->
-        <div class="divider" style="margin-top:1.6rem;">용신 · 희신 · 기신</div>
-        <div class="yongshin-row" id="yongshin-row"></div>
-        <div class="pig-line" id="yongshin-desc" style="text-align:center;font-size:15px;margin-bottom:1.8rem;"></div>
-
-        <!-- 게이지 — 여기서부터 블러 시작 -->
-        <div class="divider">투자운 · 사업운 · 명예운 · 인복운</div>
-        <div class="gauge-list">
-          <div><div class="g-head"><span>투자운</span><span id="g1v">0%</span></div><div class="g-track"><div class="g-fill" id="g1" style="width:0%"></div></div></div>
-          <div><div class="g-head"><span>사업운</span><span id="g2v">0%</span></div><div class="g-track"><div class="g-fill" id="g2" style="width:0%"></div></div></div>
-          <div><div class="g-head"><span>명예운</span><span id="g3v">0%</span></div><div class="g-track"><div class="g-fill" id="g3" style="width:0%"></div></div></div>
-          <div><div class="g-head"><span>인복운</span><span id="g4v">0%</span></div><div class="g-track"><div class="g-fill" id="g4" style="width:0%"></div></div></div>
-        </div>
-
-        <!-- 투자 분석 텍스트 (블러존) -->
-        <div id="invest-lines"></div>
-        <div class="divider">추천 직업 · 적성</div>
-        <div class="job-grid" id="job-grid"></div>
-        <div id="job-lines"></div>
+        <div class="singang-desc" id="singang-desc"></div>
+        <div class="singang-sub" id="singang-sub"></div>
       </div>
-      <!-- 부분 블러 오버레이 -->
-      <div class="teaser-fade" id="teaser-fade"></div>
+
+      <div class="divider" style="margin-top:1.8rem;">용신 · 희신 · 기신</div>
+      <div class="yongshin-row" id="yongshin-row"></div>
+      <div class="pig-line" id="yongshin-desc" style="text-align:center;font-size:15px;margin-bottom:1.6rem;"></div>
+
+      <!-- 게이지 — 수치는 블러 처리 -->
+      <div class="divider">투자운 · 사업운 · 명예운 · 인복운</div>
+      <div class="gauge-list">
+        <div><div class="g-head"><span>투자운</span><span id="g1v" class="el-blur">??%</span></div><div class="g-track"><div class="g-fill" id="g1" style="width:0%"></div></div></div>
+        <div><div class="g-head"><span>사업운</span><span id="g2v" class="el-blur">??%</span></div><div class="g-track"><div class="g-fill" id="g2" style="width:0%"></div></div></div>
+        <div><div class="g-head"><span>명예운</span><span id="g3v" class="el-blur">??%</span></div><div class="g-track"><div class="g-fill" id="g3" style="width:0%"></div></div></div>
+        <div><div class="g-head"><span>인복운</span><span id="g4v" class="el-blur">??%</span></div><div class="g-track"><div class="g-fill" id="g4" style="width:0%"></div></div></div>
+      </div>
+
+      <div class="divider">추천 직업 · 적성</div>
+      <div class="job-grid" id="job-grid"></div>
+      <!-- 직업 상세 설명 블러 -->
+      <div id="invest-lines"></div>
+      <div id="job-lines"></div>
     </div>
 
-    <!-- ③ 잠긴 콘텐츠 — 블러 미리보기 -->
-    <div class="locked-block" id="locked-block">
-      <div class="locked-block-inner rblock" id="block-success" style="border-radius:0;margin-bottom:0;border-top:none;border-bottom:none;">
-        <div class="rblock-eye">프리미엄 풀이 · 열람권 필요</div>
-        <div class="rblock-title">성공운 · 운명의 짝 · 재산 흐름 · 찾아올 위기 · 대운표</div>
-
-        <div class="fortune-tile" id="tile-success">
-          <div class="ft-title">성공 포인트</div>
-          <div class="ft-body" id="fc-success"></div>
-        </div>
-
-        <div class="fortune-tile" id="tile-general">
-          <div class="ft-title">재물 총평</div>
-          <div class="ft-body" id="fc-general"></div>
-        </div>
-
-        <div class="divider">시기별 재산 흐름</div>
-        <div class="wealth-period" id="wealth-period"></div>
-
-        <div class="divider">운명의 짝</div>
-        <div id="match-lines"></div>
-
-        <div class="divider">찾아올 위기</div>
-        <div class="crisis-list" id="crisis-list"></div>
-
-        <div class="divider">대운표 (大運表)</div>
-        <div class="pig-line" id="daewoon-intro" style="font-size:16px;margin-bottom:.8rem;"></div>
-        <div class="daewoon-timeline" id="daewoon-timeline"></div>
-
-        <div class="fortune-tile" id="tile-warn">
-          <div class="ft-title">반드시 피해야 할 것</div>
-          <div class="ft-body" id="fc-warn"></div>
-        </div>
-
-        <div class="fortune-tile" id="tile-year">
-          <div class="ft-title">올해의 운세</div>
-          <div class="ft-body" id="fc-year"></div>
-        </div>
-
-        <div class="divider">행운 아이템</div>
-        <div class="pig-line" id="lucky-txt"></div>
-        <div class="lucky-row" id="lucky-tags"></div>
-      </div>
-      <!-- 블러 페이드 오버레이 -->
-      <div class="locked-fade" id="locked-fade"></div>
+    <!-- ③ 운명의 짝 — 사진 블러 + 배지 일부 블러 -->
+    <div class="rblock reveal" id="block-fate" style="padding-top:1.8rem;">
+      <div class="rblock-eye">운명의 짝 · 일부 미리보기</div>
+      <div id="match-lines"></div>
     </div>
 
-    <!-- ④ 구매 패널 -->
+    <!-- ④ 찾아올 위기 — 3개 공개, 2개 블러 -->
+    <div class="rblock reveal" id="block-crisis">
+      <div class="rblock-eye">찾아올 위기 · 일부 미리보기</div>
+      <div class="rblock-title" id="crisis-title">찾아올 위기</div>
+      <div class="crisis-list" id="crisis-list"></div>
+
+      <!-- 황금돼지 말풍선 -->
+      <div class="pig-bubble-wrap">
+        <div class="pig-bubble" id="pig-bubble-text">이 밖에도 당신께 드릴 말씀이<br>정말 많으니,</div>
+      </div>
+    </div>
+
+    <!-- ⑤ 구매 패널 -->
     <div class="purchase-panel" id="purchase-panel">
       <div class="pw-lock">🔒 열람권 필요</div>
-      <div class="pw-peek-label">지금 보이는 내용은 일부입니다<br>전체 풀이를 확인하세요</div>
-      <div class="pw-title">당신의 운명을<br>완전히 열어드립니다</div>
+      <div class="pw-title">전체 풀이를<br>확인하세요</div>
       <div class="pw-content-list">
         <div class="pw-content-chip">성공 포인트</div>
         <div class="pw-content-chip">재물 총평</div>
-        <div class="pw-content-chip">추천 직업 상세</div>
-        <div class="pw-content-chip">운명의 짝</div>
         <div class="pw-content-chip">시기별 재산 흐름</div>
-        <div class="pw-content-chip">찾아올 위기 3가지</div>
+        <div class="pw-content-chip">운명의 짝 전체</div>
+        <div class="pw-content-chip">위기 전체 목록</div>
         <div class="pw-content-chip">대운표</div>
         <div class="pw-content-chip">올해의 운세</div>
         <div class="pw-content-chip">행운 아이템</div>
@@ -701,6 +637,39 @@ body.has-results{padding-bottom:70px;}
       </div>
       <button class="pay-btn" onclick="unlock()">지금 바로 열람하기</button>
       <span class="pay-skip" onclick="skipPay()">다음에 구매하기</span>
+    </div>
+
+    <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
+    <div id="block-success" style="display:none;">
+      <div class="rblock">
+        <div class="rblock-eye">프리미엄 풀이 · 전체 공개</div>
+        <div class="rblock-title">성공운 · 재산 흐름 · 대운표 · 올해의 운세</div>
+
+        <div class="fortune-tile" id="tile-success">
+          <div class="ft-title">성공 포인트</div>
+          <div class="ft-body" id="fc-success"></div>
+        </div>
+        <div class="fortune-tile" id="tile-general">
+          <div class="ft-title">재물 총평</div>
+          <div class="ft-body" id="fc-general"></div>
+        </div>
+        <div class="divider">시기별 재산 흐름</div>
+        <div class="wealth-period" id="wealth-period"></div>
+        <div class="divider">대운표 (大運表)</div>
+        <div class="pig-line" id="daewoon-intro" style="font-size:16px;margin-bottom:.8rem;"></div>
+        <div class="daewoon-timeline" id="daewoon-timeline"></div>
+        <div class="fortune-tile" id="tile-warn">
+          <div class="ft-title">반드시 피해야 할 것</div>
+          <div class="ft-body" id="fc-warn"></div>
+        </div>
+        <div class="fortune-tile" id="tile-year">
+          <div class="ft-title">올해의 운세</div>
+          <div class="ft-body" id="fc-year"></div>
+        </div>
+        <div class="divider">행운 아이템</div>
+        <div class="pig-line" id="lucky-txt"></div>
+        <div class="lucky-row" id="lucky-tags"></div>
+      </div>
     </div>
 
   </div><!-- /result -->
@@ -1151,16 +1120,16 @@ const WEALTH_PERIODS = ['초년 (0~30대)','청년 (30~50대)','중년 (50~70대
 
 /* ══ 찾아올 위기 데이터 ══ */
 const CRISIS_BY_CG = {
-  0:['독단적 결정으로 인한 주요 인맥 상실 — 독보적 추진력이 오히려 고립을 부릅니다.','준비 없이 뛰어든 사업 확장으로 재물이 급격히 소진됩니다.','건강 과신으로 인한 무리 — 체력 한계를 무시하면 중년 이후 큰 위기가 찾아옵니다.'],
-  1:['정으로 맺어진 보증·연대채무로 인한 재물 손실 — 한 번이면 충분합니다.','타인의 부탁을 거절하지 못해 핵심 에너지가 분산됩니다.','감정 의존도 높은 관계가 판단력을 흐려 중요한 기회를 놓칩니다.'],
-  2:['충동적 투자 결정 — 흥분 상태에서 내린 결정은 반드시 후회합니다.','과시적 지출로 재물이 빠르게 소모됩니다.','일관성 부족으로 사람들의 신뢰를 잃는 시기가 찾아옵니다.'],
-  3:['집착과 만회 심리가 더 큰 손실을 부릅니다 — 손절의 타이밍을 놓치지 마십시오.','예민함으로 인한 주요 인간관계 파탄 — 한 번 틀어지면 회복이 어렵습니다.','외부와의 단절로 정보가 차단되어 큰 흐름을 놓칩니다.'],
-  4:['변화 거부로 인한 시대적 도태 — 세상이 변하는데 혼자 멈춰 있으면 재물도 멈춥니다.','지나친 보수성이 좋은 기회 진입 타이밍을 놓치게 합니다.','고집으로 인한 파트너십 붕괴 — 사업 파트너와의 갈등이 재물 손실로 직결됩니다.'],
-  5:['과도한 걱정과 분석 마비 — 완벽한 타이밍을 기다리다 기회 자체가 사라집니다.','지나친 자기희생으로 번아웃이 찾아오는 시기가 반드시 있습니다.','소심함이 협상력을 떨어뜨려 정당한 보상을 받지 못하는 패턴이 반복됩니다.'],
-  6:['타협 거부로 인한 중요한 계약·인간관계 파탄 — 원칙은 지키되 사람은 잃지 마십시오.','냉정한 태도가 귀인을 멀리 떠나보냅니다.','과도한 자신감으로 인한 레버리지 실패 — 결단력이 무모함으로 변하는 순간입니다.'],
-  7:['완벽주의로 인한 실행 지연 — 준비가 90%여도 10%를 채우려다 기회 자체를 잃습니다.','지나친 비판적 시각이 협력자를 잃게 합니다.','완벽한 상황을 기다리다 인생의 핵심 기회를 흘려보내는 위기가 찾아옵니다.'],
-  8:['분산 투자와 집중력 부족으로 하나도 제대로 완성하지 못하는 시기가 찾아옵니다.','방향 없는 유연함이 주변 사람들에게 신뢰를 잃게 합니다.','넓은 시야가 오히려 깊이를 방해해 전문성을 쌓는 기회를 놓칩니다.'],
-  9:['소극성과 의심이 확실한 기회를 눈앞에서 흘려보냅니다.','감정 기복으로 인한 중요한 관계·계약 파탄이 예고 없이 찾아옵니다.','직관을 신뢰하지 못해 스스로 운을 차단하는 패턴이 반복됩니다.'],
+  0:['독단적 결정으로 인한 주요 인맥 상실','준비 없이 뛰어든 사업 확장으로 재물 급감','건강 과신으로 인한 무리 — 중년 이후 위기','핵심 동반자와의 결별로 인한 고립','재물 집중과 가정 소홀로 인한 균열'],
+  1:['정으로 맺어진 보증·연대채무로 인한 재물 손실','타인의 부탁을 거절 못해 핵심 에너지 분산','감정 의존 관계가 중요한 기회를 막음','금전 거래로 소중한 관계가 파탄나는 시기','자존감 상실로 인한 잘못된 인생 선택'],
+  2:['충동적 투자 결정 — 흥분 상태의 결정은 반드시 후회','과시적 지출로 재물이 빠르게 소모','일관성 부족으로 신뢰를 잃는 시기','빠른 판단이 큰 손실로 이어지는 패턴','에너지 분산으로 핵심 목표를 놓침'],
+  3:['집착과 만회 심리가 더 큰 손실을 부름','예민함으로 인한 주요 인간관계 파탄','외부 단절로 정보 차단 — 큰 흐름을 놓침','손절 타이밍을 놓쳐 돌이킬 수 없는 손실','내면 갈등이 결정 능력을 마비시키는 시기'],
+  4:['변화 거부로 인한 시대적 도태','지나친 보수성이 기회 진입 타이밍을 놓치게 함','고집으로 인한 파트너십 붕괴','안정 추구가 성장 동력을 차단하는 시기','신뢰했던 사람의 배신으로 재물 손실'],
+  5:['완벽한 타이밍을 기다리다 기회 자체가 사라짐','지나친 자기희생으로 번아웃이 찾아옴','소심함이 협상력을 떨어뜨려 정당한 보상 못 받음','걱정이 현실이 되는 자기실현 예언의 패턴','핵심 의사결정 순간마다 타인에게 의존'],
+  6:['타협 거부로 인한 계약·관계 파탄','냉정한 태도가 귀인을 멀리 떠나보냄','과도한 자신감으로 레버리지 실패','원칙이 유연성을 죽이는 순간','중요한 협력 기회를 스스로 차단'],
+  7:['완벽주의로 인한 실행 지연 — 기회 자체를 잃음','지나친 비판적 시각이 협력자를 잃게 함','완벽한 상황을 기다리다 핵심 기회를 흘려보냄','준비 과잉이 실전에서 굳어버리는 패턴','혼자 완성하려다 팀과 기회 모두 잃음'],
+  8:['분산 투자로 하나도 제대로 완성 못하는 시기','방향 없는 유연함이 신뢰를 잃게 함','넓은 시야가 깊이를 방해해 전문성을 쌓지 못함','변화 추구로 안정적 기반 자체를 흔드는 위기','집중력 부족이 결정적 순간에 발목을 잡음'],
+  9:['소극성과 의심이 확실한 기회를 흘려보냄','감정 기복으로 인한 관계·계약 파탄','직관을 신뢰 못해 스스로 운을 차단','예민함이 경제적 판단을 흐리는 패턴','감성적 결정이 장기 재물에 악영향을 미침'],
 };
 
 /* ══ 렌더 함수 ══ */
@@ -1222,44 +1191,65 @@ function renderWealthPeriod(pillars, h) {
 
 function renderCrisis(pillars) {
   const cg = pillars[2].cg;
+  const uname = document.getElementById('uname') ? (document.getElementById('uname').value || '') : '';
+  const title = (uname || '당신') + '님에게 찾아올 위기';
+  const el = document.getElementById('crisis-title');
+  if (el) el.textContent = title;
+  if (uname) {
+    const pb = document.getElementById('pig-bubble-text');
+    if (pb) pb.innerHTML = `이 밖에도 ${uname}님께<br>드릴 말씀이 정말 많으니,`;
+  }
   document.getElementById('crisis-list').innerHTML =
-    CRISIS_BY_CG[cg].map((c, i) =>
-      `<div class="crisis-item"><div class="crisis-num">0${i+1}</div><div class="crisis-body">${c}</div></div>`
-    ).join('');
+    CRISIS_BY_CG[cg].map((c, i) => {
+      const isBlurred = i >= 3;
+      return `<div class="crisis-item${isBlurred?' el-blur pw-hide':''}">
+        <div class="crisis-num">0${i+1}</div>
+        <div class="crisis-body">${c}</div>
+      </div>`;
+    }).join('');
 }
 
 function renderFatePartner(pillars, gender, h) {
   const cg = pillars[2].cg;
   const d  = FATE_BY_CG[cg];
+  const uname = document.getElementById('uname') ? (document.getElementById('uname').value || '') : '';
   const isMyMale = gender === 'm';
-  const label = isMyMale ? '운명의 여성 파트너' : '운명의 남성 파트너';
+  const label = (uname || '당신') + '님의 운명의 짝';
 
-  // 사주 해시 기반으로 사진 자동 선택
   const seeds = isMyMale ? FATE_SEEDS_F : FATE_SEEDS_M;
   const photoGender = isMyMale ? 'f' : 'm';
   const seed = seeds[h % seeds.length];
   const photoUrl = faceUrl(seed, photoGender);
 
+  // 배지: 첫 번째는 보이고 나머지는 블러
+  function badgeLine(arr, cls) {
+    return arr.map((t, i) =>
+      `<div class="fate-badge ${cls}${i > 0 ? ' el-blur pw-hide' : ''}">${t}</div>`
+    ).join('');
+  }
+
   const matchEl = document.getElementById('match-lines');
-  const fateHTML = `
-    <div class="match-card reveal">
-      <div class="fate-photo-card">
+  matchEl.innerHTML = `
+    <div class="fate-card">
+      <div class="fate-card-title">${label}</div>
+      <div class="fate-photo-center">
         <div class="fate-photo-wrap">
-          <img src="${photoUrl}" alt="운명의 짝" loading="lazy">
-        </div>
-        <div class="fate-photo-info">
-          <div class="fate-photo-label">${label}</div>
-          <div class="fate-badge-row">
-            ${d.app.map(t=>`<div class="fate-badge app">${t}</div>`).join('')}
-          </div>
-          <div class="fate-badge-row">
-            ${d.job.map(t=>`<div class="fate-badge job">${t}</div>`).join('')}
-            ${d.pers.map(t=>`<div class="fate-badge pers">${t}</div>`).join('')}
-          </div>
+          <img src="${photoUrl}" alt="운명의 짝" class="blurred pw-hide-img" loading="lazy">
         </div>
       </div>
+      <div class="fate-category">
+        <div class="fate-category-label">직업</div>
+        <div class="fate-badge-row">${badgeLine(d.job,'job')}</div>
+      </div>
+      <div class="fate-category">
+        <div class="fate-category-label">외모</div>
+        <div class="fate-badge-row">${badgeLine(d.app,'app')}</div>
+      </div>
+      <div class="fate-category">
+        <div class="fate-category-label">성격</div>
+        <div class="fate-badge-row">${badgeLine(d.pers,'pers')}</div>
+      </div>
     </div>`;
-  matchEl.innerHTML = fateHTML + matchEl.innerHTML;
 }
 
 function renderDaewoon(pillars, gender, year) {
@@ -1480,11 +1470,14 @@ function readFortune() {
   renderDaewoon(pillars, gender, year);
   renderFatePartner(pillars, gender, h);
 
-  /* 게이지 */
+  /* 게이지 수치 저장 (구매 후 공개용) */
+  _g1=g1; _g2=g2; _g3=g3; _g4=g4;
+
+  /* 게이지 바 애니메이션 (수치는 블러 유지) */
   setTimeout(() => {
     [['g1',g1],['g2',g2],['g3',g3],['g4',g4]].forEach(([id,val]) => {
       document.getElementById(id).style.width = val + '%';
-      document.getElementById(id+'v').textContent = val + '%';
+      // 수치 텍스트는 블러 유지 — unlock() 시 복원
     });
   }, 400);
 
@@ -1515,18 +1508,29 @@ function unlock() {
   if (unlocked) return;
   unlocked = true;
 
-  // 블러/페이드 제거
-  document.getElementById('teaser-fade').classList.add('unlocked');
-  document.getElementById('locked-fade').classList.add('unlocked');
-  document.getElementById('locked-block').classList.add('unlocked');
-  document.getElementById('block-success').classList.add('unlocked');
+  // 요소별 블러 해제 (el-blur, el-blur-strong)
+  document.querySelectorAll('.el-blur, .el-blur-strong').forEach(el => {
+    el.classList.remove('el-blur','el-blur-strong');
+  });
+  // 얼굴 사진 블러 해제
+  document.querySelectorAll('.pw-hide-img').forEach(img => {
+    img.classList.remove('blurred');
+  });
+  // 게이지 수치 블러 해제 (pw-hide 클래스 동일하게 활용)
+  document.querySelectorAll('.pw-hide').forEach(el => {
+    el.classList.remove('el-blur','pw-hide');
+  });
+
+  // 구매 패널 숨김, 잠긴 섹션 공개
   document.getElementById('purchase-panel').classList.add('hidden');
+  const bs = document.getElementById('block-success');
+  if (bs) bs.style.display = 'block';
 
   // 고정 CTA 숨김
   document.getElementById('fixed-cta').classList.remove('visible');
   if (ctaTimerInterval) clearInterval(ctaTimerInterval);
 
-  // 게이지 재애니메이션
+  // 게이지 수치 복원 & 재애니메이션
   setTimeout(() => {
     [['g1'],['g2'],['g3'],['g4']].forEach(([id]) => {
       const el = document.getElementById(id);
@@ -1535,15 +1539,23 @@ function unlock() {
       el.style.width = '0%';
       setTimeout(() => { el.style.width = w; }, 60);
     });
+    // 게이지 수치 텍스트 복원
+    [['g1v',_g1],['g2v',_g2],['g3v',_g3],['g4v',_g4]].forEach(([id,v]) => {
+      const el = document.getElementById(id);
+      if (el && v) { el.classList.remove('el-blur'); el.textContent = v + '%'; }
+    });
   }, 300);
 
   const toast = document.getElementById('toast');
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3000);
   setTimeout(() => {
-    document.getElementById('block-success').scrollIntoView({ behavior:'smooth', block:'start' });
+    document.getElementById('block-fate').scrollIntoView({ behavior:'smooth', block:'start' });
   }, 400);
 }
+
+// 게이지 수치 저장용
+let _g1=0,_g2=0,_g3=0,_g4=0;
 
 function skipPay() {
   const panel = document.getElementById('purchase-panel');
