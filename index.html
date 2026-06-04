@@ -256,6 +256,73 @@ select option{background:#2A1F0E;}
 .divider{display:flex;align-items:center;gap:14px;margin:2rem 0;font-size:12px;letter-spacing:3px;color:var(--i3);}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(200,150,12,.18);}
 
+/* ── 대운표 ── */
+.daewoon-timeline{display:flex;gap:0;overflow-x:auto;padding-bottom:.5rem;scrollbar-width:thin;scrollbar-color:rgba(200,150,12,.3) transparent;margin:1.2rem 0 1.6rem;}
+.daewoon-item{flex:0 0 auto;min-width:76px;text-align:center;border-right:1px solid rgba(200,150,12,.15);padding:.9rem .4rem .7rem;}
+.daewoon-item:last-child{border-right:none;}
+.daewoon-age{font-size:10px;color:var(--g);letter-spacing:1px;margin-bottom:7px;}
+.daewoon-cg{font-size:20px;font-weight:800;color:var(--g3);line-height:1;}
+.daewoon-jj{font-size:18px;font-weight:800;color:var(--i2);margin-top:4px;}
+.daewoon-name{font-size:11px;color:var(--i3);margin-top:5px;letter-spacing:.5px;}
+.daewoon-item.current{background:rgba(200,150,12,.12);border-radius:4px;border-right-color:transparent;}
+
+/* ── 신강/신약 ── */
+.singang-wrap{margin:1.4rem 0 .6rem;}
+.singang-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--i3);letter-spacing:2px;margin-bottom:10px;}
+.singang-track{height:14px;background:rgba(26,18,8,.6);border-radius:7px;border:1px solid rgba(200,150,12,.2);overflow:visible;position:relative;}
+.singang-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,rgba(200,150,12,.35),var(--g2));border-radius:7px;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+.singang-marker{position:absolute;top:-5px;width:24px;height:24px;background:var(--g2);border-radius:50%;border:3px solid var(--s2);transform:translateX(-50%);transition:left 1.4s cubic-bezier(.4,0,.2,1);z-index:2;box-shadow:0 0 8px rgba(200,150,12,.5);}
+.singang-desc{font-size:14px;color:var(--g3);text-align:center;margin-top:14px;letter-spacing:1px;font-weight:700;}
+.singang-sub{font-size:13px;color:var(--i3);text-align:center;margin-top:4px;letter-spacing:.5px;}
+
+/* ── 용신/희신/기신 ── */
+.yongshin-row{display:flex;justify-content:center;gap:24px;margin:1.6rem 0 .8rem;}
+.yongshin-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.yongshin-circle{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;letter-spacing:0;border:2px solid;}
+.yongshin-circle.yong{background:rgba(200,150,12,.18);border-color:var(--g2);color:var(--g2);}
+.yongshin-circle.hee{background:rgba(74,124,63,.18);border-color:#4A7C3F;color:#7BC86B;}
+.yongshin-circle.gi{background:rgba(139,32,32,.15);border-color:#8B2020;color:#C87070;}
+.yongshin-tag{font-size:11px;letter-spacing:2px;font-weight:700;}
+.yongshin-tag.yong{color:var(--g2);}
+.yongshin-tag.hee{color:#7BC86B;}
+.yongshin-tag.gi{color:#C87070;}
+.yongshin-meaning{font-size:11px;color:var(--i3);text-align:center;max-width:70px;line-height:1.6;}
+
+/* ── 시기별 재산 ── */
+.wealth-period{display:flex;flex-direction:column;gap:14px;margin:1.4rem 0;}
+.wealth-row{display:flex;align-items:center;gap:12px;}
+.wealth-period-label{font-size:12px;color:var(--i3);width:72px;flex-shrink:0;letter-spacing:.5px;line-height:1.5;}
+.wealth-track{flex:1;height:24px;background:rgba(26,18,8,.5);border-radius:3px;overflow:hidden;border:1px solid rgba(200,150,12,.15);}
+.wealth-fill{height:100%;background:linear-gradient(90deg,rgba(200,150,12,.3),var(--g2));border-radius:2px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+.wealth-fill-val{font-size:11px;color:var(--s2);font-weight:700;letter-spacing:1px;white-space:nowrap;}
+
+/* ── 찾아올 위기 ── */
+.crisis-list{display:flex;flex-direction:column;gap:10px;margin:1.2rem 0;}
+.crisis-item{display:flex;gap:14px;align-items:flex-start;padding:.95rem 1.1rem;background:rgba(100,20,20,.12);border:1px solid rgba(139,32,32,.25);border-radius:4px;}
+.crisis-num{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:900;color:rgba(200,80,80,.7);line-height:1.2;min-width:26px;flex-shrink:0;}
+.crisis-body{font-size:16px;color:var(--i2);line-height:2.3;word-break:keep-all;}
+
+/* ── 운명의 짝 배지 ── */
+.fate-badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0 1.2rem;}
+.fate-badge{padding:6px 14px;border:1px solid rgba(200,150,12,.3);border-radius:20px;font-size:13px;color:var(--g3);letter-spacing:1px;}
+.fate-badge.app{border-color:rgba(200,150,12,.45);color:var(--g2);}
+.fate-badge.job{border-color:rgba(74,124,63,.4);color:#7BC86B;}
+.fate-badge.pers{border-color:rgba(36,113,163,.4);color:#88BBDD;}
+
+/* ── 하단 고정 CTA ── */
+.fixed-cta{position:fixed;bottom:0;left:0;right:0;z-index:9000;background:linear-gradient(to top,rgba(16,10,3,.99),rgba(22,14,5,.96));border-top:1px solid rgba(200,150,12,.4);padding:.8rem 1.25rem .9rem;display:none;backdrop-filter:blur(6px);}
+.fixed-cta.visible{display:block;}
+.fixed-cta-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.fixed-cta-timer{flex:0 0 auto;text-align:center;min-width:60px;}
+.fixed-cta-timer-label{font-size:9px;color:var(--i3);letter-spacing:1px;margin-bottom:1px;}
+.fixed-cta-timer-val{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:900;color:var(--g2);letter-spacing:1px;line-height:1;}
+.fixed-cta-divider{width:1px;height:34px;background:rgba(200,150,12,.22);flex-shrink:0;}
+.fixed-cta-text{flex:1;min-width:0;}
+.fixed-cta-text-title{font-size:13px;color:var(--g3);letter-spacing:.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fixed-cta-text-sub{font-size:11px;color:var(--i3);letter-spacing:.5px;}
+.fixed-cta-btn{flex:0 0 auto;padding:.7rem 1.25rem;background:var(--g);border:none;border-radius:3px;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;color:var(--s2);letter-spacing:2px;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.fixed-cta-btn:hover{background:var(--g2);}
+
 /* ── PAYWALL ── */
 .pw-wrap{position:relative;margin-bottom:1.5rem;}
 .blur-content{filter:blur(5px);user-select:none;pointer-events:none;transition:filter .8s;}
@@ -278,6 +345,9 @@ select option{background:#2A1F0E;}
 /* ── 토스트 ── */
 .toast{display:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g);color:var(--s2);border-radius:3px;padding:.75rem 2.25rem;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;letter-spacing:3px;z-index:9999;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap;}
 .toast.show{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── 고정 CTA 여백 ── */
+body.has-results{padding-bottom:70px;}
 
 /* ── 반응형 ── */
 @media(max-width:480px){
@@ -504,30 +574,65 @@ select option{background:#2A1F0E;}
       </div>
     </div>
 
-    <!-- ③ 성공운 + 인연 + 올해 + 행운 (잠금) -->
+    <!-- ③ 심층 풀이 전체 (잠금) -->
     <div class="pw-wrap reveal" id="pw-wrap-2">
       <div class="blur-content rblock" id="block-success">
         <div class="rblock-eye">프리미엄 풀이</div>
-        <div class="rblock-title">성공운 · 인연·결혼운 · 올해의 운세</div>
+        <div class="rblock-title">성공운 · 운명의 짝 · 시기별 재산 · 위기</div>
 
+        <!-- 신강/신약 슬라이더 -->
+        <div class="divider reveal">일간 강도</div>
+        <div class="singang-wrap reveal">
+          <div class="singang-labels"><span>신약 (身弱)</span><span>신강 (身强)</span></div>
+          <div class="singang-track">
+            <div class="singang-fill" id="singang-fill"></div>
+            <div class="singang-marker" id="singang-marker"></div>
+          </div>
+          <div class="singang-desc" id="singang-desc"></div>
+          <div class="singang-sub" id="singang-sub"></div>
+        </div>
+
+        <!-- 용신/희신/기신 -->
+        <div class="divider reveal">용신 · 희신 · 기신</div>
+        <div class="yongshin-row reveal" id="yongshin-row"></div>
+        <div class="pig-line reveal" id="yongshin-desc" style="text-align:center;font-size:16px;"></div>
+
+        <!-- 성공 포인트 -->
+        <div class="divider reveal">성공 포인트</div>
         <div class="fortune-tile reveal d1" id="tile-success">
-          <div class="ft-title">성공 포인트</div>
           <div class="ft-body" id="fc-success"></div>
         </div>
 
+        <!-- 재물 총평 -->
         <div class="fortune-tile reveal d2" id="tile-general">
           <div class="ft-title">재물 총평</div>
           <div class="ft-body" id="fc-general"></div>
         </div>
 
-        <div class="divider reveal">인연 · 결혼운 · 인생 방향</div>
+        <!-- 시기별 재산 -->
+        <div class="divider reveal">시기별 재산 흐름</div>
+        <div class="wealth-period reveal" id="wealth-period"></div>
+
+        <!-- 운명의 짝 -->
+        <div class="divider reveal">운명의 짝</div>
         <div id="match-lines"></div>
 
+        <!-- 찾아올 위기 -->
+        <div class="divider reveal">찾아올 위기</div>
+        <div class="crisis-list reveal" id="crisis-list"></div>
+
+        <!-- 대운표 -->
+        <div class="divider reveal">대운표 (大運表)</div>
+        <div class="pig-line reveal" id="daewoon-intro" style="font-size:16px;margin-bottom:.8rem;"></div>
+        <div class="daewoon-timeline reveal" id="daewoon-timeline"></div>
+
+        <!-- 반드시 피해야 할 것 -->
         <div class="fortune-tile reveal d3" id="tile-warn">
           <div class="ft-title">반드시 피해야 할 것</div>
           <div class="ft-body" id="fc-warn"></div>
         </div>
 
+        <!-- 올해의 운세 -->
         <div class="fortune-tile reveal d4" id="tile-year">
           <div class="ft-title">올해의 운세</div>
           <div class="ft-body" id="fc-year"></div>
@@ -543,6 +648,22 @@ select option{background:#2A1F0E;}
   </div><!-- /result -->
 
 </div><!-- /wrap -->
+
+<!-- 하단 고정 CTA -->
+<div class="fixed-cta" id="fixed-cta">
+  <div class="fixed-cta-inner">
+    <div class="fixed-cta-timer">
+      <div class="fixed-cta-timer-label">할인 종료까지</div>
+      <div class="fixed-cta-timer-val" id="cta-timer">--:--</div>
+    </div>
+    <div class="fixed-cta-divider"></div>
+    <div class="fixed-cta-text">
+      <div class="fixed-cta-text-title">전체 풀이 열람권</div>
+      <div class="fixed-cta-text-sub">₩ 2,900 · 1회 열람</div>
+    </div>
+    <button class="fixed-cta-btn" onclick="unlock()">지금 열람하기</button>
+  </div>
+</div>
 
 <div class="toast" id="toast">열람권이 해제되었습니다</div>
 
@@ -893,6 +1014,199 @@ const LUCKY_POOL = [
   '음식: 삼겹살','숫자: 6·8·9','보석: 호박',
 ];
 
+/* ══ 대운 계산 ══ */
+function calcDaewoon(pillars, gender, year) {
+  const yCG = pillars[0].cg;
+  const isYang = yCG % 2 === 0;
+  const forward = (isYang && gender === 'm') || (!isYang && gender === 'f');
+  const mCG = pillars[1].cg, mJJ = pillars[1].jj;
+  const startAge = 2 + (year % 7);
+  const periods = [];
+  for (let i = 1; i <= 7; i++) {
+    const age = startAge + (i - 1) * 10;
+    const cg = forward ? (mCG + i) % 10 : ((mCG - i) % 10 + 10) % 10;
+    const jj = forward ? (mJJ + i) % 12 : ((mJJ - i) % 12 + 12) % 12;
+    periods.push({ age, cg, jj });
+  }
+  return { periods, startAge };
+}
+
+/* ══ 신강/신약 ══ */
+function calcSingang(pillars, fiveCnt) {
+  const dayFive = CG_FIVE[pillars[2].cg];
+  const genFive = (dayFive + 4) % 5;
+  const support = fiveCnt[dayFive] + fiveCnt[genFive];
+  const total   = fiveCnt.reduce((a, b) => a + b, 0) || 1;
+  return Math.round(support / total * 100);
+}
+
+/* ══ 용신/희신/기신 ══ */
+function calcYongshin(pillars, fiveCnt) {
+  const dayFive  = CG_FIVE[pillars[2].cg];
+  const ratio    = calcSingang(pillars, fiveCnt);
+  let yong, hee, gi;
+  if (ratio > 52) {
+    yong = (dayFive + 1) % 5; // 극하는 오행 (억부 용신)
+    hee  = (dayFive + 2) % 5; // 설기
+    gi   = (dayFive + 4) % 5; // 생해주는 오행 (과잉)
+  } else {
+    yong = (dayFive + 4) % 5; // 생해주는 오행
+    hee  = dayFive;            // 같은 오행 (비겁)
+    gi   = (dayFive + 1) % 5; // 극하는 오행
+  }
+  return { yong, hee, gi, ratio };
+}
+
+/* ══ 운명의 짝 데이터 ══ */
+const FATE_BY_CG = {
+  0:{app:['키가 크고 단단한 인상','짙은 눈썹·강한 눈빛'],job:['사업가','공무원','건축·설계'],pers:['독립적','신뢰감 강함','묵묵히 지지']},
+  1:{app:['부드럽고 섬세한 외모','청초하고 단아함'],job:['교육자','디자이너','상담사'],pers:['따뜻함','배려심 깊음','안정 추구']},
+  2:{app:['밝고 화사한 인상','눈에 띄는 존재감'],job:['방송·연예','영업·마케터','이벤트 기획'],pers:['외향적','에너지 넘침','유머 감각']},
+  3:{app:['은은하고 깊이 있는 눈빛','지적인 분위기'],job:['연구원','의사·한의사','작가'],pers:['진지함','집중력','내면이 깊음']},
+  4:{app:['든든하고 믿음직한 체형','넉넉한 인상'],job:['부동산·건설','경영자','금융기관'],pers:['안정감','책임감','변함없는 신뢰']},
+  5:{app:['단정하고 깔끔한 인상','꼼꼼해 보이는 외모'],job:['의료·약사','회계·세무','행정직'],pers:['실용적','꼼꼼함','헌신적']},
+  6:{app:['강렬하고 카리스마 있는 인상','날카로운 눈매'],job:['법조인','군인·경찰','금융·투자'],pers:['원칙적','결단력','흔들리지 않음']},
+  7:{app:['세련되고 완벽한 외모','정제된 품위'],job:['보석·공예','분석가','외과·치과'],pers:['완벽주의','날카로운 안목','격조 있음']},
+  8:{app:['지적이고 자유로운 분위기','여유로운 눈빛'],job:['무역·해운','IT 기획자','외교관'],pers:['넓은 시야','유연함','깊은 대화']},
+  9:{app:['섬세하고 감성적인 인상','예술적 분위기'],job:['예술가·음악가','심리상담사','스타일리스트'],pers:['감수성 풍부','직관적','진심으로 공감']},
+};
+
+/* ══ 시기별 재산 데이터 ══ */
+const WEALTH_BY_CG = {
+  0:[45,72,88,65],1:[38,65,78,82],2:[55,80,70,58],3:[42,60,85,75],4:[35,55,80,90],
+  5:[40,62,75,85],6:[50,78,82,60],7:[45,70,88,72],8:[60,75,70,80],9:[42,68,80,70],
+};
+const WEALTH_PERIODS = ['초년 (0~30대)','청년 (30~50대)','중년 (50~70대)','말년 (70대~)'];
+
+/* ══ 찾아올 위기 데이터 ══ */
+const CRISIS_BY_CG = {
+  0:['독단적 결정으로 인한 주요 인맥 상실 — 독보적 추진력이 오히려 고립을 부릅니다.','준비 없이 뛰어든 사업 확장으로 재물이 급격히 소진됩니다.','건강 과신으로 인한 무리 — 체력 한계를 무시하면 중년 이후 큰 위기가 찾아옵니다.'],
+  1:['정으로 맺어진 보증·연대채무로 인한 재물 손실 — 한 번이면 충분합니다.','타인의 부탁을 거절하지 못해 핵심 에너지가 분산됩니다.','감정 의존도 높은 관계가 판단력을 흐려 중요한 기회를 놓칩니다.'],
+  2:['충동적 투자 결정 — 흥분 상태에서 내린 결정은 반드시 후회합니다.','과시적 지출로 재물이 빠르게 소모됩니다.','일관성 부족으로 사람들의 신뢰를 잃는 시기가 찾아옵니다.'],
+  3:['집착과 만회 심리가 더 큰 손실을 부릅니다 — 손절의 타이밍을 놓치지 마십시오.','예민함으로 인한 주요 인간관계 파탄 — 한 번 틀어지면 회복이 어렵습니다.','외부와의 단절로 정보가 차단되어 큰 흐름을 놓칩니다.'],
+  4:['변화 거부로 인한 시대적 도태 — 세상이 변하는데 혼자 멈춰 있으면 재물도 멈춥니다.','지나친 보수성이 좋은 기회 진입 타이밍을 놓치게 합니다.','고집으로 인한 파트너십 붕괴 — 사업 파트너와의 갈등이 재물 손실로 직결됩니다.'],
+  5:['과도한 걱정과 분석 마비 — 완벽한 타이밍을 기다리다 기회 자체가 사라집니다.','지나친 자기희생으로 번아웃이 찾아오는 시기가 반드시 있습니다.','소심함이 협상력을 떨어뜨려 정당한 보상을 받지 못하는 패턴이 반복됩니다.'],
+  6:['타협 거부로 인한 중요한 계약·인간관계 파탄 — 원칙은 지키되 사람은 잃지 마십시오.','냉정한 태도가 귀인을 멀리 떠나보냅니다.','과도한 자신감으로 인한 레버리지 실패 — 결단력이 무모함으로 변하는 순간입니다.'],
+  7:['완벽주의로 인한 실행 지연 — 준비가 90%여도 10%를 채우려다 기회 자체를 잃습니다.','지나친 비판적 시각이 협력자를 잃게 합니다.','완벽한 상황을 기다리다 인생의 핵심 기회를 흘려보내는 위기가 찾아옵니다.'],
+  8:['분산 투자와 집중력 부족으로 하나도 제대로 완성하지 못하는 시기가 찾아옵니다.','방향 없는 유연함이 주변 사람들에게 신뢰를 잃게 합니다.','넓은 시야가 오히려 깊이를 방해해 전문성을 쌓는 기회를 놓칩니다.'],
+  9:['소극성과 의심이 확실한 기회를 눈앞에서 흘려보냅니다.','감정 기복으로 인한 중요한 관계·계약 파탄이 예고 없이 찾아옵니다.','직관을 신뢰하지 못해 스스로 운을 차단하는 패턴이 반복됩니다.'],
+};
+
+/* ══ 렌더 함수 ══ */
+function renderSingang(pillars, fiveCnt) {
+  const ratio = calcSingang(pillars, fiveCnt);
+  setTimeout(() => {
+    document.getElementById('singang-fill').style.width = ratio + '%';
+    document.getElementById('singang-marker').style.left = ratio + '%';
+  }, 300);
+  const isStrong = ratio > 52;
+  document.getElementById('singang-desc').textContent =
+    isStrong ? `신강 (身强) — 일간 강도 ${ratio}%` : `신약 (身弱) — 일간 강도 ${ratio}%`;
+  document.getElementById('singang-sub').textContent =
+    isStrong
+      ? '일간이 강합니다. 기운을 눌러주는 용신이 필요합니다.'
+      : '일간이 약합니다. 기운을 돋워주는 용신이 필요합니다.';
+}
+
+function renderYongshin(pillars, fiveCnt) {
+  const { yong, hee, gi } = calcYongshin(pillars, fiveCnt);
+  const FIVE_DESC = ['목(木)','화(火)','토(土)','금(金)','수(水)'];
+  document.getElementById('yongshin-row').innerHTML = `
+    <div class="yongshin-item">
+      <div class="yongshin-circle yong">${FIVE[yong]}</div>
+      <div class="yongshin-tag yong">용신 用神</div>
+      <div class="yongshin-meaning">${FIVE_DESC[yong]}<br>가장 필요한 기운</div>
+    </div>
+    <div class="yongshin-item">
+      <div class="yongshin-circle hee">${FIVE[hee]}</div>
+      <div class="yongshin-tag hee">희신 喜神</div>
+      <div class="yongshin-meaning">${FIVE_DESC[hee]}<br>도움이 되는 기운</div>
+    </div>
+    <div class="yongshin-item">
+      <div class="yongshin-circle gi">${FIVE[gi]}</div>
+      <div class="yongshin-tag gi">기신 忌神</div>
+      <div class="yongshin-meaning">${FIVE_DESC[gi]}<br>피해야 할 기운</div>
+    </div>`;
+  document.getElementById('yongshin-desc').textContent =
+    `용신 ${FIVE_KO[yong]}(${FIVE[yong]}) 기운을 가까이 하고, 기신 ${FIVE_KO[gi]}(${FIVE[gi]}) 기운은 멀리하십시오. 용신 색상·방위·직업군과 친해지면 재물운이 열립니다.`;
+}
+
+function renderWealthPeriod(pillars, h) {
+  const cg = pillars[2].cg;
+  const base = WEALTH_BY_CG[cg];
+  const vals = base.map((v, i) => Math.min(99, Math.max(20, v + ((h >> (i * 3)) % 13) - 6)));
+  document.getElementById('wealth-period').innerHTML = WEALTH_PERIODS.map((label, i) => `
+    <div class="wealth-row">
+      <div class="wealth-period-label">${label}</div>
+      <div class="wealth-track">
+        <div class="wealth-fill" id="wf${i}" style="width:0%">
+          <span class="wealth-fill-val">${vals[i]}점</span>
+        </div>
+      </div>
+    </div>`).join('');
+  setTimeout(() => {
+    vals.forEach((v, i) => { document.getElementById('wf'+i).style.width = v+'%'; });
+  }, 400);
+}
+
+function renderCrisis(pillars) {
+  const cg = pillars[2].cg;
+  document.getElementById('crisis-list').innerHTML =
+    CRISIS_BY_CG[cg].map((c, i) =>
+      `<div class="crisis-item"><div class="crisis-num">0${i+1}</div><div class="crisis-body">${c}</div></div>`
+    ).join('');
+}
+
+function renderFatePartner(pillars, gender) {
+  const cg = pillars[2].cg;
+  const d  = FATE_BY_CG[cg];
+  const label = gender === 'm' ? '이상적인 여성 파트너' : '이상적인 남성 파트너';
+  const matchEl = document.getElementById('match-lines');
+  const fateHTML = `
+    <div class="match-card reveal">
+      <div class="match-label">운명의 짝 · ${label}</div>
+      <div class="fate-badge-row">
+        ${d.app.map(t=>`<div class="fate-badge app">${t}</div>`).join('')}
+        ${d.job.map(t=>`<div class="fate-badge job">${t}</div>`).join('')}
+        ${d.pers.map(t=>`<div class="fate-badge pers">${t}</div>`).join('')}
+      </div>
+    </div>`;
+  matchEl.innerHTML = fateHTML + matchEl.innerHTML;
+}
+
+function renderDaewoon(pillars, gender, year) {
+  const { periods, startAge } = calcDaewoon(pillars, gender, year);
+  const currentYear = 2026;
+  document.getElementById('daewoon-intro').textContent =
+    `${startAge}세부터 10년 단위로 대운이 바뀝니다. 현재 어느 대운에 있는지 확인하십시오.`;
+  document.getElementById('daewoon-timeline').innerHTML = periods.map(p => {
+    const endYear = year + p.age + 10;
+    const isCurrent = currentYear >= (year + p.age) && currentYear < endYear;
+    return `<div class="daewoon-item${isCurrent?' current':''}">
+      <div class="daewoon-age">${p.age}세~</div>
+      <div class="daewoon-cg">${CG_SHORT[p.cg]}</div>
+      <div class="daewoon-jj">${JJ_SHORT[p.jj]}</div>
+      <div class="daewoon-name">${CG_NAME[p.cg]}${JJ_NAME[p.jj]}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ 하단 고정 CTA 타이머 ══ */
+let ctaTimerInterval = null;
+function startCtaTimer() {
+  const fixed = document.getElementById('fixed-cta');
+  fixed.classList.add('visible');
+  let secs = 10 * 60 + Math.floor(Math.random() * 180); // 10~13분
+  function tick() {
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    document.getElementById('cta-timer').textContent = m + ':' + s;
+    if (secs > 0) secs--;
+  }
+  tick();
+  ctaTimerInterval = setInterval(tick, 1000);
+}
+
 /* ── 유틸 ── */
 let unlocked = false;
 function hash(str) { let h=0; for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0; return h; }
@@ -1070,6 +1384,14 @@ function readFortune() {
   document.getElementById('fc-year').textContent    = genYearText(pillars, fiveCnt);
   document.getElementById('lucky-txt').textContent  = pick(LUCKY_TEXTS, h, 11);
 
+  /* 새 섹션 렌더 */
+  renderSingang(pillars, fiveCnt);
+  renderYongshin(pillars, fiveCnt);
+  renderWealthPeriod(pillars, h);
+  renderCrisis(pillars);
+  renderDaewoon(pillars, gender, year);
+  renderFatePartner(pillars, gender);
+
   /* 게이지 */
   setTimeout(() => {
     [['g1',g1],['g2',g2],['g3',g3],['g4',g4]].forEach(([id,val]) => {
@@ -1096,6 +1418,8 @@ function readFortune() {
     bindReveal();
     res.scrollIntoView({ behavior:'smooth', block:'start' });
   }, 80);
+  startCtaTimer();
+  document.body.classList.add('has-results');
 }
 
 /* ── 잠금 해제 ── */
