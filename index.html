@@ -309,6 +309,18 @@ select option{background:#2A1F0E;}
 .fate-badge.job{border-color:rgba(74,124,63,.4);color:#7BC86B;}
 .fate-badge.pers{border-color:rgba(36,113,163,.4);color:#88BBDD;}
 
+/* ── 운명의 짝 사진 카드 ── */
+.fate-photo-card{display:flex;gap:1.4rem;align-items:flex-start;margin-bottom:1.4rem;}
+.fate-photo-wrap{flex:0 0 auto;width:100px;height:120px;border-radius:6px;overflow:hidden;border:1px solid rgba(200,150,12,.35);background:rgba(26,18,8,.6);position:relative;}
+.fate-photo-wrap img{width:100%;height:100%;object-fit:cover;filter:sepia(8%) contrast(1.05);}
+.fate-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(26,18,8,.5));pointer-events:none;}
+.fate-photo-info{flex:1;}
+.fate-photo-label{font-size:11px;letter-spacing:3px;color:var(--g);margin-bottom:.6rem;}
+@media(max-width:480px){
+  .fate-photo-card{gap:1rem;}
+  .fate-photo-wrap{width:80px;height:100px;}
+}
+
 /* ── 하단 고정 CTA ── */
 .fixed-cta{position:fixed;bottom:0;left:0;right:0;z-index:9000;background:linear-gradient(to top,rgba(16,10,3,.99),rgba(22,14,5,.96));border-top:1px solid rgba(200,150,12,.4);padding:.8rem 1.25rem .9rem;display:none;backdrop-filter:blur(6px);}
 .fixed-cta.visible{display:block;}
@@ -1057,6 +1069,19 @@ function calcYongshin(pillars, fiveCnt) {
   return { yong, hee, gi, ratio };
 }
 
+/* ══ 운명의 짝 얼굴 사진 배열 ══
+   ★ AI 사진으로 교체하려면 아래 URL 배열을 바꾸면 됩니다.
+   현재는 DiceBear 일러스트 아바타 사용 (seed 값으로 고정)
+   실제 사진은 GitHub lililili 레포에 업로드 후 raw URL로 교체 ★ */
+const FATE_SEEDS_M = ['minjun','junhyuk','seojun','dohyeon','jaewon','hyunwoo','sanghyun','jiho','youngmin','taehoon'];
+const FATE_SEEDS_F = ['jiyeon','subin','minji','yuna','sooyeon','hyein','nayeon','chaeyoung','jisoo','eunji'];
+
+function faceUrl(seed, gender) {
+  const style = 'notionists';
+  const bg = gender === 'm' ? 'b6e3f4,c0aede' : 'ffd5dc,ffdfbf';
+  return `https://api.dicebear.com/9.x/${style}/svg?seed=${seed}&backgroundColor=${bg}&radius=8`;
+}
+
 /* ══ 운명의 짝 데이터 ══ */
 const FATE_BY_CG = {
   0:{app:['키가 크고 단단한 인상','짙은 눈썹·강한 눈빛'],job:['사업가','공무원','건축·설계'],pers:['독립적','신뢰감 강함','묵묵히 지지']},
@@ -1157,18 +1182,35 @@ function renderCrisis(pillars) {
     ).join('');
 }
 
-function renderFatePartner(pillars, gender) {
+function renderFatePartner(pillars, gender, h) {
   const cg = pillars[2].cg;
   const d  = FATE_BY_CG[cg];
-  const label = gender === 'm' ? '이상적인 여성 파트너' : '이상적인 남성 파트너';
+  const isMyMale = gender === 'm';
+  const label = isMyMale ? '운명의 여성 파트너' : '운명의 남성 파트너';
+
+  // 사주 해시 기반으로 사진 자동 선택
+  const seeds = isMyMale ? FATE_SEEDS_F : FATE_SEEDS_M;
+  const photoGender = isMyMale ? 'f' : 'm';
+  const seed = seeds[h % seeds.length];
+  const photoUrl = faceUrl(seed, photoGender);
+
   const matchEl = document.getElementById('match-lines');
   const fateHTML = `
     <div class="match-card reveal">
-      <div class="match-label">운명의 짝 · ${label}</div>
-      <div class="fate-badge-row">
-        ${d.app.map(t=>`<div class="fate-badge app">${t}</div>`).join('')}
-        ${d.job.map(t=>`<div class="fate-badge job">${t}</div>`).join('')}
-        ${d.pers.map(t=>`<div class="fate-badge pers">${t}</div>`).join('')}
+      <div class="fate-photo-card">
+        <div class="fate-photo-wrap">
+          <img src="${photoUrl}" alt="운명의 짝" loading="lazy">
+        </div>
+        <div class="fate-photo-info">
+          <div class="fate-photo-label">${label}</div>
+          <div class="fate-badge-row">
+            ${d.app.map(t=>`<div class="fate-badge app">${t}</div>`).join('')}
+          </div>
+          <div class="fate-badge-row">
+            ${d.job.map(t=>`<div class="fate-badge job">${t}</div>`).join('')}
+            ${d.pers.map(t=>`<div class="fate-badge pers">${t}</div>`).join('')}
+          </div>
+        </div>
       </div>
     </div>`;
   matchEl.innerHTML = fateHTML + matchEl.innerHTML;
@@ -1390,7 +1432,7 @@ function readFortune() {
   renderWealthPeriod(pillars, h);
   renderCrisis(pillars);
   renderDaewoon(pillars, gender, year);
-  renderFatePartner(pillars, gender);
+  renderFatePartner(pillars, gender, h);
 
   /* 게이지 */
   setTimeout(() => {
