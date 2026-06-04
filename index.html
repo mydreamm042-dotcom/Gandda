@@ -1189,8 +1189,8 @@ function renderFiveDiagram(fiveCnt) {
     svgHTML += `<line x1="${a.x+nx*pad}" y1="${a.y+ny*pad}" x2="${b.x-nx*pad}" y2="${b.y-ny*pad}" stroke="rgba(100,180,100,.45)" stroke-width="1.5" marker-end="url(#arr-g)"/>`;
   }
   // 상극: 목극토(0→2), 화극금(1→3), 토극수(2→4), 금극목(3→0), 수극화(4→1)
-  const克 = [[0,2],[1,3],[2,4],[3,0],[4,1]];
-  克.forEach(([ai, bi]) => {
+  const geuk = [[0,2],[1,3],[2,4],[3,0],[4,1]];
+  geuk.forEach(([ai, bi]) => {
     const a = pts[ai], b = pts[bi];
     const dx = b.x-a.x, dy = b.y-a.y, len = Math.sqrt(dx*dx+dy*dy);
     const nx = dx/len, ny = dy/len, pad = 27;
