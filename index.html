@@ -37,10 +37,8 @@ body{
 /* ── 스크롤 애니메이션 ── */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.in-view{opacity:1;transform:none;}
-.reveal-up{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
-.reveal-up.in-view{opacity:1;transform:none;}
 .d1{transition-delay:.06s}.d2{transition-delay:.14s}.d3{transition-delay:.22s}
-.d4{transition-delay:.30s}.d5{transition-delay:.38s}.d6{transition-delay:.46s}
+.d4{transition-delay:.30s}
 
 /* ── 레이아웃 ── */
 .wrap{max-width:720px;margin:0 auto;padding:0 1.25rem 7rem;position:relative;z-index:1;}
@@ -170,8 +168,6 @@ select option{background:#2A1F0E;}
 .five-col{display:flex;flex-direction:column;align-items:center;flex:1;gap:3px;}
 .five-col-bar{width:100%;border-radius:3px 3px 0 0;transition:height 1.4s cubic-bezier(.4,0,.2,1);}
 .five-col-cnt{font-size:11px;color:var(--i3);font-weight:700;}
-.five-col-label{display:flex;flex-direction:column;align-items:center;gap:1px;}
-.five-col-label-ko{font-size:11px;color:var(--i2);}
 .five-bar-labels{display:flex;gap:8px;padding:4px 4px 0;}
 .five-bar-label-item{flex:1;text-align:center;}
 .five-bar-label-ko{font-size:11px;color:var(--i2);}
@@ -327,7 +323,6 @@ select option{background:#2A1F0E;}
 
 /* ── 요소별 블러 ── */
 .el-blur{filter:blur(5px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
-.el-blur-strong{filter:blur(10px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
 
 /* ── 황금돼지 말풍선 ── */
 .pig-bubble-wrap{display:flex;justify-content:center;padding:2rem 1rem 1.5rem;}
@@ -382,7 +377,6 @@ body.has-results{padding-bottom:64px;}
   .pillars-wrap{gap:5px;}
   .pillar-top{font-size:20px;}
   .pillar-bot{font-size:18px;}
-  .score-num{font-size:26px;}
   .job-grid{grid-template-columns:1fr;}
 }
 </style>
@@ -714,12 +708,11 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.10, rootMargin: '0px 0px -30px 0px' });
 
 function bindReveal() {
-  document.querySelectorAll('.reveal, .reveal-up').forEach(el => revealObserver.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 document.addEventListener('DOMContentLoaded', bindReveal);
 
 /* ══ 사주 기초 데이터 ══ */
-const CHEONGAN = ['갑(甲)','을(乙)','병(丙)','정(丁)','무(戊)','기(己)','경(庚)','신(辛)','임(壬)','계(癸)'];
 const CG_SHORT = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 const CG_NAME  = ['갑','을','병','정','무','기','경','신','임','계'];
 const JIJI     = ['자(子)','축(丑)','인(寅)','묘(卯)','진(辰)','사(巳)','오(午)','미(未)','신(申)','유(酉)','술(戌)','해(亥)'];
@@ -728,7 +721,6 @@ const JJ_NAME  = ['자','축','인','묘','진','사','오','미','신','유','�
 const ZODIAC   = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
 const FIVE     = ['木','火','土','金','水'];
 const FIVE_KO  = ['목','화','토','금','수'];
-const FIVE_COLOR = ['#4A7C3F','#C0392B','#B5860D','#C8960C','#2471A3'];
 const CG_FIVE  = [0,0,1,1,2,2,3,3,4,4];
 const JJ_FIVE  = [4,2,0,0,2,1,1,2,3,3,2,4];
 
@@ -785,27 +777,6 @@ const CG_NATURE = {
   9:{name:'계수(癸水)',core:'깊은 샘처럼 고요하지만 예민하고 감성적인 기운',str:'직관·감수성·섬세함',weak:'소극적임·의심·감정 기복'},
 };
 
-const JJ_NATURE = {
-  0:'자수(子水) — 총명하고 활동적이며 변화를 즐김',
-  1:'축토(丑土) — 묵묵히 쌓아가는 끈기와 성실함',
-  2:'인목(寅木) — 호기심 강하고 개척 정신이 넘침',
-  3:'묘목(卯木) — 감성 풍부하고 예술적 감각이 뛰어남',
-  4:'진토(辰土) — 카리스마와 실행력을 겸비함',
-  5:'사화(巳火) — 예리한 직관과 탐구심이 강함',
-  6:'오화(午火) — 열정적이고 즉흥적인 에너지가 넘침',
-  7:'미토(未土) — 따뜻하고 배려심 깊으며 인내력이 강함',
-  8:'신금(申金) — 빠른 판단력과 변화 대응 능력이 탁월함',
-  9:'유금(酉金) — 날카롭고 세련된 심미안과 집중력을 지님',
-  10:'술토(戌土) — 의리 있고 신념이 강하며 보수적 성향',
-  11:'해수(亥水) — 자유로운 영혼이며 직관이 뛰어남',
-};
-
-const JJ_SEASON = {
-  0:'수(水) 강한 한겨울',1:'토(土) 겨울 끝자락',2:'목(木) 봄기운 시작',
-  3:'목(木) 봄의 절정',4:'토(土) 봄에서 여름 전환',5:'화(火) 초여름',
-  6:'화(火) 한여름',7:'토(土) 여름 끝자락',8:'금(金) 초가을',
-  9:'금(金) 가을의 절정',10:'토(土) 가을에서 겨울 전환',11:'수(水) 초겨울',
-};
 
 const FIVE_MONEY = {
   0:{strong:'재물이 꾸준히 성장하는 목(木) 기운. 장기 투자와 사업 확장에 유리합니다.',weak:'수(水) 기운이 약해 지혜와 유연성을 보완해야 합니다.'},
@@ -864,14 +835,12 @@ function makeVoice(text) {
 
 function genGreetingHTML(pillars, fiveCnt, gender) {
   const dayCG = pillars[2].cg;
-  const dayJJ = pillars[2].jj;
   const nat   = CG_NATURE[dayCG];
   const maxF  = fiveCnt.indexOf(Math.max(...fiveCnt));
   const minF  = fiveCnt.indexOf(Math.min(...fiveCnt));
-  const genWord = gender === 'm' ? '그대' : '그대';
 
   let html = '';
-  html += makeVoice(`일간 ${nat.name}으로 태어난 ${genWord}의 사주가 내 눈앞에 펼쳐졌다.`);
+  html += makeVoice(`일간 ${nat.name}으로 태어난 그대의 사주가 내 눈앞에 펼쳐졌다.`);
   html += makeQuote(`${nat.core}`);
   html += makeLine(`${nat.str.split('·')[0]}이 뛰어난 사주다. 그러나 동시에 ${nat.weak.split('·')[0]}이 발목을 잡는 부분이기도 하다.`);
   html += makeLine(`스스로도 느끼고 있을 것이다. 열심히 하는데 왜 결과가 느린가. 왜 나는 이 부분에서 늘 같은 실수를 반복하는가. 그 답의 일부가 바로 당신의 타고난 기운에 있다.`);
@@ -881,10 +850,7 @@ function genGreetingHTML(pillars, fiveCnt, gender) {
   return html;
 }
 
-function genTeaserHTML(pillars) {
-  const dayCG = pillars[2].cg;
-  const moJJ  = pillars[1].jj;
-  const nat   = CG_NATURE[dayCG];
+function genTeaserHTML() {
   let html = '';
   html += makeLine(`당신의 기운이 지금 어떤 방향으로 흐르는지, 태어난 달의 계절 기운과 어떻게 연결되는지 — 자세한 풀이가 아래에 준비되어 있다.`);
   html += makeQuote(`지금 이 시기에 무엇을 잡고, 무엇을 놓아야 하는가.`);
@@ -893,7 +859,6 @@ function genTeaserHTML(pillars) {
 
 function genInvestHTML(pillars, fiveCnt) {
   const dayCG = pillars[2].cg;
-  const moJJ  = pillars[1].jj;
   const nat   = CG_NATURE[dayCG];
   const maxF  = fiveCnt.indexOf(Math.max(...fiveCnt));
   const minF  = fiveCnt.indexOf(Math.min(...fiveCnt));
@@ -984,7 +949,6 @@ function genMatchHTML(pillars, fiveCnt) {
 
 function genSuccessText(pillars, fiveCnt) {
   const dayCG = pillars[2].cg;
-  const dayJJ = pillars[2].jj;
   const nat   = CG_NATURE[dayCG];
   const successKey = {
     0:`당신의 성공은 새로운 길을 여는 데 있습니다.\n\n남들이 가지 않은 길을 먼저 가는 용기가 이 사주의 핵심입니다. 혼자 가는 것보다 한 명의 믿을 수 있는 동료와 함께 갈 때 그 힘이 배가됩니다.\n\n엄선비도 황금돼지를 혼자 발견했지만, 그 복을 나누며 더 큰 세상을 얻었습니다.`,
@@ -1003,8 +967,6 @@ function genSuccessText(pillars, fiveCnt) {
 
 function genGeneralText(pillars, fiveCnt) {
   const maxF = fiveCnt.indexOf(Math.max(...fiveCnt));
-  const yeCG = pillars[0].cg;
-  const moJJ = pillars[1].jj;
   const generalByFive = {
     0:`목(木) 기운이 강한 사주는 재물이 꾸준히 성장하는 형태로 찾아옵니다.\n\n갑자기 터지는 갑자기 생기는 큰돈보다 씨앗을 심고 키우듯 천천히 쌓이는 재물운입니다. 서두르지 마십시오. 지금 심는 것이 반드시 자랍니다.`,
     1:`화(火) 기운이 강한 사주는 사람을 통해 재물이 흐릅니다.\n\n사람 관계에 투자하는 것이 가장 확실한 재테크입니다. 당신의 열정과 표현력이 재물을 끌어당기는 자석입니다.`,
@@ -1428,7 +1390,6 @@ function startCtaTimer() {
 /* ── 유틸 ── */
 let unlocked = false;
 function hash(str) { let h=0; for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0; return h; }
-function stars(n) { const f=Math.round(n/20); return '★'.repeat(Math.max(0,Math.min(5,f)))+'☆'.repeat(5-Math.max(0,Math.min(5,f))); }
 function pick(arr, h, shift) { return arr[((h>>shift)>>>0)%arr.length]; }
 
 /* ── 멀티스텝 폼 ── */
@@ -1565,7 +1526,7 @@ function readFortune() {
 
   /* 동적 HTML 삽입 */
   document.getElementById('greeting-lines').innerHTML  = genGreetingHTML(pillars, fiveCnt, gender);
-  document.getElementById('teaser-lines').innerHTML    = genTeaserHTML(pillars);
+  document.getElementById('teaser-lines').innerHTML    = genTeaserHTML();
   document.getElementById('invest-lines').innerHTML    = genInvestHTML(pillars, fiveCnt);
   document.getElementById('job-grid').innerHTML        = JOB_BY_CG[pillars[2].cg].jobs.map((j, i) =>
     `<div class="job-card reveal${i >= 2 ? ' el-blur pw-hide' : ''}"><div class="job-card-body">${j}</div></div>`
@@ -1625,9 +1586,9 @@ function unlock() {
   if (unlocked) return;
   unlocked = true;
 
-  // 요소별 블러 해제 (el-blur, el-blur-strong)
-  document.querySelectorAll('.el-blur, .el-blur-strong').forEach(el => {
-    el.classList.remove('el-blur','el-blur-strong');
+  // 요소별 블러 해제
+  document.querySelectorAll('.el-blur').forEach(el => {
+    el.classList.remove('el-blur');
   });
   // 얼굴 사진 블러 해제
   document.querySelectorAll('.pw-hide-img').forEach(img => {
