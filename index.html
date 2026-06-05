@@ -601,10 +601,8 @@ body.has-results{padding-bottom:64px;}
       </div>
 
       <div class="divider">추천 직업 · 적성</div>
-      <div class="pw-hide el-blur" id="job-grid-wrap">
-        <div class="job-grid" id="job-grid"></div>
-        <div id="job-lines"></div>
-      </div>
+      <div class="job-grid" id="job-grid"></div>
+      <div id="job-lines"></div>
       <!-- 투자운 풀이 -->
       <div id="invest-lines"></div>
     </div>
@@ -940,10 +938,15 @@ function genJobHTML(pillars, fiveCnt) {
   const maxF  = fiveCnt.indexOf(Math.max(...fiveCnt));
   const jd = JOB_BY_CG[dayCG];
 
+  const aptSents = APTITUDE_BY_CG[dayCG].split('. ');
+  const aptVisible = aptSents.slice(0, 3).join('. ') + '.';
+  const aptHidden  = aptSents.slice(3).join('. ');
+
   let html = '';
   html += makeVoice(`당신의 타고난 기운이 가장 크게 발휘되는 직업과 분야가 있다.`);
   html += makeQuote(jd.reason);
-  html += makeLine(APTITUDE_BY_CG[dayCG]);
+  html += makeLine(aptVisible);
+  html += `<div class="pig-line el-blur pw-hide reveal">${aptHidden}</div>`;
   html += makeLine(`${JOB_BY_FIVE[maxF]}`);
   html += makeVoice(`재물은 잘 맞는 일에서 가장 빠르게 불어난다. 억지로 버티는 자리에서는 황금돼지의 기운도 들어오지 못한다.`);
   return html;
@@ -1564,8 +1567,8 @@ function readFortune() {
   document.getElementById('greeting-lines').innerHTML  = genGreetingHTML(pillars, fiveCnt, gender);
   document.getElementById('teaser-lines').innerHTML    = genTeaserHTML(pillars);
   document.getElementById('invest-lines').innerHTML    = genInvestHTML(pillars, fiveCnt);
-  document.getElementById('job-grid').innerHTML        = JOB_BY_CG[pillars[2].cg].jobs.map(j =>
-    `<div class="job-card reveal"><div class="job-card-body">${j}</div></div>`
+  document.getElementById('job-grid').innerHTML        = JOB_BY_CG[pillars[2].cg].jobs.map((j, i) =>
+    `<div class="job-card reveal${i >= 2 ? ' el-blur pw-hide' : ''}"><div class="job-card-body">${j}</div></div>`
   ).join('');
   document.getElementById('job-lines').innerHTML       = genJobHTML(pillars, fiveCnt);
   document.getElementById('match-lines').innerHTML     = genMatchHTML(pillars, fiveCnt);
