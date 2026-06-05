@@ -1196,7 +1196,16 @@ function renderFiveDiagram(fiveCnt) {
     const nx = dx/len, ny = dy/len, pad = 27;
     svgHTML += `<line x1="${a.x+nx*pad}" y1="${a.y+ny*pad}" x2="${b.x-nx*pad}" y2="${b.y-ny*pad}" stroke="rgba(180,80,80,.4)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>`;
   });
-  svg.innerHTML = svgHTML;
+  // iOS Safari에서 svg.innerHTML 미지원 대응
+  try {
+    svg.innerHTML = svgHTML;
+  } catch(e) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + svgHTML + '</svg>';
+    const nodes = Array.from(tmp.firstChild.childNodes);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    nodes.forEach(n => svg.appendChild(document.adoptNode(n)));
+  }
 
   // 노드 배치
   const pentagon = document.getElementById('five-pentagon');
@@ -1550,7 +1559,7 @@ function readFortune() {
   `).join('');
 
   /* 오행 다이어그램 + 컬럼 바 */
-  renderFiveDiagram(fiveCnt);
+  try { renderFiveDiagram(fiveCnt); } catch(e) { console.warn('오행 다이어그램 오류:', e); }
 
   /* 타이틀 */
   const zodiac = ZODIAC[(((year-4)%12)+12)%12];
