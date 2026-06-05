@@ -361,6 +361,8 @@ select option{background:#2A1F0E;}
 
 /* ── 인라인 잠금 패널 ── */
 .inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
+.blur-overlay-wrap{position:relative;}
+.blur-overlay-wrap>.inline-lock{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;z-index:5;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);}
 .inline-lock-head{display:flex;align-items:center;gap:.55rem;font-size:13px;color:#E8B84B;font-weight:700;letter-spacing:1.5px;margin-bottom:.9rem;}
 .inline-lock-head svg{width:18px;height:18px;flex-shrink:0;}
 .inline-lock-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;}
@@ -611,18 +613,20 @@ body.has-results{padding-bottom:64px;}
       </div>
 
       <div class="divider">추천 직업 · 적성</div>
-      <div class="job-grid" id="job-grid"></div>
-      <div id="job-lines"></div>
-      <!-- 투자운 풀이 -->
-      <div id="invest-lines"></div>
-      <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
-        <ul class="inline-lock-list">
-          <li>숨겨진 추천 직업 2가지 전체 공개</li>
-          <li>나머지 적성 풀이 · 잠재 강점 심층 분석</li>
-          <li>재물이 가장 빠르게 불어나는 분야</li>
-          <li>일간별 최고 성과 루틴 & 커리어 전략</li>
-        </ul>
+      <div class="blur-overlay-wrap">
+        <div class="job-grid" id="job-grid"></div>
+        <div id="job-lines"></div>
+        <!-- 투자운 풀이 -->
+        <div id="invest-lines"></div>
+        <div class="inline-lock el-lock">
+          <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+          <ul class="inline-lock-list">
+            <li>숨겨진 추천 직업 2가지 전체 공개</li>
+            <li>나머지 적성 풀이 · 잠재 강점 심층 분석</li>
+            <li>재물이 가장 빠르게 불어나는 분야</li>
+            <li>일간별 최고 성과 루틴 & 커리어 전략</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -645,16 +649,17 @@ body.has-results{padding-bottom:64px;}
     <div class="rblock reveal" id="block-crisis">
       <div class="rblock-eye">찾아올 위기 · 일부 미리보기</div>
       <div class="rblock-title" id="crisis-title">찾아올 위기</div>
-      <div class="crisis-list" id="crisis-list"></div>
-
-      <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
-        <ul class="inline-lock-list">
-          <li>잠긴 위기 2가지 전체 내용 공개</li>
-          <li>위기별 발생 시기 & 지속 기간</li>
-          <li>각 위기를 피하거나 줄이는 대처법</li>
-          <li>위기 이후 반등 타이밍 분석</li>
-        </ul>
+      <div class="blur-overlay-wrap">
+        <div class="crisis-list" id="crisis-list"></div>
+        <div class="inline-lock el-lock">
+          <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+          <ul class="inline-lock-list">
+            <li>잠긴 위기 4가지 전체 내용 공개</li>
+            <li>위기별 발생 시기 & 지속 기간</li>
+            <li>각 위기를 피하거나 줄이는 대처법</li>
+            <li>위기 이후 반등 타이밍 분석</li>
+          </ul>
+        </div>
       </div>
       <!-- 황금돼지 말풍선 -->
       <div class="pig-bubble-wrap">
@@ -945,15 +950,12 @@ function genJobHTML(pillars, fiveCnt) {
   const maxF  = fiveCnt.indexOf(Math.max(...fiveCnt));
   const jd = JOB_BY_CG[dayCG];
 
-  const aptSents = APTITUDE_BY_CG[dayCG].split('. ');
-  const aptVisible = aptSents.slice(0, 3).join('. ') + '.';
-  const aptHidden  = aptSents.slice(3).join('. ');
+  const aptText = APTITUDE_BY_CG[dayCG];
 
   let html = '';
   html += makeVoice(`당신의 타고난 기운이 가장 크게 발휘되는 직업과 분야가 있다.`);
   html += makeQuote(jd.reason);
-  html += makeLine(aptVisible);
-  html += `<div class="pig-line el-blur pw-hide reveal">${aptHidden}</div>`;
+  html += `<div class="pig-line el-blur pw-hide reveal">${aptText}</div>`;
   html += makeLine(`${JOB_BY_FIVE[maxF]}`);
   html += makeVoice(`재물은 잘 맞는 일에서 가장 빠르게 불어난다. 억지로 버티는 자리에서는 황금돼지의 기운도 들어오지 못한다.`);
   return html;
@@ -1318,7 +1320,7 @@ function renderCrisis(pillars) {
   }
   document.getElementById('crisis-list').innerHTML =
     CRISIS_BY_CG[cg].map((c, i) => {
-      const isBlurred = i >= 3;
+      const isBlurred = i >= 1;
       return `<div class="crisis-item${isBlurred?' el-blur pw-hide':''}">
         <div class="crisis-num">0${i+1}</div>
         <div class="crisis-body">${c}</div>
