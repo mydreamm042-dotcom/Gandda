@@ -360,14 +360,14 @@ select option{background:#2A1F0E;}
 
 
 /* ── 인라인 잠금 패널 ── */
-.inline-lock{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);border:1px solid rgba(99,179,237,.25);border-radius:14px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.45);}
-.inline-lock-head{display:flex;align-items:center;gap:.55rem;font-size:13px;color:#63b3ed;font-weight:700;letter-spacing:1.5px;margin-bottom:.9rem;}
+.inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
+.inline-lock-head{display:flex;align-items:center;gap:.55rem;font-size:13px;color:#E8B84B;font-weight:700;letter-spacing:1.5px;margin-bottom:.9rem;}
 .inline-lock-head svg{width:18px;height:18px;flex-shrink:0;}
 .inline-lock-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;}
-.inline-lock-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:rgba(255,255,255,.78);line-height:1.45;}
-.inline-lock-list li::before{content:'✓';color:#63b3ed;font-weight:700;margin-top:.05rem;flex-shrink:0;}
-.inline-lock-cta{display:block;width:100%;margin-top:1.1rem;padding:.75rem;background:linear-gradient(90deg,#2b6cb0,#2c5282);border:none;border-radius:8px;font-size:13px;font-weight:700;color:#fff;letter-spacing:2px;cursor:pointer;text-align:center;}
-.inline-lock-cta:hover{filter:brightness(1.12);}
+.inline-lock-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:#C8B084;line-height:1.45;}
+.inline-lock-list li::before{content:'✓';color:#C8960C;font-weight:700;margin-top:.05rem;flex-shrink:0;}
+.inline-lock-cta{display:block;width:100%;margin-top:1.1rem;padding:.75rem;background:linear-gradient(90deg,#C8960C,#D4A017);border:none;border-radius:6px;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:700;color:#1A1208;letter-spacing:3px;cursor:pointer;text-align:center;}
+.inline-lock-cta:hover{filter:brightness(1.1);}
 
 /* ── 토스트 ── */
 .toast{display:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g);color:var(--s2);border-radius:3px;padding:.75rem 2.25rem;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;letter-spacing:3px;z-index:9999;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap;}
@@ -603,7 +603,7 @@ body.has-results{padding-bottom:64px;}
         <div class="pw-hide el-blur"><div class="g-head"><span>인복운</span><span id="g4v">??%</span></div><div class="g-track"><div class="g-fill" id="g4" style="width:0%"></div></div></div>
       </div>
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#63b3ed" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
         <ul class="inline-lock-list">
           <li>내 투자운 수치 · 올해 투자 타이밍</li>
           <li>사업운 흐름 · 확장 vs 수성 판단</li>
@@ -619,7 +619,7 @@ body.has-results{padding-bottom:64px;}
       <!-- 투자운 풀이 -->
       <div id="invest-lines"></div>
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#63b3ed" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
         <ul class="inline-lock-list">
           <li>숨겨진 추천 직업 2가지 전체 공개</li>
           <li>나머지 적성 풀이 · 잠재 강점 심층 분석</li>
@@ -635,7 +635,7 @@ body.has-results{padding-bottom:64px;}
       <div class="rblock-eye">운명의 짝 · 일부 미리보기</div>
       <div id="match-lines"></div>
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#63b3ed" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
         <ul class="inline-lock-list">
           <li>운명의 짝 외모·직업·성격 전체 공개</li>
           <li>만나는 시기 · 인연의 계절 분석</li>
@@ -653,7 +653,7 @@ body.has-results{padding-bottom:64px;}
       <div class="crisis-list" id="crisis-list"></div>
 
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#63b3ed" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
         <ul class="inline-lock-list">
           <li>잠긴 위기 2가지 전체 내용 공개</li>
           <li>위기별 발생 시기 & 지속 기간</li>
