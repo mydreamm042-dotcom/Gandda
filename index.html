@@ -622,6 +622,7 @@ body.has-results{padding-bottom:64px;}
           <li>일간별 최고 성과 루틴 & 커리어 전략</li>
         </ul>
       </div>
+      <div id="job-after"></div>
       <!-- 투자운 풀이 -->
       <div id="invest-lines"></div>
     </div>
@@ -940,15 +941,18 @@ const APTITUDE_BY_CG = {
   9:`당신은 섬세한 감수성과 날카로운 직관으로 사람의 마음을 읽는 능력이 뛰어납니다. 트렌드를 누구보다 먼저 감지하고, 그 감각을 표현으로 연결하는 창의력이 강점입니다. 예술·음악·상담처럼 감성이 직업이 되는 분야에서 재능이 폭발하며, 사람의 내면을 다루는 일에서 깊은 신뢰를 받습니다. 공감 능력이 높아 주변 사람들이 자연스럽게 속마음을 털어놓고, 그 관계가 장기적인 인복으로 이어집니다. 감각적인 안목이 뛰어나 스타일링·뷰티·콘텐츠 분야에서도 독창적인 결과물을 만들어냅니다. 직관을 믿고 행동으로 옮기는 결단력을 키우면 재물운이 빠르게 열립니다. 당신의 감성이 세상과 만나는 접점이 곧 재물의 통로입니다.`,
 };
 
-function genJobHTML(pillars, fiveCnt) {
+function genJobHTML(pillars) {
   const dayCG = pillars[2].cg;
-  const maxF  = fiveCnt.indexOf(Math.max(...fiveCnt));
   const jd = JOB_BY_CG[dayCG];
-
   let html = '';
   html += makeVoice(`당신의 타고난 기운이 가장 크게 발휘되는 직업과 분야가 있다.`);
   html += makeQuote(jd.reason);
   html += `<div class="pig-line el-blur pw-hide reveal">${APTITUDE_BY_CG[dayCG]}</div>`;
+  return html;
+}
+function genJobAfterHTML(pillars, fiveCnt) {
+  const maxF = fiveCnt.indexOf(Math.max(...fiveCnt));
+  let html = '';
   html += makeLine(`${JOB_BY_FIVE[maxF]}`);
   html += makeVoice(`재물은 잘 맞는 일에서 가장 빠르게 불어난다. 억지로 버티는 자리에서는 황금돼지의 기운도 들어오지 못한다.`);
   return html;
@@ -1568,7 +1572,8 @@ function readFortune() {
   document.getElementById('job-grid').innerHTML        = JOB_BY_CG[pillars[2].cg].jobs.map((j, i) =>
     `<div class="job-card reveal${i >= 2 ? ' el-blur pw-hide' : ''}"><div class="job-card-body">${j}</div></div>`
   ).join('');
-  document.getElementById('job-lines').innerHTML       = genJobHTML(pillars, fiveCnt);
+  document.getElementById('job-lines').innerHTML       = genJobHTML(pillars);
+  document.getElementById('job-after').innerHTML       = genJobAfterHTML(pillars, fiveCnt);
   document.getElementById('match-lines').innerHTML     = genMatchHTML(pillars, fiveCnt);
 
   document.getElementById('fc-success').textContent = genSuccessText(pillars, fiveCnt);
