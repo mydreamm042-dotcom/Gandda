@@ -685,15 +685,6 @@ body.has-results{padding-bottom:64px;}
       <div class="rblock-eye">운명의 짝 · 일부 미리보기</div>
       <div id="match-lines"></div>
       <div id="fate-extra-section" class="hidden"></div>
-      <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
-        <ul class="inline-lock-list">
-          <li>운명의 짝 외모·직업·성격 전체 공개</li>
-          <li>만나는 시기 · 인연의 계절 분석</li>
-          <li>궁합 점수 & 관계 유지 비결</li>
-          <li>인연을 당기는 나만의 행동 전략</li>
-        </ul>
-      </div>
     </div>
 
     <!-- ④ 찾아올 위기 — 3개 공개, 2개 블러 -->
@@ -1513,6 +1504,15 @@ function renderFateExtra(pillars, h) {
         ${timingCalHTML(d.timing)}
       </div>
       <div class="fate-season reveal">${seasonHTML}</div>
+    </div>
+    <div class="inline-lock el-lock">
+      <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+      <ul class="inline-lock-list">
+        <li>운명의 짝 외모·직업·성격 전체 공개</li>
+        <li>만나는 시기 · 인연의 계절 분석</li>
+        <li>궁합 점수 &amp; 관계 유지 비결</li>
+        <li>인연을 당기는 나만의 행동 전략</li>
+      </ul>
     </div>
     <div class="divider" style="margin:1.2rem 0 .9rem;">궁합 점수 & 관계 유지 비결</div>
     <div class="compat-wrap reveal"><div class="compat-score-row">${ringHTML}${barsHTML}</div>
