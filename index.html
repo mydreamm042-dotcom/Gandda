@@ -367,7 +367,59 @@ select option{background:#2A1F0E;}
 .inline-lock-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:#C8B084;line-height:1.45;}
 .inline-lock-list li::before{content:'✓';color:#C8960C;font-weight:700;margin-top:.05rem;flex-shrink:0;}
 
-/* ── 토스트 ── */
+/* ── 타이밍 달력 ── */
+.timing-section{margin:1.2rem 0;}
+.timing-section-title{font-size:11px;letter-spacing:3px;color:var(--g);margin-bottom:.6rem;}
+.timing-cal{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:.4rem;}
+.timing-month{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;border-radius:5px;}
+.timing-month-num{font-size:8px;color:var(--i3);}
+.timing-month-dot{width:9px;height:9px;border-radius:50%;}
+.timing-month.t3{background:rgba(200,150,12,.14);}.timing-month.t3 .timing-month-dot{background:var(--g);box-shadow:0 0 5px rgba(200,150,12,.55);}
+.timing-month.t2{background:rgba(200,150,12,.07);}.timing-month.t2 .timing-month-dot{background:rgba(200,150,12,.6);}
+.timing-month.t1{background:transparent;}.timing-month.t1 .timing-month-dot{background:rgba(255,255,255,.15);}
+.timing-month.t0{background:rgba(139,32,32,.07);}.timing-month.t0 .timing-month-dot{background:rgba(139,32,32,.55);}
+.timing-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--i3);margin-bottom:.7rem;}
+.timing-legend span{display:flex;align-items:center;gap:3px;}
+.timing-legend .ld{width:7px;height:7px;border-radius:50%;display:inline-block;}
+
+/* ── 커리어 루틴 ── */
+.career-routine{margin:1.2rem 0;background:rgba(42,31,14,.55);border:1px solid rgba(200,150,12,.2);border-radius:10px;padding:1.1rem 1.3rem;}
+.career-routine-title{font-size:11px;letter-spacing:3px;color:var(--g);margin-bottom:.9rem;}
+.career-tip{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid rgba(200,150,12,.09);font-size:13px;color:var(--i2);line-height:1.65;}
+.career-tip:last-child{border-bottom:none;padding-bottom:0;}
+.career-tip-num{min-width:20px;height:20px;border-radius:50%;background:rgba(200,150,12,.18);color:var(--g2);font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+
+/* ── 궁합 & 인연 ── */
+.compat-wrap{margin:.8rem 0 1.2rem;}
+.compat-score-row{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;}
+.compat-ring{position:relative;width:72px;height:72px;flex-shrink:0;}
+.compat-ring svg{width:72px;height:72px;}
+.compat-ring-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:var(--g2);font-family:'Noto Serif KR',serif;}
+.compat-labels{flex:1;display:flex;flex-direction:column;gap:.45rem;}
+.compat-bar-row{display:grid;grid-template-columns:4.5rem 1fr 2rem;align-items:center;gap:.4rem;font-size:11px;}
+.compat-bar-label{color:var(--i3);}
+.compat-bar-track{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.compat-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#C8960C,#E8B84B);transition:width 1s ease;}
+.compat-bar-val{color:var(--g2);text-align:right;}
+.fate-season{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:.8rem 0 1rem;}
+.fate-season-card{background:rgba(42,31,14,.5);border:1px solid rgba(200,150,12,.18);border-radius:8px;padding:.65rem .3rem;text-align:center;}
+.fate-season-card.peak{border-color:var(--g);background:rgba(200,150,12,.1);}
+.fate-season-emoji{font-size:17px;margin-bottom:.2rem;}
+.fate-season-name{font-size:12px;color:var(--g2);}
+.fate-season-sub{font-size:9px;color:var(--i3);margin-top:.1rem;}
+.fate-action-list{list-style:none;padding:0;margin:.8rem 0 0;display:flex;flex-direction:column;gap:.6rem;}
+.fate-action-list li{display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--i2);line-height:1.55;}
+.fate-action-list li::before{content:'◈';color:var(--g);flex-shrink:0;font-size:10px;margin-top:.3rem;}
+
+/* ── 위기 확장 메타 ── */
+.crisis-item-ext{margin-top:.55rem;display:flex;flex-wrap:wrap;gap:.35rem .8rem;}
+.crisis-ext-tag{display:flex;align-items:baseline;gap:.35rem;font-size:11px;}
+.crisis-ext-label{font-size:9px;letter-spacing:1.5px;color:var(--g);white-space:nowrap;padding:1px 5px;border:1px solid rgba(200,150,12,.3);border-radius:3px;}
+.crisis-ext-val{color:var(--i2);}
+.crisis-cope-block{margin-top:.5rem;padding-top:.5rem;border-top:1px solid rgba(200,150,12,.1);display:flex;flex-direction:column;gap:.35rem;}
+.crisis-rebound{color:rgba(232,184,75,.8);font-style:italic;}
+
+
 .toast{display:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--g);color:var(--s2);border-radius:3px;padding:.75rem 2.25rem;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;letter-spacing:3px;z-index:9999;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap;}
 .toast.show{display:block;opacity:1;transform:translateX(-50%) translateY(0);}
 
@@ -609,6 +661,7 @@ body.has-results{padding-bottom:64px;}
           <li>인복운 분석 · 귀인이 오는 시기</li>
         </ul>
       </div>
+      <div id="gauge-timing-section" class="hidden"></div>
 
       <div class="divider">추천 직업 · 적성</div>
       <div class="job-grid" id="job-grid"></div>
@@ -623,6 +676,7 @@ body.has-results{padding-bottom:64px;}
         </ul>
       </div>
       <div id="job-after"></div>
+      <div id="career-routine-section" class="hidden"></div>
       <!-- 투자운 풀이 -->
       <div id="invest-lines"></div>
     </div>
@@ -640,6 +694,7 @@ body.has-results{padding-bottom:64px;}
           <li>인연을 당기는 나만의 행동 전략</li>
         </ul>
       </div>
+      <div id="fate-extra-section" class="hidden"></div>
     </div>
 
     <!-- ④ 찾아올 위기 — 3개 공개, 2개 블러 -->
@@ -651,7 +706,7 @@ body.has-results{padding-bottom:64px;}
       <div class="inline-lock el-lock">
         <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
         <ul class="inline-lock-list">
-          <li>잠긴 위기 2가지 전체 내용 공개</li>
+          <li>잠긴 위기 4가지 전체 내용 공개</li>
           <li>위기별 발생 시기 & 지속 기간</li>
           <li>각 위기를 피하거나 줄이는 대처법</li>
           <li>위기 이후 반등 타이밍 분석</li>
@@ -1161,6 +1216,77 @@ const CRISIS_BY_CG = {
   9:['소극성과 의심이 확실한 기회를 흘려보냄','감정 기복으로 인한 관계·계약 파탄','직관을 신뢰 못해 스스로 운을 차단','예민함이 경제적 판단을 흐리는 패턴','감성적 결정이 장기 재물에 악영향을 미침'],
 };
 
+/* ══ 위기 확장 메타 ══ [시기, 기간, 대처법, 반등] ×5 per daymaster */
+const CRISIS_META_BY_CG = {
+  0:[['34~38세','1~2년','결정 전 신뢰하는 2인 이상과 반드시 상의하는 규칙을 만드십시오','인맥 회복의 첫 연락이 예상보다 훨씬 큰 새 기회를 만들어 줍니다'],['38~45세','2~3년','확장 결정 전 현금 흐름 6개월치를 먼저 확인하십시오','한 번 실패한 분야를 다시 공략할 때 황금돼지의 기운이 두 배로 동반됩니다'],['50대 초반','3년+','30대부터 주 3회 이상 몸을 쓰는 운동을 루틴화하십시오','건강 회복 이후 오히려 더 큰 도약의 기반이 만들어집니다'],['40대 중반','약 2년','동반자를 당연하게 여기지 말고 정기적으로 감사를 표현하십시오','혼자 일어서는 힘을 키운 뒤 더 나은 동반자를 만나게 됩니다'],['40대 후반','지속적','월 1회 가정에 온전히 집중하는 시간을 의도적으로 만드십시오','균형을 찾은 이후 재물운과 가정운이 함께 상승하는 구조입니다']],
+  1:[['30대 초중반','2~3년','보증·연대채무는 절대 서지 않는 원칙을 지금 당장 세우십시오','손실 이후 관계를 정리하고 새로운 시작이 더 탄탄해집니다'],['30대 후반','1~2년','부탁을 거절하는 연습을 매일 의식적으로 반복하십시오','에너지를 나를 위해 쓰기 시작하면 빠르게 회복됩니다'],['40대','약 2년','타인에게 기대는 습관을 인식하고 스스로 결정하는 훈련을 하십시오','의존에서 벗어난 이후 오히려 더 좋은 인연이 찾아옵니다'],['40대 중반','1~2년','금전 거래는 관계와 완전히 분리하는 원칙을 지키십시오','관계 정리 후 진짜 인연이 남아 더 강한 인복이 만들어집니다'],['30대 후반~40대','지속적','타인의 평가보다 스스로의 기준을 세우는 훈련을 하십시오','자존감이 회복되면 재물운과 인복이 동시에 열립니다']],
+  2:[['28~35세','약 1년','흥분 상태의 결정은 반드시 24시간 후 재검토하는 원칙을 세우십시오','실패 교훈을 적용해 움직이면 더 빠른 회복이 따라옵니다'],['30대','2~3년','지출의 70%는 재물을 만드는 것에, 30%만 보여주는 것에 쓰십시오','절약 습관이 자리 잡은 이후 오히려 더 큰 재물이 따라옵니다'],['35~40세','1~2년','말보다 행동으로 증명하는 패턴을 의식적으로 만드십시오','신뢰 회복 후 관계와 사업운이 동시에 열립니다'],['30~35세','1~2년','결정 전 임팩트를 세 가지 이상 적어보는 습관을 기르십시오','손실 경험이 더 날카로운 판단력을 만드는 토대가 됩니다'],['30대 후반','1~2년','에너지 분산을 막기 위해 현재 진행 중인 것을 목록화하십시오','집중력을 회복한 이후 성과가 빠르게 따라옵니다']],
+  3:[['35~42세','2~3년','손실 발생 시 24시간 내에 손절 기준을 실행하는 원칙을 세우십시오','집착을 놓은 직후 예상치 못한 새 기회가 찾아옵니다'],['30대 중반','1~2년','예민함이 올라올 때 말 대신 글로 먼저 정리하는 습관을 기르십시오','관계 위기 후 남은 인연이 더 강한 귀인이 됩니다'],['40대','약 2년','월 1회 외부 모임이나 새로운 환경에 의도적으로 나가십시오','정보 차단에서 벗어나면 빠른 회복과 도약이 동시에 찾아옵니다'],['40대 초중반','약 3년','손절 기준을 미리 정하고 그 기준 도달 시 즉시 실행하십시오','큰 손실 이후 더 신중한 판단력이 생기는 전환점이 됩니다'],['30대 후반~40대','지속적','결정 마비가 올 때 신뢰하는 1명에게 의견을 구하는 루틴을 만드십시오','내면 갈등이 해소되면 더 명쾌한 결단력이 생겨납니다']],
+  4:[['35~45세','3~5년','6개월마다 주요 분야의 변화 트렌드를 점검하는 시간을 가지십시오','늦더라도 변화에 적응한 이후 더 안정적인 성장이 따라옵니다'],['30대 중반','2~3년','연 1회 현재 방향을 재검토하고 필요하면 과감히 수정하십시오','타이밍 회복 후 더 안정적인 기반 위에서 도약하게 됩니다'],['40대','1~2년','파트너십 계약 전 반드시 제3자의 검토를 받는 절차를 만드십시오','관계 위기 후 더 신뢰할 수 있는 파트너를 만나게 됩니다'],['40대 후반','2~3년','현재 기회들의 성장 가능성을 정기적으로 재평가하십시오','성장 동력을 찾은 이후 더 큰 도약이 기다리고 있습니다'],['30대 후반~40대','지속적','상대방의 진심을 빠르게 파악하는 판단 기준을 세우십시오','배신 경험 이후 더 강한 판단력이 재물을 보호하게 됩니다']],
+  5:[['28~35세','1~2년','80% 준비 상태에서 실행하는 연습을 의식적으로 반복하십시오','기회를 잡은 경험이 쌓이면 더 과감한 실행력이 생깁니다'],['35~45세','지속적','하루 업무 중 자신의 몫이 아닌 것을 명확히 구분하고 거절하십시오','적절한 경계 설정 후 에너지가 회복되어 더 큰 성과를 냅니다'],['30대 중반','1~2년','자신의 기여도를 명확히 표현하는 연습을 매일 의식적으로 하십시오','표현력이 생기면 재물과 인정이 함께 따라옵니다'],['30~40대','지속적','걱정이 현실화되지 않은 비율을 기록하며 패턴을 인식하십시오','걱정 에너지를 실행으로 전환하는 순간 재물운이 빠르게 열립니다'],['35~45세','2~3년','결정 전 조언을 구하되 최종 결정은 스스로 내리는 훈련을 하십시오','자기 결정력이 생기면 훨씬 빠른 성장이 따라옵니다']],
+  6:[['35~42세','1~2년','협상 전 상대방의 입장을 파악하고 타협 가능한 범위를 미리 정하십시오','관계 회복 후 더 강한 파트너십이 재물운을 키웁니다'],['30~40대','지속적','차가운 태도를 인식할 때 의도적으로 따뜻한 표현을 한 가지 추가하십시오','인연이 돌아오면 더 강한 인복이 만들어집니다'],['38~45세','2~3년','투자 전 최대 손실 가능 금액을 정하고 그 이상은 절대 투자하지 않는 원칙을 세우십시오','실패 후 원칙을 강화한 이후 더 안정적인 투자 성과가 따라옵니다'],['40대 중반','약 2년','원칙을 지키면서도 상대의 관점을 이해하는 연습을 의식적으로 하십시오','유연성이 생기면 더 큰 기회와 인복이 동시에 찾아옵니다'],['35~40세','1~2년','새로운 협력을 위해 먼저 가치를 제공하는 습관을 만드십시오','협력 기회가 다시 열리면 이전보다 훨씬 큰 결과를 만들게 됩니다']],
+  7:[['28~38세','1~2년','매일 "오늘 하나만 실행한다"는 원칙으로 작게 시작하는 습관을 만드십시오','실행 경험이 쌓이면 더 빠른 성과를 내는 능력이 생깁니다'],['35~42세','1~2년','피드백을 요청하고 받아들이는 연습을 매주 의식적으로 하십시오','협력자가 돌아오면 더 강한 팀과 더 큰 성과를 만들게 됩니다'],['30대 중반','2~3년','충분히 좋다는 기준을 명확히 정하고 그 기준 도달 시 출시하십시오','기회를 잡는 경험이 더 날카로운 타이밍 감각을 만들어 줍니다'],['35~45세','지속적','준비 단계에 시간 제한을 두고 그 시간이 지나면 반드시 실행하십시오','실전 경험이 쌓이면 더 완성도 있는 결과물을 더 빠르게 만들게 됩니다'],['30대 후반~40대','2~3년','한 프로젝트를 시작하면 반드시 완성하는 습관을 먼저 만드십시오','완성의 경험이 팀과 기회를 다시 끌어당깁니다']],
+  8:[['30~40대','지속적','이번 달 가장 중요한 프로젝트 하나를 정하고 그것에만 에너지를 집중하십시오','집중 완성의 경험이 쌓이면 더 빠른 성과와 신뢰가 따라옵니다'],['35~42세','1~2년','한 가지 전문 분야를 정하고 6개월간 그것에만 집중하는 실험을 하십시오','전문성이 쌓이면 훨씬 강한 신뢰와 수입이 동시에 따라옵니다'],['30대 후반','2~3년','한 분야의 깊이를 쌓는 공부를 주 3시간 이상 의도적으로 배치하십시오','전문성이 브랜드가 되면 더 큰 기회가 스스로 찾아옵니다'],['40대 중반','2~3년','변화를 주기 전 현재 기반의 안정성을 먼저 확인하는 단계를 만드십시오','안정성을 확보한 이후의 변화가 더 강한 도약이 됩니다'],['30대 후반','1~2년','매일 한 가지 업무에만 집중하는 1시간 블록을 의도적으로 확보하십시오','집중력이 높아지면 중요한 순간의 판단력이 크게 향상됩니다']],
+  9:[['28~35세','1~2년','직관이 맞는 경우를 기록하며 판단 기준을 강화하는 훈련을 하십시오','직관의 정확도가 높아지면 더 빠른 결정과 더 큰 성과가 따라옵니다'],['30대 중반','1~2년','감정이 높을 때는 결정을 다음 날로 미루는 원칙을 지키십시오','감정 관리 이후 관계와 재물이 함께 안정됩니다'],['35~42세','2~3년','좋은 기회가 왔을 때 의심보다 먼저 한 번 해본다는 선택을 하십시오','한 번 잡은 기회의 경험이 더 강한 직관과 실행력을 만들어 줍니다'],['30~40대','지속적','재물 결정과 감정 상태를 분리하는 훈련을 의식적으로 반복하십시오','판단력이 안정되면 재물운이 훨씬 빠르게 열립니다'],['35~45세','2~3년','장기 재물 목표를 1년 단위로 쪼개어 실행 계획을 세우십시오','구체적인 계획이 생기면 감성이 강점이 되어 더 큰 성과를 만듭니다']],
+};
+
+/* ══ 게이지 설명 ══ */
+const GAUGE_DESC_BY_CG = {
+  0:{invest:'개척형 투자가 잘 맞습니다. 새로운 분야에 먼저 진입하는 투자에서 황금돼지의 기운이 가장 강하게 움직입니다. 혼자 결정보다 믿는 파트너와 함께 움직이면 수익률이 두 배가 됩니다.',biz:'기존 사업 확장보다 새로운 시장 개척에서 더 큰 수익이 따릅니다. 처음 발을 들이는 분야에서 이 사주의 사업운이 폭발합니다.',fame:'리더 자리에서 이름이 알려지는 구조입니다. 팀의 뒤보다 앞에 설 때, 직장보다 독립할 때 명예운이 열립니다.',people:'강한 존재감이 귀인을 자연스럽게 끌어당깁니다. 새로운 공간에 뛰어들수록 인복의 문이 넓어집니다.'},
+  1:{invest:'협력과 네트워크를 통한 투자가 잘 맞습니다. 혼자보다 믿는 사람과 함께 움직일 때 수익률이 높아집니다. 단, 계약서는 항상 갖추십시오.',biz:'파트너십과 공동 사업에서 사업운이 극대화됩니다. 사람과의 연결망이 이 사주의 가장 큰 사업 자산입니다.',fame:'부드러운 연결 능력이 명예로 이어집니다. 다리 역할에서 인정받는 방식으로 명예운이 쌓입니다.',people:'진심 어린 배려가 귀인을 부릅니다. 베풀수록 돌아오는 인복이 이 사주의 특징입니다.'},
+  2:{invest:'빠른 실행이 강점이지만 충동적 결정은 금물입니다. 결정 후 24시간 내 실행하되, 결정 전에는 반드시 하루 이상 숙고하십시오.',biz:'대외적 활동과 브랜딩에서 사업운이 폭발합니다. 보이고, 알리고, 연결할수록 수익이 따라옵니다.',fame:'존재감이 곧 명예입니다. 표현하고 나설수록 명예운이 올라가는 사주입니다.',people:'에너지를 발산할수록 귀인이 몰려옵니다. 사람 많은 자리에 자주 나가십시오.'},
+  3:{invest:'직관을 믿되 논리로 검증하는 투자가 맞습니다. 첫 번째 감이 틀리지 않을 때가 많지만, 한 번은 반드시 확인하십시오.',biz:'깊이 있는 전문성이 사업운의 토대입니다. 빠른 확장보다 한 분야에서 최고가 되는 방향이 장기적으로 더 큰 수익을 냅니다.',fame:'진정성과 집중력이 조용하지만 확실한 명성을 쌓습니다. 한 분야의 깊이가 쌓일수록 명예운이 열립니다.',people:'진심으로 대하는 소수 관계에서 평생 귀인이 나옵니다. 넓게보다 깊게 사귀는 것이 이 사주의 인복 방식입니다.'},
+  4:{invest:'부동산·실물 자산에서 투자운이 가장 강합니다. 오래 보유하는 전략이 이 사주에 잘 맞습니다.',biz:'신뢰를 기반으로 한 안정적인 사업 구조가 잘 맞습니다. 탄탄한 기반 위에서 천천히 확장하는 방식입니다.',fame:'묵묵한 신뢰가 명예로 이어집니다. 꾸준히 신뢰를 쌓아가는 방식으로 명예운이 열립니다.',people:'믿음직함이 귀인을 붙잡습니다. 한번 맺어진 인연을 꾸준히 이어가는 것이 이 사주의 인복 방식입니다.'},
+  5:{invest:'꼼꼼한 조사를 바탕으로 한 투자가 맞습니다. 충분히 검토하되, 좋은 기회를 분석만 하다가 놓치지 않도록 주의하십시오.',biz:'세심한 실행력이 사업운의 핵심입니다. 남들이 놓치는 디테일을 잡아내는 능력이 경쟁력이 됩니다.',fame:'꼼꼼한 실력이 결국 인정받는 구조입니다. 눈에 띄지 않아도 결과로 증명되는 방식으로 명예운이 쌓입니다.',people:'성실함과 책임감이 귀인을 끌어당깁니다. 작은 약속도 반드시 지키는 것이 이 사주의 인복 방식입니다.'},
+  6:{invest:'결단력 있는 투자가 잘 맞습니다. 한번 분석이 끝나면 빠르게 실행하는 것이 이 사주의 투자 방식입니다.',biz:'원칙과 신뢰를 기반으로 한 사업에서 강합니다. 계약과 법적 절차를 철저히 지키는 것이 장기적 사업운을 보호합니다.',fame:'원칙과 공정함이 명예의 근거가 됩니다. 단기 손해처럼 보여도 원칙을 지킬수록 명예운이 높아집니다.',people:'강직한 태도에 신뢰하는 귀인이 몰립니다. 원칙을 지키는 모습이 이 사주의 가장 큰 인복 자석입니다.'},
+  7:{invest:'철저한 분석을 바탕으로 한 투자가 잘 맞습니다. 완벽한 준비가 끝나면 과감히 움직이는 것이 포인트입니다.',biz:'완성도 높은 결과물이 사업 경쟁력입니다. 품질로 차별화되는 방향이 이 사주의 사업운과 잘 맞습니다.',fame:'탁월한 완성도가 조용하지만 확실한 명성을 만듭니다. 한번 인정받은 명성은 오래 유지됩니다.',people:'정제된 품위가 격 있는 귀인을 끌어당깁니다. 수준 높은 자리에 나가고 자기계발을 할수록 인복이 좋아집니다.'},
+  8:{invest:'넓은 시야로 트렌드를 읽는 투자가 잘 맞습니다. 다양한 정보를 수집하되 한 곳에 집중하는 훈련이 필요합니다.',biz:'국제적·다분야 사업에서 사업운이 강합니다. 여러 분야를 넘나드는 네트워크가 사업의 핵심 자산입니다.',fame:'지식과 경험이 쌓일수록 명예운이 올라가는 구조입니다. 다양한 분야에서 인정받는 능력이 이 사주의 명예 방식입니다.',people:'넓은 인맥이 귀인의 토대가 됩니다. 다양한 분야의 사람들과 교류할수록 인복이 커집니다.'},
+  9:{invest:'감각적인 트렌드 투자가 잘 맞습니다. 직관을 믿되 실행으로 옮기는 결단력이 투자운을 여는 열쇠입니다.',biz:'감성과 창의력이 사업 경쟁력입니다. 독창적인 아이디어를 현실화하는 구체적 실행 계획이 사업운을 만듭니다.',fame:'감성적 공감 능력이 독특한 명성을 만듭니다. 자신만의 스타일과 감각이 브랜드가 되는 구조입니다.',people:'진심 어린 공감이 가장 강한 귀인 자석입니다. 직관적으로 끌리는 인연을 놓치지 않는 용기가 인복을 부릅니다.'},
+};
+
+/* ══ 월별 타이밍 (0주의 1보통 2좋음 3최고) ══
+   [투자,사업,명예,인복] 각 12개월 */
+const TIMING_BY_CG = {
+  0:[[1,1,3,3,2,2,1,1,2,2,0,1],[1,2,3,3,2,1,1,2,1,1,1,1],[2,1,2,3,3,2,1,1,1,1,0,1],[1,2,3,2,2,2,1,1,2,1,1,1]],
+  1:[[1,1,2,2,3,3,2,1,1,1,0,1],[1,1,2,3,3,2,1,1,1,1,1,1],[1,1,2,2,3,3,2,1,1,1,0,1],[2,1,2,3,3,2,1,1,1,1,1,1]],
+  2:[[0,1,2,2,3,3,3,2,1,1,0,0],[0,1,2,2,3,3,3,2,2,1,0,0],[1,1,2,3,3,3,2,2,1,1,0,0],[0,1,1,2,3,3,3,2,1,1,0,0]],
+  3:[[0,1,1,2,3,3,2,2,1,1,0,0],[0,1,2,2,3,3,2,1,1,1,0,0],[0,1,1,2,2,3,3,2,1,1,0,0],[1,1,2,2,3,3,2,2,1,1,0,0]],
+  4:[[1,1,1,2,2,2,3,3,2,2,1,1],[1,1,2,2,2,3,3,3,2,1,1,1],[1,1,1,2,2,2,3,3,3,2,1,1],[1,2,2,2,2,2,3,3,2,2,1,1]],
+  5:[[1,1,1,1,2,2,3,3,3,2,1,1],[1,1,1,2,2,2,2,3,3,3,2,1],[1,1,1,1,2,2,2,3,3,3,2,1],[1,2,1,2,2,2,3,3,3,2,1,1]],
+  6:[[0,1,1,1,1,2,2,3,3,3,2,1],[0,1,1,1,2,2,2,3,3,3,2,1],[1,1,0,1,2,2,2,3,3,3,2,2],[1,1,1,1,2,2,3,3,3,2,2,1]],
+  7:[[0,1,1,1,0,1,2,3,3,3,2,1],[0,1,1,0,1,1,2,3,3,3,2,1],[1,1,0,1,1,1,2,3,3,3,2,1],[1,1,1,1,0,1,2,3,3,3,2,1]],
+  8:[[2,1,1,1,1,0,1,1,2,3,3,3],[2,1,1,1,0,0,1,1,2,3,3,3],[2,2,1,1,0,0,1,1,2,3,3,3],[2,1,1,2,1,0,1,1,2,3,3,3]],
+  9:[[3,1,1,1,0,0,0,1,1,2,3,3],[3,2,1,1,0,0,0,1,1,2,3,3],[3,2,1,1,0,0,1,1,1,2,3,3],[3,2,2,1,0,0,0,1,1,2,3,3]],
+};
+
+/* ══ 커리어 루틴 ══ */
+const CAREER_ROUTINE_BY_CG = {
+  0:['하루를 시작할 때 오늘의 가장 중요한 목표 1가지를 종이에 적고 책상에 붙여두십시오.','중요한 결정 전 반드시 신뢰하는 1~2명에게 먼저 의견을 구하십시오.','오전 7~10시 황금 집중 시간에 핵심 업무를 배치하고 이 시간에는 연락을 차단하십시오.','월 1회 지금까지 이룬 것들을 목록으로 정리하며 방향을 점검하십시오.','분기마다 새로운 분야의 책 한 권이나 강연 하나를 접하여 시야를 넓히십시오.'],
+  1:['매일 한 사람에게 먼저 연락하거나 감사를 전하는 습관을 만드십시오.','업무 시작 전 5분간 오늘 협력해야 할 사람과 그 방식을 머릿속으로 그려보십시오.','주 1회 팀이나 주변 사람들의 상황을 파악하고 도움이 필요한 부분을 찾으십시오.','월 1회 업계 모임이나 네트워킹 자리에 참석해 새로운 연결을 만드십시오.','중요한 약속과 계약은 항상 문서로 남겨두는 습관을 반드시 지키십시오.'],
+  2:['매일 오늘 가장 빛날 수 있는 기회 1가지를 미리 정해두십시오.','발표나 미팅 전 3분간 에너지를 높이는 루틴(음악·스트레칭·호흡)을 만드십시오.','흥분 상태에서 내리는 중요한 결정은 반드시 24시간 뒤에 재검토하십시오.','주 1회 자신의 성과와 표현 방식을 피드백하며 더 나은 방식을 찾으십시오.','새로운 사람과 아이디어에 먼저 반응하고 연결하는 것을 일상의 루틴으로 만드십시오.'],
+  3:['매일 30분 이상 방해 없이 핵심 업무에만 집중하는 시간을 확보하십시오.','직관적으로 떠오른 아이디어는 즉시 메모하는 습관을 만드십시오.','주 1회 진행 중인 프로젝트를 깊이 검토하며 더 나은 방향을 찾으십시오.','신뢰하는 소수의 사람들과 정기적으로 깊은 대화를 나누는 시간을 만드십시오.','한 달에 한 번 현재 집중하는 분야의 최신 연구나 사례를 공부하십시오.'],
+  4:['매일 가장 중요한 장기 목표를 상기하고 오늘 그것을 위해 한 가지를 실행하십시오.','중요한 결정은 72시간 이상 충분히 검토한 후 내리십시오.','주 1회 안정적인 재정 상태와 현금 흐름을 점검하는 시간을 가지십시오.','신뢰 관계를 위해 작은 약속도 절대 어기지 않는 원칙을 지키십시오.','변화하는 트렌드를 월 1회 점검하며 안정성 안에서 적응할 부분을 찾으십시오.'],
+  5:['매일 오늘 해야 할 일의 우선순위를 숫자로 매기고 순서대로 실행하십시오.','꼼꼼한 기록 습관을 들여 나중에 필요한 정보를 빠르게 찾을 수 있게 하십시오.','좋은 기회를 분석만 하다 놓치지 않도록 80% 준비가 되면 실행하는 원칙을 세우십시오.','주 1회 현재 진행 중인 일들의 낭비 요소를 찾아 제거하십시오.','신뢰를 쌓기 위해 작은 결과물이라도 기한 내에 완성하는 습관을 지키십시오.'],
+  6:['매일 가장 중요한 원칙 한 가지를 되새기며 하루를 시작하십시오.','중요한 결정에서 감정을 배제하고 논리와 원칙으로만 판단하는 훈련을 하십시오.','협력이 필요한 순간에 타협할 수 있는 최소한의 유연한 기준을 미리 정해두십시오.','주 1회 중요한 관계에 연락하며 네트워크를 유지하는 시간을 만드십시오.','분기마다 지금까지의 원칙이 현재 상황에 맞는지 재검토하고 업데이트하십시오.'],
+  7:['매일 완성하기 전에 전체 맥락을 다시 검토하는 마지막 점검 루틴을 만드십시오.','80% 완성 상태에서 실행하는 연습을 의식적으로 반복하십시오.','피드백을 먼저 요청하여 완성도를 더 높이는 도구로 활용하십시오.','주 1회 협력자에게 진심 어린 인정과 칭찬을 표현하십시오.','완벽주의가 실행을 막는 순간을 기록하고 그 패턴을 인식하는 훈련을 하십시오.'],
+  8:['매일 아침 오늘 집중할 한 가지 주제를 정하고 그것에만 에너지를 쏟는 연습을 하십시오.','정보를 수집한 뒤 24시간 내에 실행 여부를 결정하는 루틴을 만드십시오.','주 1회 다양한 분야의 사람들과 교류하여 새로운 관점을 얻으십시오.','분기마다 현재 집중하는 방향이 맞는지 점검하고 필요하면 과감히 전환하십시오.','넓은 지식을 하나의 전문 분야와 연결하는 방법을 꾸준히 찾으십시오.'],
+  9:['매일 직관적으로 떠오르는 아이디어를 즉시 기록하는 습관을 만드십시오.','아이디어가 나왔을 때 구체적인 실행 단계 1가지를 바로 추가하십시오.','의심이 드는 순간에도 직관을 믿고 실행해보는 소규모 실험을 주 1회 하십시오.','이 사주는 컨디션이 성과와 직결됩니다. 수면과 휴식을 반드시 루틴화하십시오.','분기마다 자신의 감각이 트렌드와 얼마나 맞았는지 기록하며 직관의 정확도를 높이십시오.'],
+};
+
+/* ══ 운명의 짝 확장 데이터 ══ */
+const FATE_EXTRA_BY_CG = {
+  0:{timing:[1,1,3,3,2,2,1,1,2,2,1,1],cb:78,cl:['신뢰감','소통력','안정감','성장 시너지'],cv:[85,70,72,88],actions:['먼저 솔직하게 다가가는 용기가 이 사주의 가장 큰 인연 자석입니다.','새로운 경험을 제안하고 리드하는 모습에서 인연이 끌립니다.','자신감 있는 태도를 유지하되 상대의 말을 끝까지 들어주십시오.','봄철 새로운 활동·클래스·여행에서 인연을 만날 가능성이 가장 높습니다.']},
+  1:{timing:[1,2,2,3,3,3,2,1,1,1,1,1],cb:82,cl:['친밀감','배려심','소통력','신뢰감'],cv:[90,88,80,76],actions:['먼저 따뜻하게 다가가는 것이 이 사주의 자연스러운 인연 방식입니다.','상대의 이야기를 깊이 들어주는 것만으로 인연이 가까워집니다.','함께 배우거나 성장하는 자리에서 인연을 만날 가능성이 높습니다.','봄~여름 사람이 모이는 자리에 적극적으로 참여하십시오.']},
+  2:{timing:[0,1,2,2,3,3,3,2,1,1,0,0],cb:75,cl:['설렘·끌림','에너지','소통력','지속성'],cv:[92,90,85,65],actions:['존재감을 발산하는 것 자체가 인연을 끌어당깁니다. 빛을 숨기지 마십시오.','먼저 적극적으로 다가가는 것이 이 사주의 인연 방식입니다.','함께 웃고 즐길 수 있는 자리를 만들어 가십시오.','여름 이벤트·야외 활동·파티에서 인연이 찾아옵니다.']},
+  3:{timing:[0,1,1,2,3,3,3,2,1,1,0,0],cb:80,cl:['진정성','공감력','깊이감','신뢰감'],cv:[88,85,90,80],actions:['진심 어린 관심과 깊은 대화가 이 사주의 가장 강한 인연 무기입니다.','혼자 있는 시간에도 자신을 가꾸는 모습이 인연을 끌어당깁니다.','소수의 모임이나 관심사 기반 모임에서 진짜 인연을 만날 가능성이 높습니다.','초여름 독서 모임·전시·조용한 자리에서 인연이 찾아옵니다.']},
+  4:{timing:[1,1,1,2,2,2,3,3,2,2,1,1],cb:76,cl:['신뢰감','안정감','지속성','성장 시너지'],cv:[92,88,85,72],actions:['믿음직함과 든든함이 인연을 붙잡는 가장 강한 힘입니다.','처음에는 느리더라도 꾸준히 이어가는 것이 이 사주의 인연 방식입니다.','함께 무언가를 만들거나 이루는 자리에서 강한 인연이 생깁니다.','여름~가을 공동 목표가 있는 자리에서 인연을 찾으십시오.']},
+  5:{timing:[1,1,1,2,2,2,3,3,3,2,1,1],cb:79,cl:['책임감','헌신도','신뢰감','현실감'],cv:[88,85,84,82],actions:['성실함과 꼼꼼함이 겉으로 드러나도록 자신을 표현하십시오.','상대를 위한 작은 배려를 꾸준히 실천하는 것이 이 사주의 인연 방식입니다.','함께 계획하고 실행하는 자리에서 강한 인연이 생깁니다.','가을 초반 실용적인 활동·요리 모임·여행 준비에서 인연을 만나십시오.']},
+  6:{timing:[0,1,1,1,1,2,2,3,3,3,2,1],cb:74,cl:['신뢰감','원칙·결단','매력도','유연성'],cv:[90,88,80,65],actions:['강직하고 원칙 있는 모습이 이 사주의 가장 강한 인연 자석입니다.','단호함 안에 따뜻함을 보여주는 순간 인연이 깊어집니다.','원칙이 있는 자리·전문적인 모임에서 격 있는 인연을 만날 가능성이 높습니다.','가을 전문성·실력이 드러나는 자리에서 인연이 찾아옵니다.']},
+  7:{timing:[0,1,1,1,0,1,2,3,3,3,2,1],cb:77,cl:['완성도','섬세함','신뢰감','공감력'],cv:[90,88,80,72],actions:['자신을 정성스럽게 가꾸는 모습이 이 사주의 가장 강한 인연 자석입니다.','조급하게 다가가기보다 충분히 알아가는 시간을 갖는 것이 이 사주의 인연 방식입니다.','수준 높은 자리·전시·공연·세미나에서 격이 맞는 인연을 만날 가능성이 높습니다.','가을 문화적·예술적 자리에서 인연이 찾아옵니다.']},
+  8:{timing:[2,1,1,1,1,0,1,1,2,3,3,3],cb:72,cl:['지적 매력','유연성','소통력','안정감'],cv:[88,85,82,68],actions:['다양한 지식과 경험을 나누는 대화가 이 사주의 가장 강한 인연 무기입니다.','새로운 세계를 함께 탐험하는 제안이 인연을 끌어당깁니다.','국제적·다문화적 자리나 다양한 분야가 모이는 곳에서 인연이 찾아옵니다.','가을~겨울 지적 모임·세미나·여행에서 인연을 만나십시오.']},
+  9:{timing:[3,1,1,1,0,0,0,1,1,2,3,3],cb:80,cl:['감성 공감','진정성','직관력','지속성'],cv:[92,88,85,70],actions:['진심으로 공감하는 모습이 이 사주의 가장 강한 인연 자석입니다.','직관적으로 끌리는 인연에 주저하지 말고 먼저 다가가십시오.','예술·음악·감성적인 자리에서 공명하는 인연이 생깁니다.','겨울~초봄 감성적·예술적 자리에서 인연이 찾아옵니다.']},
+};
+
 /* ══ 렌더 함수 ══ */
 /* ══ 오행 다이어그램 렌더 ══ */
 function renderFiveDiagram(fiveCnt) {
@@ -1305,6 +1431,104 @@ function renderWealthPeriod(pillars, h) {
   }, 400);
 }
 
+function timingCalHTML(arr) {
+  const months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+  const legendColors = ['rgba(139,32,32,.55)','rgba(255,255,255,.15)','rgba(200,150,12,.6)','var(--g)'];
+  const legendLabels = ['주의','보통','좋음','최고'];
+  const cal = months.map((m,i) => `<div class="timing-month t${arr[i]}"><div class="timing-month-num">${m}</div><div class="timing-month-dot"></div></div>`).join('');
+  const legend = legendLabels.map((l,i) => `<span><span class="ld" style="background:${legendColors[i]}"></span>${l}</span>`).join('');
+  return `<div class="timing-cal">${cal}</div><div class="timing-legend">${legend}</div>`;
+}
+
+function renderGaugeTiming(pillars) {
+  const cg = pillars[2].cg;
+  const t = TIMING_BY_CG[cg];
+  const d = GAUGE_DESC_BY_CG[cg];
+  const items = [
+    {label:'투자운 월별 타이밍 · 2026', arr:t[0], desc:d.invest},
+    {label:'사업운 월별 타이밍 · 2026', arr:t[1], desc:d.biz},
+    {label:'명예운 월별 타이밍 · 2026', arr:t[2], desc:d.fame},
+    {label:'인복운 월별 타이밍 · 2026', arr:t[3], desc:d.people},
+  ];
+  let html = '<div style="margin-top:1.2rem;">';
+  items.forEach(({label, arr, desc}) => {
+    html += `<div class="timing-section reveal">
+      <div class="timing-section-title">${label}</div>
+      ${timingCalHTML(arr)}
+      <div style="font-size:13px;color:var(--i2);line-height:1.65;margin-bottom:1.1rem;">${desc}</div>
+    </div>`;
+  });
+  html += '</div>';
+  const el = document.getElementById('gauge-timing-section');
+  if (el) el.innerHTML = html;
+}
+
+function renderCareerRoutine(pillars) {
+  const cg = pillars[2].cg;
+  const tips = CAREER_ROUTINE_BY_CG[cg];
+  const el = document.getElementById('career-routine-section');
+  if (!el) return;
+  let html = '<div class="career-routine reveal"><div class="career-routine-title">일간별 최고 성과 루틴 & 커리어 전략</div>';
+  tips.forEach((tip, i) => {
+    html += `<div class="career-tip"><div class="career-tip-num">${i+1}</div><div>${tip}</div></div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function renderFateExtra(pillars, h) {
+  const cg = pillars[2].cg;
+  const d = FATE_EXTRA_BY_CG[cg];
+  const md = MATCH_BY_CG[cg];
+  const el = document.getElementById('fate-extra-section');
+  if (!el) return;
+
+  const compatScore = Math.min(98, Math.max(62, d.cb + ((h >> 5) % 14) - 7));
+  const compatVals = d.cv.map((v, i) => Math.min(98, Math.max(55, v + ((h >> (i*3+2)) % 10) - 5)));
+
+  // 시기 달력
+  const seasons = [
+    {name:'봄', emoji:'🌸', months:'3~5월', score: d.timing.slice(2,5).reduce((s,v)=>s+v,0)},
+    {name:'여름', emoji:'☀️', months:'6~8월', score: d.timing.slice(5,8).reduce((s,v)=>s+v,0)},
+    {name:'가을', emoji:'🍂', months:'9~11월', score: d.timing.slice(8,11).reduce((s,v)=>s+v,0)},
+    {name:'겨울', emoji:'❄️', months:'12~2월', score: [d.timing[11],d.timing[0],d.timing[1]].reduce((s,v)=>s+v,0)},
+  ];
+  const maxScore = Math.max(...seasons.map(s => s.score));
+  const seasonHTML = seasons.map(s => `<div class="fate-season-card${s.score===maxScore?' peak':''}"><div class="fate-season-emoji">${s.emoji}</div><div class="fate-season-name">${s.name}</div><div class="fate-season-sub">${s.months}</div></div>`).join('');
+
+  // 궁합 링
+  const r = 26, circ = +(2*Math.PI*r).toFixed(2);
+  const offset = +(circ*(1-compatScore/100)).toFixed(2);
+  const ringHTML = `<div class="compat-ring"><svg viewBox="0 0 72 72">
+    <defs><linearGradient id="cgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8960C"/><stop offset="1" stop-color="#E8B84B"/></linearGradient></defs>
+    <circle cx="36" cy="36" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="6"/>
+    <circle cx="36" cy="36" r="${r}" fill="none" stroke="url(#cgr)" stroke-width="6" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+  </svg><div class="compat-ring-val">${compatScore}</div></div>`;
+  const barsHTML = `<div class="compat-labels">${d.cl.map((l,i)=>`<div class="compat-bar-row"><div class="compat-bar-label">${l}</div><div class="compat-bar-track"><div class="compat-bar-fill" id="cbf${i}" style="width:0%"></div></div><div class="compat-bar-val">${compatVals[i]}</div></div>`).join('')}</div>`;
+
+  el.innerHTML = `
+    <div class="timing-section reveal">
+      <div class="timing-section-title">인연이 찾아오는 시기 · 2026</div>
+      ${timingCalHTML(d.timing)}
+    </div>
+    <div class="fate-season reveal">${seasonHTML}</div>
+    <div class="divider" style="margin:1.2rem 0 .9rem;">궁합 점수 & 관계 유지 비결</div>
+    <div class="compat-wrap reveal"><div class="compat-score-row">${ringHTML}${barsHTML}</div>
+      <div style="font-size:13px;color:var(--i2);line-height:1.65;">${md.life}</div>
+    </div>
+    <div class="match-card reveal"><div class="match-label">이상적인 인연</div><div class="match-body">${md.ideal}</div></div>
+    <div class="match-card reveal"><div class="match-label">조심해야 할 인연</div><div class="match-body">${md.caution}</div></div>
+    <div class="divider" style="margin:1.2rem 0 .9rem;">인연을 당기는 나만의 행동 전략</div>
+    <ul class="fate-action-list reveal">${d.actions.map(a=>`<li>${a}</li>`).join('')}</ul>`;
+
+  setTimeout(() => {
+    compatVals.forEach((v,i) => {
+      const el2 = document.getElementById('cbf'+i);
+      if (el2) el2.style.width = v + '%';
+    });
+  }, 400);
+}
+
 function renderCrisis(pillars) {
   const cg = pillars[2].cg;
   const uname = document.getElementById('uname') ? (document.getElementById('uname').value || '') : '';
@@ -1318,10 +1542,26 @@ function renderCrisis(pillars) {
   document.getElementById('crisis-list').innerHTML =
     CRISIS_BY_CG[cg].map((c, i) => {
       const isBlurred = i >= 1;
-      return `<div class="crisis-item${isBlurred?' el-blur pw-hide':''}">
-        <div class="crisis-num">0${i+1}</div>
-        <div class="crisis-body">${c}</div>
+      const meta = CRISIS_META_BY_CG[cg][i];
+      const extMeta = `<div class="crisis-item-ext">
+        <div class="crisis-ext-tag"><span class="crisis-ext-label">시기</span><span class="crisis-ext-val">${meta[0]}</span></div>
+        <div class="crisis-ext-tag"><span class="crisis-ext-label">기간</span><span class="crisis-ext-val">${meta[1]}</span></div>
       </div>`;
+      const copeMeta = `<div class="crisis-cope-block">
+        <div class="crisis-ext-tag"><span class="crisis-ext-label">대처</span><span class="crisis-ext-val">${meta[2]}</span></div>
+        <div class="crisis-ext-tag" style="margin-top:.3rem"><span class="crisis-ext-label">반등</span><span class="crisis-ext-val crisis-rebound">${meta[3]}</span></div>
+      </div>`;
+      if (isBlurred) {
+        return `<div class="crisis-item el-blur pw-hide">
+          <div class="crisis-num">0${i+1}</div>
+          <div class="crisis-body">${c}${extMeta}${copeMeta}</div>
+        </div>`;
+      } else {
+        return `<div class="crisis-item">
+          <div class="crisis-num">01</div>
+          <div class="crisis-body">${c}${extMeta}<div class="el-blur pw-hide">${copeMeta}</div></div>
+        </div>`;
+      }
     }).join('');
 }
 
@@ -1574,7 +1814,6 @@ function readFortune() {
   ).join('');
   document.getElementById('job-lines').innerHTML       = genJobHTML(pillars);
   document.getElementById('job-after').innerHTML       = genJobAfterHTML(pillars, fiveCnt);
-  document.getElementById('match-lines').innerHTML     = genMatchHTML(pillars, fiveCnt);
 
   document.getElementById('fc-success').textContent = genSuccessText(pillars, fiveCnt);
   document.getElementById('fc-general').textContent = genGeneralText(pillars, fiveCnt);
@@ -1589,6 +1828,9 @@ function readFortune() {
   renderCrisis(pillars);
   renderDaewoon(pillars, gender, year);
   renderFatePartner(pillars, gender, h);
+  renderGaugeTiming(pillars);
+  renderCareerRoutine(pillars);
+  renderFateExtra(pillars, h);
 
   /* 게이지 수치 저장 (구매 후 공개용) */
   _g1=g1; _g2=g2; _g3=g3; _g4=g4;
@@ -1643,6 +1885,12 @@ function unlock() {
 
   // 인라인 잠금 패널 숨김
   document.querySelectorAll('.el-lock').forEach(el => el.style.display = 'none');
+
+  // 잠긴 확장 섹션 공개
+  ['gauge-timing-section','career-routine-section','fate-extra-section'].forEach(id => {
+    const s = document.getElementById(id);
+    if (s) s.classList.remove('hidden');
+  });
 
   // 구매 패널 숨김, 잠긴 섹션 공개
   document.getElementById('purchase-panel').classList.add('hidden');
