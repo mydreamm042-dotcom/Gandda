@@ -1962,11 +1962,11 @@ function readFortune() {
   ];
   document.getElementById('gauge-list').innerHTML = gaugeItems.map(({id, label, val, t}) => {
     const badge = t === 0
-      ? `<span class="g-badge-caution">현재 조심</span>`
+      ? `<span class="g-badge-caution">현재 조심 구간</span>`
       : t === 3
-        ? `<span class="g-badge-rise">▲ 현재 피크</span>`
+        ? `<span class="g-badge-rise">현재 좋은 흐름</span>`
         : t === 2
-          ? `<span class="g-badge-rise" style="opacity:.75;">현재 상승</span>`
+          ? `<span class="g-badge-rise" style="opacity:.75;">현재 좋은 흐름</span>`
           : '';
     return `<div>
       <div class="g-head">
