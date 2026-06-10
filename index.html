@@ -1952,18 +1952,22 @@ function readFortune() {
   renderFateExtra(pillars, h);
 
   /* 게이지 렌더 */
+  const curMonth = new Date().getMonth(); // 0=1월
+  const timing = TIMING_BY_CG[pillars[2].cg]; // [투자[12], 사업[12], 명예[12], 인복[12]]
   const gaugeItems = [
-    {id:'g1', label:'투자운', val:g1},
-    {id:'g2', label:'사업운', val:g2},
-    {id:'g3', label:'명예운', val:g3},
-    {id:'g4', label:'인복운', val:g4},
+    {id:'g1', label:'투자운', val:g1, t: timing[0][curMonth]},
+    {id:'g2', label:'사업운', val:g2, t: timing[1][curMonth]},
+    {id:'g3', label:'명예운', val:g3, t: timing[2][curMonth]},
+    {id:'g4', label:'인복운', val:g4, t: timing[3][curMonth]},
   ];
-  document.getElementById('gauge-list').innerHTML = gaugeItems.map(({id, label, val}) => {
-    const badge = val <= 72
-      ? `<span class="g-badge-caution">현재 조심 구간</span>`
-      : val >= 88
-        ? `<span class="g-badge-rise">▲ 상승 흐름</span>`
-        : '';
+  document.getElementById('gauge-list').innerHTML = gaugeItems.map(({id, label, val, t}) => {
+    const badge = t === 0
+      ? `<span class="g-badge-caution">현재 조심</span>`
+      : t === 3
+        ? `<span class="g-badge-rise">▲ 현재 피크</span>`
+        : t === 2
+          ? `<span class="g-badge-rise" style="opacity:.75;">현재 상승</span>`
+          : '';
     return `<div>
       <div class="g-head">
         <div class="g-head-left"><span>${label}</span>${badge}</div>
