@@ -1885,7 +1885,7 @@ function readFortune() {
   const monthV = document.getElementById('month').value;
   const day    = parseInt(document.getElementById('day').value);
   let   hourV  = document.getElementById('hour').value;
-  const gender = getRadioVal('gender-group');
+  const gender = getRadioVal('gender-group') || 'm';
 
   if (hourV === '-1') hourV = '6'; // 시간 모름 → 오시(낮) 기본값
 
