@@ -1098,36 +1098,6 @@ function genJobAfterHTML(pillars, fiveCnt) {
   return html;
 }
 
-function genMatchHTML(pillars, fiveCnt) {
-  const dayCG = pillars[2].cg;
-  const md = MATCH_BY_CG[dayCG];
-  const nat = CG_NATURE[dayCG];
-
-  let html = '';
-  html += makeVoice(`인연과 결혼은 이 사주의 재물운과 깊이 연결되어 있다. 배우자 한 사람이 평생의 재물 흐름을 바꾼다.`);
-  html += makeQuote(`당신에게 가장 잘 맞는 인연은 어떤 사람인가.`);
-
-  html += `<div class="match-card reveal">
-    <div class="match-label">이상적인 인연</div>
-    <div class="match-body">${md.ideal}</div>
-  </div>`;
-
-  html += `<div class="match-card reveal">
-    <div class="match-label">조심해야 할 인연</div>
-    <div class="match-body">${md.caution}</div>
-  </div>`;
-
-  html += makeQuote(`인생의 방향은 결국 누구와 함께 걷는가로 결정된다.`);
-
-  html += `<div class="match-card reveal">
-    <div class="match-label">인생 방향과 재물운의 연결</div>
-    <div class="match-body">${md.life}</div>
-  </div>`;
-
-  html += makeVoice(`엄선비도 황금돼지를 혼자 얻은 것이 아니었다. 그 옆에는 묵묵히 함께 돼지우리를 청소하던 아내가 있었다.`);
-  return html;
-}
-
 function genSuccessText(pillars, fiveCnt) {
   const dayCG = pillars[2].cg;
   const nat   = CG_NATURE[dayCG];
@@ -1983,10 +1953,7 @@ function readFortune() {
   renderCareerRoutine(pillars);
   renderFateExtra(pillars, h);
 
-  /* 게이지 수치 저장 (구매 후 공개용) */
-  _g1=g1; _g2=g2; _g3=g3; _g4=g4;
-
-  /* 게이지 바 + 수치 즉시 공개 */
+  /* 게이지 바 + 수치 공개 */
   setTimeout(() => {
     [['g1',g1],['g2',g2],['g3',g3],['g4',g4]].forEach(([id,val]) => {
       document.getElementById(id).style.width = val + '%';
@@ -2060,30 +2027,13 @@ function unlock() {
   document.getElementById('fixed-cta').classList.remove('visible');
   if (ctaTimerInterval) clearInterval(ctaTimerInterval);
 
-  // 게이지 바 재애니메이션 + 수치 복원
-  setTimeout(() => {
-    [['g1',_g1],['g2',_g2],['g3',_g3],['g4',_g4]].forEach(([id,v]) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.style.width = '0%';
-      setTimeout(() => { el.style.width = v + '%'; }, 60);
-    });
-    [['g1v',_g1],['g2v',_g2],['g3v',_g3],['g4v',_g4]].forEach(([id,v]) => {
-      const el = document.getElementById(id);
-      if (el && v) el.textContent = v + '%';
-    });
-  }, 300);
-
   const toast = document.getElementById('toast');
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 3000);
   setTimeout(() => {
-    document.getElementById('block-fate').scrollIntoView({ behavior:'smooth', block:'start' });
+    document.getElementById('block-invest').scrollIntoView({ behavior:'smooth', block:'start' });
   }, 400);
 }
-
-// 게이지 수치 저장용
-let _g1=0,_g2=0,_g3=0,_g4=0;
 
 </script>
 </body>
