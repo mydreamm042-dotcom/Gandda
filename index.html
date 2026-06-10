@@ -308,7 +308,7 @@ select option{background:#2A1F0E;}
 /* ── 운명의 짝 카드 ── */
 .fate-card{background:linear-gradient(160deg,rgba(42,31,14,.7) 0%,rgba(26,18,8,.85) 100%);border:1px solid rgba(200,150,12,.32);border-radius:14px;overflow:hidden;margin-bottom:1.2rem;}
 .fate-card-title{font-size:14px;font-weight:700;color:var(--g2);letter-spacing:2px;text-align:center;padding:1.1rem 1.5rem .9rem;}
-.fate-photo-wrap{width:100%;height:260px;position:relative;overflow:hidden;}
+.fate-photo-wrap{width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;}
 .fate-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:filter .6s;}
 .fate-photo-wrap img.blurred{filter:blur(14px) brightness(.8) saturate(.8);}
 .fate-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(26,18,8,.75));pointer-events:none;}
@@ -704,7 +704,7 @@ body.has-results{padding-bottom:64px;}
           <li>명예운 피크 시기 · 승진·이직 최적 구간</li>
           <li>인복운 분석 · 귀인이 오는 시기</li>
         </ul>
-        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
       </div>
 
       <div class="divider">추천 직업 · 적성</div>
@@ -718,7 +718,7 @@ body.has-results{padding-bottom:64px;}
           <li>재물이 가장 빠르게 불어나는 분야</li>
           <li>일간별 최고 성과 루틴 & 커리어 전략</li>
         </ul>
-        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
       </div>
       <div id="job-after"></div>
       <div id="career-routine-section" class="hidden"></div>
@@ -749,7 +749,7 @@ body.has-results{padding-bottom:64px;}
           <li>각 위기를 피하거나 줄이는 대처법</li>
           <li>위기 이후 반등 타이밍 분석</li>
         </ul>
-        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
       </div>
       <!-- 황금돼지 말풍선 -->
       <div class="pig-bubble-wrap">
@@ -785,7 +785,7 @@ body.has-results{padding-bottom:64px;}
           </div>
         </div>
         <div class="climax-overlay">
-          <div class="climax-overlay-title">🔒 봉인된 마지막 풀이</div>
+          <div class="climax-overlay-title">🔒 봉인된 결정적 풀이들 &nbsp;·&nbsp;·&nbsp;·</div>
           <div class="climax-overlay-sub">열람권으로 전체 내용을<br>지금 바로 확인하세요</div>
           <button class="inline-lock-btn" style="width:auto;padding:.7rem 2rem;" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
         </div>
@@ -796,7 +796,6 @@ body.has-results{padding-bottom:64px;}
     <div class="purchase-panel" id="purchase-panel">
       <div class="pw-lock">🔒 열람권 필요</div>
       <div class="pw-title">지금 바로<br>전체 풀이를 여세요</div>
-      <div class="pw-subtitle">이미 이 페이지까지 읽은 분들의<br>열람 결정률 <strong style="color:var(--g2);">94%</strong></div>
       <div class="pw-social">
         <div class="pw-social-dot"></div>
         오늘 <span id="pw-viewer-count" style="color:var(--g2);font-weight:700;">247</span>명이 열람했습니다
@@ -819,10 +818,6 @@ body.has-results{padding-bottom:64px;}
       </div>
       <button class="pay-btn" onclick="unlock()">지금 바로 봉인 해제하기</button>
       <div class="pw-safe">🔐 안전 결제 · 개인정보 보호</div>
-      <div class="pw-guarantee">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        열람 후 만족하지 못하시면 전액 환불 보장
-      </div>
     </div>
 
     <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
@@ -1679,12 +1674,19 @@ function renderFatePartner(pillars, gender, h) {
   const seed = seeds[h % seeds.length];
   const photoUrl = faceUrl(seed, photoGender);
 
+  // 키: 남성 사용자 → 상대 여성 150~170cm, 여성 사용자 → 상대 남성 170~190cm
+  const heightRange = isMyMale ? [150, 170] : [170, 190];
+  const partnerHeight = heightRange[0] + ((h >> 4) % (heightRange[1] - heightRange[0] + 1));
+
   // 배지: 첫 번째는 보이고 나머지는 블러
   function badgeLine(arr, cls) {
     return arr.map((t, i) =>
       `<div class="fate-badge ${cls}${i > 0 ? ' el-blur pw-hide' : ''}">${t}</div>`
     ).join('');
   }
+
+  // 외모 배지 앞에 키 배지 추가 (항상 공개)
+  const appBadges = `<div class="fate-badge app">${partnerHeight}cm</div>` + badgeLine(d.app, 'app');
 
   const matchEl = document.getElementById('match-lines');
   matchEl.innerHTML = `
@@ -1704,7 +1706,7 @@ function renderFatePartner(pillars, gender, h) {
         </div>
         <div class="fate-category">
           <div class="fate-category-label">외모</div>
-          <div class="fate-badge-row">${badgeLine(d.app,'app')}</div>
+          <div class="fate-badge-row">${appBadges}</div>
         </div>
         <div class="fate-category">
           <div class="fate-category-label">성격</div>
@@ -1975,11 +1977,11 @@ function readFortune() {
   /* 게이지 수치 저장 (구매 후 공개용) */
   _g1=g1; _g2=g2; _g3=g3; _g4=g4;
 
-  /* 게이지 바 애니메이션 (수치는 블러 유지) */
+  /* 게이지 바 + 수치 즉시 공개 */
   setTimeout(() => {
     [['g1',g1],['g2',g2],['g3',g3],['g4',g4]].forEach(([id,val]) => {
       document.getElementById(id).style.width = val + '%';
-      // 수치 텍스트는 블러 유지 — unlock() 시 복원
+      document.getElementById(id+'v').textContent = val + '%';
     });
   }, 400);
 
