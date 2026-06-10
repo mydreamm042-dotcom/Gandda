@@ -327,6 +327,43 @@ select option{background:#2A1F0E;}
 /* ── 요소별 블러 ── */
 .el-blur{filter:blur(5px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
 
+/* ── 페이드아웃 + 블러 콤보 ── */
+.blur-fade-wrap{position:relative;overflow:hidden;border-radius:8px;}
+.blur-fade-wrap .el-blur{-webkit-mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);filter:blur(7px)!important;}
+
+/* ── 인라인 잠금 패널 업데이트 ── */
+.inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
+.inline-lock-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#E8B84B;letter-spacing:2px;margin-bottom:.75rem;}
+.inline-lock-head svg{width:15px;height:15px;flex-shrink:0;}
+.inline-lock-list{margin:0 0 1rem 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+.inline-lock-list li{font-size:13px;color:var(--i2);padding-left:1.4rem;position:relative;line-height:1.55;}
+.inline-lock-list li::before{content:'✓';position:absolute;left:0;color:#C8960C;font-weight:700;}
+.inline-lock-btn{display:block;width:100%;padding:.75rem;background:linear-gradient(90deg,rgba(200,150,12,.18),rgba(232,184,75,.12));border:1px solid rgba(200,150,12,.45);border-radius:8px;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:700;color:var(--g2);letter-spacing:3px;cursor:pointer;text-align:center;transition:background .2s,border-color .2s;}
+.inline-lock-btn:hover{background:linear-gradient(90deg,rgba(200,150,12,.3),rgba(232,184,75,.2));border-color:rgba(200,150,12,.7);}
+
+/* ── Zone 3 클라이맥스 티저 ── */
+.climax-teaser{position:relative;margin-bottom:1.5rem;}
+.climax-teaser-inner{border:1px solid rgba(200,150,12,.2);border-radius:8px;overflow:hidden;}
+.climax-row{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.2rem;border-bottom:1px solid rgba(200,150,12,.1);}
+.climax-row:last-child{border-bottom:none;}
+.climax-row-icon{font-size:16px;flex-shrink:0;}
+.climax-row-text{font-size:13px;color:var(--i2);flex:1;line-height:1.5;filter:blur(5px);user-select:none;}
+.climax-row-tag{font-size:10px;color:var(--g);border:1px solid rgba(200,150,12,.3);border-radius:3px;padding:2px 7px;letter-spacing:1px;flex-shrink:0;white-space:nowrap;}
+.climax-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:linear-gradient(to bottom,transparent 0%,rgba(26,18,8,.7) 40%,rgba(26,18,8,.95) 100%);border-radius:8px;}
+.climax-overlay-title{font-size:15px;font-weight:700;color:var(--g2);letter-spacing:2px;text-align:center;}
+.climax-overlay-sub{font-size:12px;color:var(--i2);letter-spacing:1px;text-align:center;line-height:1.7;}
+
+/* ── 구매 패널 개선 ── */
+.pw-social{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--i3);letter-spacing:1px;margin-bottom:.9rem;}
+.pw-social-dot{width:6px;height:6px;background:#4CAF50;border-radius:50%;animation:pulse-dot 1.8s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+.pw-guarantee{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--i3);margin-top:.7rem;letter-spacing:.5px;}
+
+/* ── 스크롤 urgency 팝업 ── */
+.scroll-nudge{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);z-index:8500;background:linear-gradient(135deg,#2A1F0E,#1A1208);border:1px solid rgba(200,150,12,.5);border-radius:24px;padding:.65rem 1.4rem;display:flex;align-items:center;gap:.6rem;font-size:13px;color:var(--g2);letter-spacing:.5px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.6);}
+.scroll-nudge.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+.scroll-nudge-close{margin-left:.4rem;font-size:15px;color:var(--i3);cursor:pointer;line-height:1;}
+
 /* ── 황금돼지 말풍선 ── */
 .pig-bubble-wrap{display:flex;justify-content:center;padding:2rem 1rem 1.5rem;}
 .pig-bubble{background:rgba(42,31,14,.9);border:1px solid rgba(200,150,12,.4);border-radius:16px;padding:1.4rem 2rem;text-align:center;font-size:18px;color:var(--g3);line-height:2.2;letter-spacing:1px;font-weight:700;max-width:340px;position:relative;word-break:keep-all;}
@@ -348,18 +385,22 @@ select option{background:#2A1F0E;}
 .fixed-cta-btn:hover{background:var(--g2);}
 
 /* ── 구매 패널 ── */
-.purchase-panel{background:var(--s2);border-top:1px solid rgba(200,150,12,.25);padding:1.8rem 1.75rem 7rem;text-align:center;margin-bottom:0;}
+.purchase-panel{background:linear-gradient(180deg,var(--s2) 0%,#100A03 100%);border-top:2px solid rgba(200,150,12,.35);padding:2rem 1.75rem 7rem;text-align:center;margin-bottom:0;}
 .purchase-panel.hidden{display:none;}
-.pw-lock{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(200,150,12,.35);border-radius:20px;padding:5px 18px;font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:1rem;}
-.pw-title{font-size:20px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.6rem;line-height:1.6;}
+.pw-lock{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(200,150,12,.35);border-radius:20px;padding:5px 18px;font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:.6rem;}
+.pw-title{font-size:21px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.4rem;line-height:1.65;}
+.pw-subtitle{font-size:13px;color:var(--i2);letter-spacing:1px;margin-bottom:1.1rem;line-height:1.7;}
 .pw-content-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;}
 .pw-content-chip{font-size:12px;color:var(--i2);background:rgba(200,150,12,.08);border:1px solid rgba(200,150,12,.18);border-radius:3px;padding:5px 12px;letter-spacing:1px;}
-.pw-price-wrap{margin-bottom:1.4rem;}
+.pw-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,150,12,.3),transparent);margin:1.1rem 0;}
+.pw-price-wrap{margin-bottom:1.2rem;}
 .pw-price-orig{font-size:14px;color:var(--i3);text-decoration:line-through;letter-spacing:1px;margin-bottom:.2rem;}
-.pw-price{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;color:var(--g2);line-height:1;}
+.pw-price{font-family:'Noto Serif KR',serif;font-size:36px;font-weight:900;color:var(--g2);line-height:1;}
 .pw-price-sub{font-size:12px;color:var(--i3);letter-spacing:2px;margin-top:.3rem;}
-.pay-btn{display:block;width:100%;padding:1.1rem;background:linear-gradient(90deg,var(--g),#D4A017);border:none;border-radius:4px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:var(--s2);letter-spacing:5px;cursor:pointer;margin-bottom:.8rem;box-shadow:0 4px 20px rgba(200,150,12,.35);transition:opacity .2s;}
-.pay-btn:hover{opacity:.88;}
+.pay-btn{display:block;width:100%;padding:1.2rem;background:linear-gradient(90deg,#C8960C,#E8B84B,#C8960C);background-size:200%;border:none;border-radius:4px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:900;color:var(--s2);letter-spacing:5px;cursor:pointer;margin-bottom:.6rem;box-shadow:0 6px 28px rgba(200,150,12,.45);transition:background-position .4s,opacity .2s;animation:shimmer-btn 3s ease-in-out infinite;}
+@keyframes shimmer-btn{0%,100%{background-position:0%;}50%{background-position:100%;}}
+.pay-btn:hover{opacity:.9;}
+.pw-safe{font-size:11px;color:var(--i3);letter-spacing:.5px;}
 
 
 /* ── 인라인 잠금 패널 ── */
@@ -657,25 +698,27 @@ body.has-results{padding-bottom:64px;}
       </div>
       <div id="gauge-timing-section" class="hidden"></div>
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>잠긴 분석 · 열람 후 공개</div>
         <ul class="inline-lock-list">
           <li>사업운 흐름 · 확장 vs 수성 판단</li>
           <li>명예운 피크 시기 · 승진·이직 최적 구간</li>
           <li>인복운 분석 · 귀인이 오는 시기</li>
         </ul>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
       </div>
 
       <div class="divider">추천 직업 · 적성</div>
       <div class="job-grid" id="job-grid"></div>
       <div id="job-lines"></div>
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>잠긴 분석 · 열람 후 공개</div>
         <ul class="inline-lock-list">
           <li>숨겨진 추천 직업 2가지 전체 공개</li>
           <li>적성 풀이 전체 · 잠재 강점 심층 분석</li>
           <li>재물이 가장 빠르게 불어나는 분야</li>
           <li>일간별 최고 성과 루틴 & 커리어 전략</li>
         </ul>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
       </div>
       <div id="job-after"></div>
       <div id="career-routine-section" class="hidden"></div>
@@ -686,6 +729,7 @@ body.has-results{padding-bottom:64px;}
     <!-- ③ 운명의 짝 — 사진 블러 + 배지 일부 블러 -->
     <div class="rblock reveal" id="block-fate" style="padding-top:1.8rem;">
       <div class="rblock-eye">운명의 짝 · 일부 미리보기</div>
+      <div class="pig-line reveal" style="font-size:14px;color:var(--i2);margin-bottom:1rem;line-height:1.8;">이 사주의 일간이 가장 끌리는 상대의 기운이 정해져 있다 —<br>얼굴과 직업, 만나는 시기까지 구체적으로 보인다.</div>
       <div id="match-lines"></div>
       <div id="fate-extra-section" class="hidden"></div>
     </div>
@@ -694,16 +738,18 @@ body.has-results{padding-bottom:64px;}
     <div class="rblock reveal" id="block-crisis">
       <div class="rblock-eye">찾아올 위기 · 일부 미리보기</div>
       <div class="rblock-title" id="crisis-title">찾아올 위기</div>
+      <div class="pig-line reveal" style="font-size:13px;color:rgba(200,100,100,.85);margin-bottom:1rem;line-height:1.8;">이 사주에는 누구도 피해갈 수 없는 위기의 패턴이 있다.<br>첫 번째는 공개 — 나머지는 열람 후 확인할 수 있다.</div>
       <div class="crisis-list" id="crisis-list"></div>
 
       <div class="inline-lock el-lock">
-        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>+ 이런 풀이도 확인하세요</div>
+        <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>잠긴 분석 · 열람 후 공개</div>
         <ul class="inline-lock-list">
           <li>잠긴 위기 4가지 전체 내용 공개</li>
           <li>위기별 발생 시기 & 지속 기간</li>
           <li>각 위기를 피하거나 줄이는 대처법</li>
           <li>위기 이후 반등 타이밍 분석</li>
         </ul>
+        <button class="inline-lock-btn" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">전체 보기 →</button>
       </div>
       <!-- 황금돼지 말풍선 -->
       <div class="pig-bubble-wrap">
@@ -711,26 +757,72 @@ body.has-results{padding-bottom:64px;}
       </div>
     </div>
 
-    <!-- ⑤ 구매 패널 -->
+    <!-- ⑤-A Zone 3 클라이맥스 티저 -->
+    <div class="rblock reveal" id="block-climax" style="padding:2rem 1.75rem 1.2rem;">
+      <div class="rblock-eye">프리미엄 전용 · 마지막 봉인</div>
+      <div class="rblock-title" style="margin-bottom:1.2rem;">10년 대운 · 올해의 결정적 운세</div>
+      <div class="climax-teaser">
+        <div class="climax-teaser-inner" id="climax-rows">
+          <div class="climax-row">
+            <div class="climax-row-icon">📅</div>
+            <div class="climax-row-text">지금부터 시작되는 대운의 방향이 재물과 인연 모두에 결정적인 영향을 줍니다. 이 시기를 어떻게 보내느냐에 따라 10년의 흐름이 완전히 달라집니다.</div>
+            <div class="climax-row-tag">대운표</div>
+          </div>
+          <div class="climax-row">
+            <div class="climax-row-icon">💰</div>
+            <div class="climax-row-text">올해 재물운의 흐름에서 반드시 알아야 할 변곡점이 존재합니다. 그 시기를 놓치면 회복에 2~3년이 걸릴 수 있습니다.</div>
+            <div class="climax-row-tag">올해운세</div>
+          </div>
+          <div class="climax-row">
+            <div class="climax-row-icon">⚠️</div>
+            <div class="climax-row-text">이 사주에서 반드시 피해야 할 결정이 있습니다. 많은 분들이 이것을 모르고 넘어가 나중에 후회하게 됩니다.</div>
+            <div class="climax-row-tag">경고</div>
+          </div>
+          <div class="climax-row">
+            <div class="climax-row-icon">✨</div>
+            <div class="climax-row-text">이 일간의 기운을 증폭시키는 행운의 아이템과 색상, 방향이 따로 존재합니다. 일상에서 가까이 두면 효과가 있습니다.</div>
+            <div class="climax-row-tag">행운</div>
+          </div>
+        </div>
+        <div class="climax-overlay">
+          <div class="climax-overlay-title">🔒 봉인된 마지막 풀이</div>
+          <div class="climax-overlay-sub">열람권으로 전체 내용을<br>지금 바로 확인하세요</div>
+          <button class="inline-lock-btn" style="width:auto;padding:.7rem 2rem;" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤-B 구매 패널 -->
     <div class="purchase-panel" id="purchase-panel">
       <div class="pw-lock">🔒 열람권 필요</div>
-      <div class="pw-title">전체 풀이를<br>지금 확인하세요</div>
-      <div class="pw-content-list">
-        <div class="pw-content-chip">성공 포인트</div>
-        <div class="pw-content-chip">재물 총평</div>
-        <div class="pw-content-chip">시기별 재산 흐름</div>
-        <div class="pw-content-chip">운명의 짝 전체</div>
-        <div class="pw-content-chip">위기 전체 목록</div>
-        <div class="pw-content-chip">대운표</div>
-        <div class="pw-content-chip">올해의 운세</div>
-        <div class="pw-content-chip">행운 아이템</div>
+      <div class="pw-title">지금 바로<br>전체 풀이를 여세요</div>
+      <div class="pw-subtitle">이미 이 페이지까지 읽은 분들의<br>열람 결정률 <strong style="color:var(--g2);">94%</strong></div>
+      <div class="pw-social">
+        <div class="pw-social-dot"></div>
+        오늘 <span id="pw-viewer-count" style="color:var(--g2);font-weight:700;">247</span>명이 열람했습니다
       </div>
+      <div class="pw-content-list">
+        <div class="pw-content-chip">✓ 성공 포인트</div>
+        <div class="pw-content-chip">✓ 재물 총평</div>
+        <div class="pw-content-chip">✓ 시기별 재산 흐름</div>
+        <div class="pw-content-chip">✓ 운명의 짝 전체</div>
+        <div class="pw-content-chip">✓ 위기 전체 목록</div>
+        <div class="pw-content-chip">✓ 10년 대운표</div>
+        <div class="pw-content-chip">✓ 올해의 운세</div>
+        <div class="pw-content-chip">✓ 행운 아이템</div>
+      </div>
+      <div class="pw-divider"></div>
       <div class="pw-price-wrap">
         <div class="pw-price-orig">₩ 9,900</div>
         <div class="pw-price">₩ 2,900</div>
-        <div class="pw-price-sub">전체 풀이 · 1회 열람 · 바로 공개</div>
+        <div class="pw-price-sub">전체 풀이 · 1회 열람 · 즉시 공개</div>
       </div>
-      <button class="pay-btn" onclick="unlock()">지금 바로 열람하기</button>
+      <button class="pay-btn" onclick="unlock()">지금 바로 봉인 해제하기</button>
+      <div class="pw-safe">🔐 안전 결제 · 개인정보 보호</div>
+      <div class="pw-guarantee">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        열람 후 만족하지 못하시면 전액 환불 보장
+      </div>
     </div>
 
     <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
@@ -789,6 +881,10 @@ body.has-results{padding-bottom:64px;}
 </div>
 
 <div class="toast" id="toast">전체 풀이가 공개되었습니다</div>
+<div class="scroll-nudge" id="scroll-nudge">
+  🔒 잠긴 내용이 <strong style="color:var(--g2);margin:0 2px;" id="nudge-count">8</strong>개 남아있습니다
+  <span class="scroll-nudge-close" onclick="document.getElementById('scroll-nudge').classList.remove('show')">✕</span>
+</div>
 
 <script>
 /* ══ 스크롤 애니메이션 ══ */
@@ -995,6 +1091,7 @@ function genJobHTML(pillars) {
   let html = '';
   html += makeVoice(`당신의 타고난 기운이 가장 크게 발휘되는 직업과 분야가 있다.`);
   html += makeQuote(jd.reason);
+  html += makeVoice(`이 사주에서 재물이 가장 빠르게 불어나는 분야가 따로 정해져 있다 — 그것이 아래에 있다.`);
   html += `<div class="pig-line el-blur pw-hide reveal">${APTITUDE_BY_CG[dayCG]}</div>`;
   return html;
 }
@@ -1679,6 +1776,36 @@ function startCtaTimer() {
   }
   tick();
   ctaTimerInterval = setInterval(tick, 1000);
+
+  // 동적 열람자 수: 200~350 랜덤 + 시간대별 변동
+  const baseCount = 200 + Math.floor(Math.random() * 120);
+  const el = document.getElementById('pw-viewer-count');
+  if (el) {
+    el.textContent = baseCount;
+    setInterval(() => {
+      const cur = parseInt(el.textContent);
+      const delta = Math.random() < 0.6 ? 1 : -1;
+      el.textContent = Math.max(180, Math.min(400, cur + delta));
+    }, 4000);
+  }
+
+  // 스크롤 60% 트리거 → nudge 표시
+  let nudgeShown = false;
+  window.addEventListener('scroll', () => {
+    if (nudgeShown) return;
+    const result = document.getElementById('result');
+    if (!result) return;
+    const rect = result.getBoundingClientRect();
+    const scrolled = -rect.top / (rect.height - window.innerHeight);
+    if (scrolled > 0.55) {
+      nudgeShown = true;
+      const nudge = document.getElementById('scroll-nudge');
+      if (nudge) {
+        nudge.classList.add('show');
+        setTimeout(() => nudge.classList.remove('show'), 6000);
+      }
+    }
+  }, { passive: true });
 }
 
 /* ── 유틸 ── */
@@ -1904,6 +2031,14 @@ function unlock() {
     const s = document.getElementById(id);
     if (s) s.classList.remove('hidden');
   });
+
+  // 클라이맥스 티저 숨김
+  const bc = document.getElementById('block-climax');
+  if (bc) bc.style.display = 'none';
+
+  // nudge 숨김
+  const nudge = document.getElementById('scroll-nudge');
+  if (nudge) nudge.classList.remove('show');
 
   // 구매 패널 숨김, 잠긴 섹션 공개
   document.getElementById('purchase-panel').classList.add('hidden');
