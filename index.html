@@ -475,15 +475,117 @@ body.has-results{padding-bottom:64px;}
 
 /* ── 반응형 ── */
 @media(max-width:480px){
-  .hero-img-wrap{height:420px;}
-  .hero-title{font-size:30px;letter-spacing:3px;}
-  .pig-quote{font-size:20px;}
-  .pig-line,.pig-voice,.txt-block,.ft-body,.match-body{font-size:17px;}
-  .rblock{padding:1.8rem 1.3rem;}
-  .pillars-wrap{gap:5px;}
-  .pillar-top{font-size:20px;}
-  .pillar-bot{font-size:18px;}
+  /* 전체 여백 */
+  .wrap{padding:0 .9rem 7rem;}
+
+  /* 히어로 */
+  .hero-img-wrap{height:340px;}
+  .hero-title{font-size:28px;letter-spacing:2px;}
+  .hero-sub{font-size:12px;letter-spacing:2px;}
+  .hero-eye{font-size:11px;letter-spacing:3px;}
+
+  /* 설화 */
+  .myth{padding:2rem 1rem 2rem;}
+  .myth-title{font-size:18px;letter-spacing:1px;}
+  .myth-body{font-size:15px;line-height:2.3;}
+  .myth-quote{font-size:14px;padding:.7rem 1rem;}
+
+  /* 입력폼 */
+  .form-card{padding:1.6rem 1.1rem;}
+  .form-head-title{font-size:15px;letter-spacing:2px;}
+  .form-head-sub{font-size:12px;}
+
+  /* 폼 그리드: 모두 세로 한 줄 */
+  .form-grid{grid-template-columns:1fr !important;}
+  .fg{grid-column:span 1 !important;}
+  .fg.full{grid-column:span 1 !important;}
+
+  /* 입력 필드 */
+  .form-grid input,.form-grid select{font-size:15px;padding:.75rem .9rem;}
+  .form-grid label{font-size:11px;}
+
+  /* 라디오 버튼 세로 배치 */
+  .radio-group{flex-direction:column;gap:8px;}
+  .radio-btn{width:100%;text-align:center;padding:.75rem;font-size:14px;}
+
+  /* 스텝 네비 */
+  .step-nav{gap:8px;}
+  .nav-next,.nav-prev{font-size:13px;padding:.85rem;}
+
+  /* 스텝 인디케이터 */
+  .step-dot-label{font-size:9px;}
+  .step-connector{width:28px;}
+
+  /* 결과 블록 */
+  .rblock{padding:1.5rem 1.1rem;}
+  .rblock-title{font-size:17px;letter-spacing:1px;}
+  .rblock-eye{font-size:10px;letter-spacing:2px;}
+
+  /* 사주 원국 */
+  .pillars-wrap{gap:4px;}
+  .pillar{padding:10px 4px;}
+  .pillar-top{font-size:18px;}
+  .pillar-bot{font-size:16px;}
+  .pillar-label{font-size:10px;}
+
+  /* 텍스트 */
+  .pig-quote{font-size:18px;padding:1rem 1.2rem 1rem 2.4rem;}
+  .pig-line,.pig-voice,.txt-block,.ft-body,.match-body{font-size:15px;}
+  .pig-bubble{font-size:15px;padding:1rem 1.4rem;}
+
+  /* 직업 그리드 */
   .job-grid{grid-template-columns:1fr;}
+
+  /* 게이지 */
+  .g-head{font-size:13px;}
+
+  /* 운명의 짝 카드 */
+  .fate-card-title{font-size:13px;}
+  .fate-badge{font-size:11px;padding:4px 10px;}
+  .fate-info{padding:.75rem 1rem 1rem;}
+
+  /* 타이밍 캘린더 */
+  .timing-cal{gap:2px;}
+  .timing-month{padding:4px 2px;}
+  .timing-month-label{font-size:8px;}
+
+  /* 잠금 패널 */
+  .inline-lock{padding:1rem 1.1rem;}
+  .inline-lock-list li{font-size:12px;}
+  .inline-lock-btn{font-size:12px;letter-spacing:1px;}
+
+  /* 구매 패널 */
+  .purchase-panel{padding:1.6rem 1.1rem 7rem;}
+  .pw-title{font-size:18px;}
+  .pw-price{font-size:30px;}
+  .pay-btn{font-size:14px;letter-spacing:3px;}
+  .pw-content-chip{font-size:11px;padding:4px 9px;}
+
+  /* 하단 고정 CTA */
+  .fixed-cta{padding:.7rem 1rem .8rem;}
+  .fixed-cta-btn{font-size:12px;padding:.6rem 1rem;letter-spacing:1px;}
+  .fixed-cta-text-title{font-size:12px;}
+  .fixed-cta-timer-val{font-size:15px;}
+
+  /* 대운표 */
+  .daewoon-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .daewoon-table{font-size:11px;}
+
+  /* 위기 */
+  .crisis-item{gap:.7rem;}
+  .crisis-num{font-size:17px;}
+  .crisis-body{font-size:14px;}
+
+  /* 클라이맥스 티저 */
+  .climax-row{padding:.7rem .9rem;}
+  .climax-row-text{font-size:12px;}
+
+  /* 스크롤 넛지 */
+  .scroll-nudge{font-size:12px;padding:.55rem 1rem;bottom:70px;}
+
+  /* pig2 이미지 */
+  .hero-pig2{height:500px;}
+  .hero-overlay-txt{font-size:32px;}
 }
 </style>
 </head>
