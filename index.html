@@ -1573,7 +1573,7 @@ function renderYongshin(pillars, fiveCnt) {
 function renderWealthPeriod(pillars, h) {
   const cg = pillars[2].cg;
   const base = WEALTH_BY_CG[cg];
-  const vals = base.map((v, i) => Math.min(99, Math.max(20, v + ((h >> (i * 3)) % 13) - 6)));
+  const vals = base.map((v, i) => Math.min(99, Math.max(20, v + ((h >>> (i * 3)) % 13) - 6)));
   document.getElementById('wealth-period').innerHTML = WEALTH_PERIODS.map((label, i) => `
     <div class="wealth-row">
       <div class="wealth-period-label">${label}</div>
@@ -1641,8 +1641,8 @@ function renderFateExtra(pillars, h) {
   const el = document.getElementById('fate-extra-section');
   if (!el) return;
 
-  const compatScore = Math.min(98, Math.max(62, d.cb + ((h >> 5) % 14) - 7));
-  const compatVals = d.cv.map((v, i) => Math.min(98, Math.max(55, v + ((h >> (i*3+2)) % 10) - 5)));
+  const compatScore = Math.min(98, Math.max(62, d.cb + ((h >>> 5) % 14) - 7));
+  const compatVals = d.cv.map((v, i) => Math.min(98, Math.max(55, v + ((h >>> (i*3+2)) % 10) - 5)));
 
   // 시기 달력
   const seasons = [
@@ -1746,7 +1746,7 @@ function renderFatePartner(pillars, gender, h) {
 
   // 키: 남성 사용자 → 상대 여성 150~170cm, 여성 사용자 → 상대 남성 170~190cm
   const heightRange = isMyMale ? [150, 170] : [170, 190];
-  const partnerHeight = heightRange[0] + ((h >> 4) % (heightRange[1] - heightRange[0] + 1));
+  const partnerHeight = heightRange[0] + ((h >>> 4) % (heightRange[1] - heightRange[0] + 1));
 
   // 배지: 첫 번째는 보이고 나머지는 블러
   function badgeLine(arr, cls) {
@@ -1995,9 +1995,9 @@ function readFortune() {
   const h    = hash(seed);
 
   const g1 = 62 + (h % 38);
-  const g2 = 62 + ((h >> 3) % 38);
-  const g3 = 62 + ((h >> 6) % 38);
-  const g4 = 62 + ((h >> 9) % 38);
+  const g2 = 62 + ((h >>> 3) % 38);
+  const g3 = 62 + ((h >>> 6) % 38);
+  const g4 = 62 + ((h >>> 9) % 38);
 
   /* 원국 */
   document.getElementById('pillars').innerHTML = pillars.map((p, i) => `
