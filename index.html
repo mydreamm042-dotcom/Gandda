@@ -2024,10 +2024,11 @@ function unlock() {
   document.querySelectorAll('.el-blur').forEach(el => {
     el.classList.remove('el-blur');
   });
-  // 얼굴 사진 블러 해제
+  // 얼굴 사진 블러 해제 + 잠금 뱃지 제거
   document.querySelectorAll('.pw-hide-img').forEach(img => {
     img.classList.remove('blurred');
   });
+  document.querySelectorAll('.fate-photo-lock').forEach(el => el.remove());
   // 게이지 수치 블러 해제 (pw-hide 클래스 동일하게 활용)
   document.querySelectorAll('.pw-hide').forEach(el => {
     el.classList.remove('el-blur','pw-hide');
