@@ -1323,18 +1323,10 @@ function calcYongshin(pillars, fiveCnt) {
   return { yong, hee, gi, ratio };
 }
 
-/* ══ 운명의 짝 얼굴 사진 배열 ══
-   ★ AI 사진으로 교체하려면 아래 URL 배열을 바꾸면 됩니다.
-   현재는 DiceBear 일러스트 아바타 사용 (seed 값으로 고정)
-   실제 사진은 GitHub lililili 레포에 업로드 후 raw URL로 교체 ★ */
-const FATE_SEEDS_M = ['minjun','junhyuk','seojun','dohyeon','jaewon','hyunwoo','sanghyun','jiho','youngmin','taehoon'];
-const FATE_SEEDS_F = ['jiyeon','subin','minji','yuna','sooyeon','hyein','nayeon','chaeyoung','jisoo','eunji'];
-
-function faceUrl(seed, gender) {
-  const style = 'notionists';
-  const bg = gender === 'm' ? 'b6e3f4,c0aede' : 'ffd5dc,ffdfbf';
-  return `https://api.dicebear.com/9.x/${style}/svg?seed=${seed}&backgroundColor=${bg}&radius=8`;
-}
+/* ══ 운명의 짝 실제 이미지 ══ */
+const _BASE = 'https://raw.githubusercontent.com/mydreamm042-dotcom/lililili/main/images/';
+const FATE_IMGS_F = ['w_image1.jpg','w_image2.jpg','w_image3.png','w_image4.png','w_image5.jpg','w_image6.jpg','w_image7.png','w_image8.png','w_image9.png','w_image10.png'];
+const FATE_IMGS_M = ['m_image1.png','m_image2.png','m_image3.png','m_image4.png','m_image5.png','m_image6.png','m_image7.png','m_image8.png','m_iamge9.png','m_image10.png'];
 
 /* ══ 운명의 짝 데이터 ══ */
 const FATE_BY_CG = {
@@ -1749,10 +1741,8 @@ function renderFatePartner(pillars, gender, h) {
   const isMyMale = gender === 'm';
   const label = (uname || '당신') + '님의 운명의 짝';
 
-  const seeds = isMyMale ? FATE_SEEDS_F : FATE_SEEDS_M;
-  const photoGender = isMyMale ? 'f' : 'm';
-  const seed = seeds[h % seeds.length];
-  const photoUrl = faceUrl(seed, photoGender);
+  const imgs = isMyMale ? FATE_IMGS_F : FATE_IMGS_M;
+  const photoUrl = _BASE + imgs[h % imgs.length];
 
   // 키: 남성 사용자 → 상대 여성 150~170cm, 여성 사용자 → 상대 남성 170~190cm
   const heightRange = isMyMale ? [150, 170] : [170, 190];
