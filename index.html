@@ -2340,7 +2340,10 @@ async function loginWith(provider) {
   }
 }
 
+let _submitting = false;
+
 function renderReviewForm() {
+  if (_submitting) return;
   const area = document.getElementById('review-form-area');
   if (!area) return;
   if (!_authUser) {
@@ -2370,11 +2373,13 @@ function highlightStars(n) {
 }
 
 async function submitReview() {
+  if (_submitting) return;
   const star = +document.getElementById('star-val').value;
   const content = document.getElementById('review-content').value.trim();
   if (!star) { alert('별점을 선택해주세요.'); return; }
   if (content.length < 10) { alert('10자 이상 입력해주세요.'); return; }
 
+  _submitting = true;
   const display_name = _authUser.displayName || _authUser.email?.split('@')[0] || '익명';
   const btn = document.querySelector('.review-submit-btn');
   if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
@@ -2390,6 +2395,8 @@ async function submitReview() {
   } catch(e) {
     console.error('Firestore write error:', e);
   }
+
+  _submitting = false;
 
   const area = document.getElementById('review-form-area');
   if (area) {
@@ -2414,11 +2421,13 @@ async function loadReviews() {
   try {
     const snap = await _db.collection('reviews').orderBy('created_at', 'desc').limit(10).get();
     if (snap.empty) { _renderReviewList(_DEMO_REVIEWS); return; }
-    const data = snap.docs.map(d => {
+    const real = snap.docs.map(d => {
       const r = d.data();
       return { display_name: r.display_name, star_rating: r.star_rating, content: r.content, created_at: r.created_at?.toDate?.() || new Date() };
     });
-    _renderReviewList(data);
+    // 실제 후기가 5개 미만이면 데모 후기로 보충 (슬라이더가 자연스럽게 보이도록)
+    const merged = real.length >= 5 ? real : [...real, ..._DEMO_REVIEWS].slice(0, 8);
+    _renderReviewList(merged);
   } catch(e) {
     _renderReviewList(_DEMO_REVIEWS);
   }
