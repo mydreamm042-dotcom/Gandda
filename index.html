@@ -353,7 +353,8 @@ select option{background:#2A1F0E;}
 .climax-row-icon{font-size:16px;flex-shrink:0;}
 .climax-row-text{font-size:13px;color:var(--i2);flex:1;line-height:1.5;filter:blur(5px);user-select:none;}
 .climax-row-tag{font-size:10px;color:var(--g);border:1px solid rgba(200,150,12,.3);border-radius:3px;padding:2px 7px;letter-spacing:1px;flex-shrink:0;white-space:nowrap;}
-.climax-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;background:linear-gradient(to bottom,transparent 0%,rgba(26,18,8,.7) 40%,rgba(26,18,8,.95) 100%);border-radius:8px;}
+.climax-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.9rem;padding-bottom:1.4rem;background:linear-gradient(to bottom,transparent 0%,rgba(26,18,8,.7) 40%,rgba(26,18,8,.95) 100%);border-radius:8px;}
+.climax-overlay-main{display:flex;flex-direction:column;align-items:center;gap:.9rem;}
 .climax-overlay-title{font-size:15px;font-weight:700;color:var(--g2);letter-spacing:2px;text-align:center;}
 .climax-overlay-sub{font-size:12px;color:var(--i2);letter-spacing:1px;text-align:center;line-height:1.7;}
 
@@ -959,9 +960,13 @@ body.has-results{padding-bottom:64px;}
           </div>
         </div>
         <div class="climax-overlay">
-          <div class="climax-overlay-title">🔒 봉인된 결정적 풀이들 &nbsp;·&nbsp;·&nbsp;·</div>
-          <div class="climax-overlay-sub">열람권으로 전체 내용을<br>지금 바로 확인하세요</div>
-          <button class="inline-lock-btn" style="width:auto;padding:.7rem 2rem;" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
+          <div class="climax-overlay-main">
+            <div class="climax-overlay-title">🔒 봉인된 결정적 풀이들 &nbsp;·&nbsp;·&nbsp;·</div>
+            <div class="climax-overlay-sub">열람권으로 전체 내용을<br>지금 바로 확인하세요</div>
+            <button class="inline-lock-btn" style="width:auto;padding:.7rem 2rem;" onclick="document.getElementById('purchase-panel').scrollIntoView({behavior:'smooth'})">봉인 해제하기 →</button>
+          </div>
+          <!-- 리뷰 슬라이더 (climax 오버레이 하단) -->
+          <div id="climax-reviews-list" style="width:100%;overflow:hidden;"></div>
         </div>
       </div>
     </div>
@@ -2435,19 +2440,29 @@ function _makeReviewEl(r) {
   return el;
 }
 
-function _renderReviewList(data) {
-  const wrap = document.getElementById('reviews-list-wrap');
-  const list = document.getElementById('reviews-list');
-  if (!wrap || !list) return;
-
-  wrap.style.display = 'block';
-  list.innerHTML = '';
-
-  // 무한 슬라이드를 위해 아이템 2벌 복사
+function _buildTrack(data) {
   const track = document.createElement('div');
   track.className = 'reviews-slider-track';
   [...data, ...data].forEach(r => track.appendChild(_makeReviewEl(r)));
-  list.appendChild(track);
+  return track;
+}
+
+function _renderReviewList(data) {
+  // 맨 아래 리뷰 섹션
+  const wrap = document.getElementById('reviews-list-wrap');
+  const list = document.getElementById('reviews-list');
+  if (wrap && list) {
+    wrap.style.display = 'block';
+    list.innerHTML = '';
+    list.appendChild(_buildTrack(data));
+  }
+
+  // climax 오버레이 하단 리뷰
+  const climaxList = document.getElementById('climax-reviews-list');
+  if (climaxList) {
+    climaxList.innerHTML = '';
+    climaxList.appendChild(_buildTrack(data));
+  }
 }
 
 function maskName(name) {
