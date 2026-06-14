@@ -2289,11 +2289,14 @@ const _db   = firebase.firestore();
 let _authUser = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 데모 후기 즉시 표시 (Firebase 초기화 기다리지 않음)
+  _renderReviewList(_DEMO_REVIEWS);
+
   _auth.onAuthStateChanged(user => {
     _authUser = user;
     updateAuthUI();
     if (user) closeAuthModal();
-    loadReviews();
+    loadReviews(); // 로그인 확인 후 실제 후기로 교체
   });
 });
 
@@ -2419,17 +2422,22 @@ const _DEMO_REVIEWS = [
 
 async function loadReviews() {
   try {
-    const snap = await _db.collection('reviews').orderBy('created_at', 'desc').limit(10).get();
-    if (snap.empty) { _renderReviewList(_DEMO_REVIEWS); return; }
+    // 5초 타임아웃 — hang 방지
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000));
+    const snap = await Promise.race([
+      _db.collection('reviews').orderBy('created_at', 'desc').limit(10).get(),
+      timeout,
+    ]);
+    if (snap.empty) return; // 이미 데모 후기 표시 중
     const real = snap.docs.map(d => {
       const r = d.data();
       return { display_name: r.display_name, star_rating: r.star_rating, content: r.content, created_at: r.created_at?.toDate?.() || new Date() };
     });
-    // 실제 후기가 5개 미만이면 데모 후기로 보충 (슬라이더가 자연스럽게 보이도록)
+    // 실제 후기가 5개 미만이면 데모 후기로 보충
     const merged = real.length >= 5 ? real : [...real, ..._DEMO_REVIEWS].slice(0, 8);
     _renderReviewList(merged);
   } catch(e) {
-    _renderReviewList(_DEMO_REVIEWS);
+    // 타임아웃 or 오류 → 데모 후기 유지 (이미 표시 중)
   }
 }
 
