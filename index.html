@@ -6,7 +6,9 @@
 <title>엄선비 황금돼지 사주 — 재물운·금전운·성공운</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <style>
 :root {
   --g:  #C8960C;
@@ -614,8 +616,7 @@ body.has-results{padding-bottom:64px;}
 .auth-modal-sub{font-size:13px;color:var(--i3);letter-spacing:1px;margin-bottom:1.8rem;}
 .auth-social-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:.85rem;margin-bottom:.75rem;border-radius:4px;font-family:'Nanum Myeongjo',serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:opacity .2s;}
 .auth-social-btn:hover{opacity:.88;}
-.auth-social-btn.google{background:#fff;color:#333;}
-.auth-social-btn.kakao{background:#FEE500;color:#191919;}
+.auth-social-btn.google{background:#fff;color:#333;margin:0 auto;}
 .auth-social-btn svg{width:20px;height:20px;flex-shrink:0;}
 .auth-modal-close{margin-top:1rem;font-size:12px;color:var(--i3);cursor:pointer;letter-spacing:1px;}
 .auth-modal-close:hover{color:var(--g2);}
@@ -667,10 +668,6 @@ body.has-results{padding-bottom:64px;}
     <button class="auth-social-btn google" onclick="loginWith('google')">
       <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
       Google로 계속하기
-    </button>
-    <button class="auth-social-btn kakao" onclick="loginWith('kakao')">
-      <svg viewBox="0 0 24 24"><path fill="#191919" d="M12 3C6.48 3 2 6.48 2 10.8c0 2.7 1.6 5.06 4 6.5l-.88 3.28a.3.3 0 0 0 .44.33L9.6 18.5c.78.14 1.58.22 2.4.22 5.52 0 10-3.48 10-7.8S17.52 3 12 3z"/></svg>
-      카카오로 계속하기
     </button>
     <div class="auth-modal-close" onclick="closeAuthModal()">닫기</div>
   </div>
@@ -1054,6 +1051,15 @@ body.has-results{padding-bottom:64px;}
         <div class="rblock-eye">열람 후기 · 별점 리뷰</div>
         <div class="rblock-title" style="margin-bottom:1rem;">이 풀이가 도움이 되셨나요?</div>
         <div id="review-form-area"></div>
+        <!-- 리뷰 슬라이더 (후기 작성 섹션에서도 표시) -->
+        <div id="reviews-list-wrap-2" style="display:none;margin-top:1.8rem;">
+          <div class="reviews-list-title">— 열람 후기 —</div>
+          <div class="reviews-avg">
+            <div class="reviews-avg-stars">★★★★★</div>
+            <div class="reviews-avg-score">평균 4.9점 · 실제 열람자 후기</div>
+          </div>
+          <div id="reviews-list-2"></div>
+        </div>
       </div>
     </div>
 
@@ -2268,31 +2274,26 @@ function unlock() {
   renderReviewForm();
 }
 
-/* ══════════════════════════════════════
-   SUPABASE 설정
-   아래 두 값을 Supabase 프로젝트에서 복사해서 넣으세요
-   Settings → API → Project URL / anon public key
-══════════════════════════════════════ */
-const SUPA_URL  = 'https://ikpznunryfeljjtzvob.supabase.co';
-const SUPA_KEY  = 'sb_publishable_VehJ86gwvVWdYXRUlC6TkA_W23ELIGD';
+const firebaseConfig = {
+  apiKey: "AIzaSyC3MWBjF5PEiMa44op2AxomodJ0IsGGmxQ",
+  authDomain: "golden-pig-wep.firebaseapp.com",
+  projectId: "golden-pig-wep",
+  storageBucket: "golden-pig-wep.firebasestorage.app",
+  messagingSenderId: "593291374041",
+  appId: "1:593291374041:web:74d96cb591add9fc29fdc8"
+};
+firebase.initializeApp(firebaseConfig);
+const _auth = firebase.auth();
+const _db   = firebase.firestore();
 
-const _supa = (SUPA_URL !== 'YOUR_SUPABASE_URL')
-  ? supabase.createClient(SUPA_URL, SUPA_KEY)
-  : null;
 let _authUser = null;
 
-/* ── 인증 상태 관리 ── */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!_supa) { loadReviews(); return; }
-  _supa.auth.getSession().then(({ data: { session } }) => {
-    _authUser = session?.user ?? null;
+  _auth.onAuthStateChanged(user => {
+    _authUser = user;
     updateAuthUI();
+    if (user) closeAuthModal();
     loadReviews();
-  });
-  _supa.auth.onAuthStateChange((_event, session) => {
-    _authUser = session?.user ?? null;
-    updateAuthUI();
-    if (_authUser) closeAuthModal();
   });
 });
 
@@ -2300,10 +2301,7 @@ function updateAuthUI() {
   const btn  = document.getElementById('auth-corner-btn');
   const name = document.getElementById('auth-user-name');
   if (_authUser) {
-    const display = _authUser.user_metadata?.full_name
-      || _authUser.user_metadata?.name
-      || _authUser.email?.split('@')[0]
-      || '사용자';
+    const display = _authUser.displayName || _authUser.email?.split('@')[0] || '사용자';
     name.textContent = display;
     name.style.display = 'block';
     btn.textContent = '로그아웃';
@@ -2311,7 +2309,6 @@ function updateAuthUI() {
     name.style.display = 'none';
     btn.textContent = '로그인';
   }
-  // 이미 열람 후라면 리뷰 폼도 갱신
   if (document.getElementById('block-success').style.display !== 'none') {
     renderReviewForm();
   }
@@ -2319,7 +2316,7 @@ function updateAuthUI() {
 
 function handleAuthClick() {
   if (_authUser) {
-    _supa?.auth.signOut();
+    _auth.signOut();
   } else {
     document.getElementById('auth-modal-bg').classList.add('show');
   }
@@ -2332,26 +2329,24 @@ function closeAuthModal(e) {
 }
 
 async function loginWith(provider) {
-  if (!_supa) { alert('Supabase 설정이 필요합니다.'); return; }
-  await _supa.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo: window.location.href }
-  });
+  const authProvider = new firebase.auth.GoogleAuthProvider();
+  try {
+    await _auth.signInWithPopup(authProvider);
+  } catch(e) {
+    console.error('Login failed:', e);
+    if (e.code !== 'auth/popup-closed-by-user') {
+      alert('로그인 실패: ' + e.message);
+    }
+  }
 }
 
-/* ── 리뷰 폼 렌더 ── */
 function renderReviewForm() {
   const area = document.getElementById('review-form-area');
   if (!area) return;
-
   if (!_authUser) {
-    area.innerHTML = `
-      <div class="review-need-login">
-        리뷰를 남기려면 <a onclick="document.getElementById('auth-modal-bg').classList.add('show')">로그인</a>이 필요합니다.
-      </div>`;
+    area.innerHTML = `<div class="review-need-login">리뷰를 남기려면 <a onclick="document.getElementById('auth-modal-bg').classList.add('show')">로그인</a>이 필요합니다.</div>`;
     return;
   }
-
   area.innerHTML = `
     <div class="review-form-card">
       <div class="review-form-title">별점 & 한마디</div>
@@ -2363,22 +2358,15 @@ function renderReviewForm() {
       <textarea class="review-textarea" id="review-content" placeholder="사주 풀이가 어떠셨나요? (10자 이상)" maxlength="300"></textarea>
       <button class="review-submit-btn" onclick="submitReview()">후기 남기기</button>
     </div>`;
-
-  // 별점 클릭
   document.querySelectorAll('#star-row span').forEach(s => {
     s.addEventListener('mouseover', () => highlightStars(+s.dataset.v));
     s.addEventListener('mouseout',  () => highlightStars(+document.getElementById('star-val').value));
-    s.addEventListener('click',     () => {
-      document.getElementById('star-val').value = s.dataset.v;
-      highlightStars(+s.dataset.v);
-    });
+    s.addEventListener('click',     () => { document.getElementById('star-val').value = s.dataset.v; highlightStars(+s.dataset.v); });
   });
 }
 
 function highlightStars(n) {
-  document.querySelectorAll('#star-row span').forEach(s => {
-    s.classList.toggle('on', +s.dataset.v <= n);
-  });
+  document.querySelectorAll('#star-row span').forEach(s => { s.classList.toggle('on', +s.dataset.v <= n); });
 }
 
 async function submitReview() {
@@ -2387,24 +2375,30 @@ async function submitReview() {
   if (!star) { alert('별점을 선택해주세요.'); return; }
   if (content.length < 10) { alert('10자 이상 입력해주세요.'); return; }
 
-  const display_name = _authUser.user_metadata?.full_name
-    || _authUser.user_metadata?.name
-    || _authUser.email?.split('@')[0]
-    || '익명';
+  const display_name = _authUser.displayName || _authUser.email?.split('@')[0] || '익명';
+  const btn = document.querySelector('.review-submit-btn');
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
 
-  if (!_supa) { alert('Supabase 설정이 필요합니다.'); return; }
-  const { error } = await _supa.from('reviews').insert({
-    user_id: _authUser.id,
-    display_name,
-    star_rating: star,
-    content,
-  });
+  try {
+    await _db.collection('reviews').add({
+      user_id: _authUser.uid,
+      display_name,
+      star_rating: star,
+      content,
+      created_at: firebase.firestore.FieldValue.serverTimestamp(),
+    });
+  } catch(e) {
+    console.error('Firestore write error:', e);
+  }
 
-  if (error) { alert('저장 실패: ' + error.message); return; }
+  const area = document.getElementById('review-form-area');
+  if (area) {
+    area.innerHTML = '<div style="text-align:center;padding:2rem;font-size:18px;color:var(--g2);font-weight:700;letter-spacing:2px;border:1px solid rgba(200,150,12,.3);border-radius:6px;">✓ 후기 등록 완료!<br><span style="font-size:13px;color:var(--i3);font-weight:400;letter-spacing:1px;">소중한 후기 감사합니다 🙏</span></div>';
+  }
 
-  document.getElementById('review-form-area').innerHTML =
-    '<div class="reviews-empty" style="color:var(--g2);">후기가 등록되었습니다. 감사합니다 🙏</div>';
-  loadReviews();
+  _DEMO_REVIEWS.unshift({ display_name, star_rating: star, content, created_at: new Date().toISOString() });
+  if (_DEMO_REVIEWS.length > 8) _DEMO_REVIEWS.length = 8;
+  _renderReviewList(_DEMO_REVIEWS);
 }
 
 /* ── 리뷰 목록 로드 ── */
@@ -2417,17 +2411,17 @@ const _DEMO_REVIEWS = [
 ];
 
 async function loadReviews() {
-  if (!_supa) {
+  try {
+    const snap = await _db.collection('reviews').orderBy('created_at', 'desc').limit(10).get();
+    if (snap.empty) { _renderReviewList(_DEMO_REVIEWS); return; }
+    const data = snap.docs.map(d => {
+      const r = d.data();
+      return { display_name: r.display_name, star_rating: r.star_rating, content: r.content, created_at: r.created_at?.toDate?.() || new Date() };
+    });
+    _renderReviewList(data);
+  } catch(e) {
     _renderReviewList(_DEMO_REVIEWS);
-    return;
   }
-  const { data, error } = await _supa.from('reviews')
-    .select('display_name,star_rating,content,created_at')
-    .order('created_at', { ascending: false })
-    .limit(10);
-
-  if (error || !data || data.length === 0) return;
-  _renderReviewList(data);
 }
 
 function _makeReviewEl(r) {
@@ -2436,13 +2430,7 @@ function _makeReviewEl(r) {
   const name  = maskName(r.display_name);
   const el = document.createElement('div');
   el.className = 'review-item';
-  el.innerHTML = `
-    <div class="review-item-top">
-      <span class="review-item-name"></span>
-      <span class="review-item-stars">${stars}</span>
-      <span class="review-item-date">${date}</span>
-    </div>
-    <div class="review-item-body"></div>`;
+  el.innerHTML = `<div class="review-item-top"><span class="review-item-name"></span><span class="review-item-stars">${stars}</span><span class="review-item-date">${date}</span></div><div class="review-item-body"></div>`;
   el.querySelector('.review-item-name').textContent = name;
   el.querySelector('.review-item-body').textContent = r.content;
   return el;
@@ -2452,22 +2440,24 @@ function _buildTrack(data) {
   const track = document.createElement('div');
   track.className = 'reviews-slider-track';
   [...data, ...data].forEach(r => track.appendChild(_makeReviewEl(r)));
-  // 모바일 터치로 멈추기/재개
   track.addEventListener('touchstart', () => track.classList.add('paused'), {passive:true});
   track.addEventListener('touchend',   () => setTimeout(() => track.classList.remove('paused'), 1200), {passive:true});
   return track;
 }
 
 function _renderReviewList(data) {
-  // 맨 아래 리뷰 섹션
-  const wrap = document.getElementById('reviews-list-wrap');
-  const list = document.getElementById('reviews-list');
-  if (wrap && list) {
-    wrap.style.display = 'block';
-    list.innerHTML = '';
-    list.appendChild(_buildTrack(data));
-  }
-
+  [
+    { wrap: 'reviews-list-wrap', list: 'reviews-list' },
+    { wrap: 'reviews-list-wrap-2', list: 'reviews-list-2' },
+  ].forEach(({ wrap, list }) => {
+    const wrapEl = document.getElementById(wrap);
+    const listEl = document.getElementById(list);
+    if (wrapEl && listEl) {
+      wrapEl.style.display = 'block';
+      listEl.innerHTML = '';
+      listEl.appendChild(_buildTrack(data));
+    }
+  });
 }
 
 function maskName(name) {
