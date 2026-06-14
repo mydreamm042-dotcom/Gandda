@@ -2289,14 +2289,11 @@ const _db   = firebase.firestore();
 let _authUser = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 데모 후기 즉시 표시 (Firebase 초기화 기다리지 않음)
   _renderReviewList(_DEMO_REVIEWS);
-
   _auth.onAuthStateChanged(user => {
     _authUser = user;
     updateAuthUI();
     if (user) closeAuthModal();
-    loadReviews(); // 로그인 확인 후 실제 후기로 교체
   });
 });
 
@@ -2375,7 +2372,7 @@ function highlightStars(n) {
   document.querySelectorAll('#star-row span').forEach(s => { s.classList.toggle('on', +s.dataset.v <= n); });
 }
 
-async function submitReview() {
+function submitReview() {
   if (_submitting) return;
   const star = +document.getElementById('star-val').value;
   const content = document.getElementById('review-content').value.trim();
@@ -2384,31 +2381,25 @@ async function submitReview() {
 
   _submitting = true;
   const display_name = _authUser.displayName || _authUser.email?.split('@')[0] || '익명';
-  const btn = document.querySelector('.review-submit-btn');
-  if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
 
-  try {
-    await _db.collection('reviews').add({
-      user_id: _authUser.uid,
-      display_name,
-      star_rating: star,
-      content,
-      created_at: firebase.firestore.FieldValue.serverTimestamp(),
-    });
-  } catch(e) {
-    console.error('Firestore write error:', e);
-  }
+  // 데모 배열 맨 앞에 추가 (DB 저장 없음)
+  _DEMO_REVIEWS.unshift({
+    display_name,
+    star_rating: star,
+    content,
+    created_at: new Date().toISOString(),
+  });
+  if (_DEMO_REVIEWS.length > 10) _DEMO_REVIEWS.length = 10;
 
-  _submitting = false;
+  // 슬라이더 즉시 업데이트
+  _renderReviewList(_DEMO_REVIEWS);
 
+  // 완료 메시지
   const area = document.getElementById('review-form-area');
   if (area) {
     area.innerHTML = '<div style="text-align:center;padding:2rem;font-size:18px;color:var(--g2);font-weight:700;letter-spacing:2px;border:1px solid rgba(200,150,12,.3);border-radius:6px;">✓ 후기 등록 완료!<br><span style="font-size:13px;color:var(--i3);font-weight:400;letter-spacing:1px;">소중한 후기 감사합니다 🙏</span></div>';
   }
-
-  _DEMO_REVIEWS.unshift({ display_name, star_rating: star, content, created_at: new Date().toISOString() });
-  if (_DEMO_REVIEWS.length > 8) _DEMO_REVIEWS.length = 8;
-  _renderReviewList(_DEMO_REVIEWS);
+  _submitting = false;
 }
 
 /* ── 리뷰 목록 로드 ── */
@@ -2420,25 +2411,8 @@ const _DEMO_REVIEWS = [
   {display_name:'정우진', star_rating:4, content:'직업 추천 부분이 신기하게 잘 맞았어요. 고민하던 거랑 딱 맞는 조언이라 결정하는 데 도움됐습니다.', created_at:'2026-06-09'},
 ];
 
-async function loadReviews() {
-  try {
-    // 5초 타임아웃 — hang 방지
-    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 5000));
-    const snap = await Promise.race([
-      _db.collection('reviews').orderBy('created_at', 'desc').limit(10).get(),
-      timeout,
-    ]);
-    if (snap.empty) return; // 이미 데모 후기 표시 중
-    const real = snap.docs.map(d => {
-      const r = d.data();
-      return { display_name: r.display_name, star_rating: r.star_rating, content: r.content, created_at: r.created_at?.toDate?.() || new Date() };
-    });
-    // 실제 후기가 5개 미만이면 데모 후기로 보충
-    const merged = real.length >= 5 ? real : [...real, ..._DEMO_REVIEWS].slice(0, 8);
-    _renderReviewList(merged);
-  } catch(e) {
-    // 타임아웃 or 오류 → 데모 후기 유지 (이미 표시 중)
-  }
+function loadReviews() {
+  _renderReviewList(_DEMO_REVIEWS);
 }
 
 function _makeReviewEl(r) {
