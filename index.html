@@ -2261,7 +2261,7 @@ let _authUser = null;
 
 /* ── 인증 상태 관리 ── */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!_supa) return;
+  if (!_supa) { loadReviews(); return; }
   _supa.auth.getSession().then(({ data: { session } }) => {
     _authUser = session?.user ?? null;
     updateAuthUI();
