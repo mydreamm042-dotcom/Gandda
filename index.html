@@ -584,6 +584,15 @@ body.has-results{padding-bottom:64px;}
   /* 스크롤 넛지 */
   .scroll-nudge{font-size:12px;padding:.55rem 1rem;bottom:70px;}
 
+  /* 리뷰 슬라이더 모바일 */
+  .review-item{width:200px;padding:.9rem 1rem;}
+  .review-item-body{font-size:12px;line-height:1.75;}
+  .review-item-stars{font-size:12px;}
+  .reviews-avg-stars{font-size:18px;}
+  .reviews-avg-score{font-size:11px;}
+  .reviews-list-title{font-size:11px;letter-spacing:3px;}
+  .reviews-slider-track{animation-duration:18s;}
+
   /* pig2 이미지 */
   .hero-pig2{height:500px;}
   .hero-overlay-txt{font-size:32px;}
@@ -1931,11 +1940,12 @@ function startCtaTimer() {
   if (ctaTimerInterval) { clearInterval(ctaTimerInterval); ctaTimerInterval = null; }
   const fixed = document.getElementById('fixed-cta');
   fixed.classList.add('visible');
-  let secs = 10 * 60 + Math.floor(Math.random() * 180); // 10~13분
+  let secs = 2 * 3600 + 28 * 60 + 30; // 2시간 28분 30초
   function tick() {
-    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+    const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
     const s = String(secs % 60).padStart(2, '0');
-    document.getElementById('cta-timer').textContent = m + ':' + s;
+    document.getElementById('cta-timer').textContent = h + ':' + m + ':' + s;
     if (secs > 0) secs--;
   }
   tick();
