@@ -997,6 +997,15 @@ body.has-results{padding-bottom:64px;}
       </div>
       <button class="pay-btn" onclick="unlock()">지금 바로 봉인 해제하기</button>
       <div class="pw-safe">🔐 안전 결제 · 개인정보 보호</div>
+      <!-- 리뷰 슬라이더 -->
+      <div id="reviews-list-wrap" style="display:none;margin-top:1.4rem;">
+        <div class="reviews-list-title">— 열람 후기 —</div>
+        <div class="reviews-avg">
+          <div class="reviews-avg-stars">★★★★★</div>
+          <div class="reviews-avg-score">평균 4.9점 · 실제 열람자 후기</div>
+        </div>
+        <div id="reviews-list"></div>
+      </div>
     </div>
 
     <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
@@ -1045,15 +1054,6 @@ body.has-results{padding-bottom:64px;}
 
 </div><!-- /wrap -->
 
-<!-- 리뷰 슬라이더 (맨 아래 전체 너비) -->
-<div class="reviews-list-wrap" id="reviews-list-wrap" style="display:none;">
-  <div class="reviews-list-title">— 열람 후기 —</div>
-  <div class="reviews-avg">
-    <div class="reviews-avg-stars">★★★★★</div>
-    <div class="reviews-avg-score">평균 4.9점 · 실제 열람자 후기</div>
-  </div>
-  <div id="reviews-list"></div>
-</div>
 
 <!-- 하단 고정 CTA -->
 <div class="fixed-cta" id="fixed-cta">
