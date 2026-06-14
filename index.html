@@ -585,13 +585,15 @@ body.has-results{padding-bottom:64px;}
   .scroll-nudge{font-size:12px;padding:.55rem 1rem;bottom:70px;}
 
   /* 리뷰 슬라이더 모바일 */
-  .review-item{width:200px;padding:.9rem 1rem;}
-  .review-item-body{font-size:12px;line-height:1.75;}
+  .review-item{width:220px;min-height:110px;padding:.9rem 1rem;}
+  .review-item-body{font-size:12px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .review-item-top{flex-wrap:wrap;gap:4px;}
   .review-item-stars{font-size:12px;}
+  .review-item-date{width:100%;order:3;}
   .reviews-avg-stars{font-size:18px;}
   .reviews-avg-score{font-size:11px;}
   .reviews-list-title{font-size:11px;letter-spacing:3px;}
-  .reviews-slider-track{animation-duration:18s;}
+  .reviews-slider-track{gap:10px;animation-duration:18s;}
 
   /* pig2 이미지 */
   .hero-pig2{height:500px;}
@@ -639,6 +641,7 @@ body.has-results{padding-bottom:64px;}
 .reviews-avg-score{font-size:13px;color:var(--i3);letter-spacing:2px;margin-top:2px;}
 .reviews-slider-track{display:flex;gap:14px;width:max-content;animation:slideReviews 22s linear infinite;}
 .reviews-slider-track:hover{animation-play-state:paused;}
+.reviews-slider-track.paused{animation-play-state:paused;}
 @keyframes slideReviews{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .review-item{background:rgba(42,31,14,.55);border:1px solid rgba(200,150,12,.15);border-radius:6px;padding:1.1rem 1.25rem;width:260px;flex-shrink:0;}
 .review-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;gap:6px;}
@@ -2449,6 +2452,9 @@ function _buildTrack(data) {
   const track = document.createElement('div');
   track.className = 'reviews-slider-track';
   [...data, ...data].forEach(r => track.appendChild(_makeReviewEl(r)));
+  // 모바일 터치로 멈추기/재개
+  track.addEventListener('touchstart', () => track.classList.add('paused'), {passive:true});
+  track.addEventListener('touchend',   () => setTimeout(() => track.classList.remove('paused'), 1200), {passive:true});
   return track;
 }
 
