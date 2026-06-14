@@ -623,16 +623,20 @@ body.has-results{padding-bottom:64px;}
 .review-need-login{text-align:center;font-size:13px;color:var(--i3);letter-spacing:1px;padding:1.2rem;border:1px dashed rgba(200,150,12,.2);border-radius:4px;}
 .review-need-login a{color:var(--g2);cursor:pointer;text-decoration:underline;}
 
-/* ── 리뷰 목록 ── */
-.reviews-list-wrap{padding:2.5rem 0 1rem;}
-.reviews-list-title{text-align:center;font-size:13px;letter-spacing:4px;color:var(--g);margin-bottom:1.4rem;opacity:.85;}
-.review-item{background:rgba(42,31,14,.55);border:1px solid rgba(200,150,12,.15);border-radius:6px;padding:1.1rem 1.25rem;margin-bottom:.75rem;}
-.review-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;}
-.review-item-name{font-size:13px;color:var(--g2);letter-spacing:1px;}
-.review-item-stars{color:var(--g2);font-size:14px;letter-spacing:1px;}
-.review-item-date{font-size:11px;color:var(--i3);}
-.review-item-body{font-size:14px;color:var(--i2);line-height:2;letter-spacing:.5px;}
-.reviews-empty{text-align:center;font-size:13px;color:var(--i3);padding:1.5rem;opacity:.6;}
+.reviews-list-wrap{padding:2.5rem 0 1rem;overflow:hidden;}
+.reviews-list-title{text-align:center;font-size:13px;letter-spacing:4px;color:var(--g);margin-bottom:.6rem;opacity:.85;}
+.reviews-avg{text-align:center;margin-bottom:1.4rem;}
+.reviews-avg-stars{font-size:22px;color:var(--g2);letter-spacing:3px;}
+.reviews-avg-score{font-size:13px;color:var(--i3);letter-spacing:2px;margin-top:2px;}
+.reviews-slider-track{display:flex;gap:14px;width:max-content;animation:slideReviews 22s linear infinite;}
+.reviews-slider-track:hover{animation-play-state:paused;}
+@keyframes slideReviews{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.review-item{background:rgba(42,31,14,.55);border:1px solid rgba(200,150,12,.15);border-radius:6px;padding:1.1rem 1.25rem;width:260px;flex-shrink:0;}
+.review-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;gap:6px;}
+.review-item-name{font-size:13px;color:var(--g2);letter-spacing:1px;white-space:nowrap;}
+.review-item-stars{color:var(--g2);font-size:13px;letter-spacing:1px;white-space:nowrap;}
+.review-item-date{font-size:11px;color:var(--i3);white-space:nowrap;}
+.review-item-body{font-size:13px;color:var(--i2);line-height:1.9;letter-spacing:.5px;}
 </style>
 </head>
 <body>
@@ -962,12 +966,6 @@ body.has-results{padding-bottom:64px;}
       </div>
     </div>
 
-    <!-- 리뷰 목록 (구매 유도) -->
-    <div class="reviews-list-wrap" id="reviews-list-wrap" style="display:none;">
-      <div class="reviews-list-title">— 열람 후기 —</div>
-      <div id="reviews-list"></div>
-    </div>
-
     <!-- ⑤-B 구매 패널 -->
     <div class="purchase-panel" id="purchase-panel">
       <div class="pw-lock">🔒 열람권 필요</div>
@@ -1041,6 +1039,16 @@ body.has-results{padding-bottom:64px;}
   </div><!-- /result -->
 
 </div><!-- /wrap -->
+
+<!-- 리뷰 슬라이더 (맨 아래 전체 너비) -->
+<div class="reviews-list-wrap" id="reviews-list-wrap" style="display:none;">
+  <div class="reviews-list-title">— 열람 후기 —</div>
+  <div class="reviews-avg">
+    <div class="reviews-avg-stars">★★★★★</div>
+    <div class="reviews-avg-score">평균 4.9점 · 실제 열람자 후기</div>
+  </div>
+  <div id="reviews-list"></div>
+</div>
 
 <!-- 하단 고정 CTA -->
 <div class="fixed-cta" id="fixed-cta">
@@ -1920,6 +1928,7 @@ function renderDaewoon(pillars, gender, year) {
 /* ══ 하단 고정 CTA 타이머 ══ */
 let ctaTimerInterval = null;
 function startCtaTimer() {
+  if (ctaTimerInterval) { clearInterval(ctaTimerInterval); ctaTimerInterval = null; }
   const fixed = document.getElementById('fixed-cta');
   fixed.classList.add('visible');
   let secs = 10 * 60 + Math.floor(Math.random() * 180); // 10~13분
@@ -2408,6 +2417,24 @@ async function loadReviews() {
   _renderReviewList(data);
 }
 
+function _makeReviewEl(r) {
+  const stars = '★'.repeat(r.star_rating) + '☆'.repeat(5 - r.star_rating);
+  const date  = new Date(r.created_at).toLocaleDateString('ko-KR');
+  const name  = maskName(r.display_name);
+  const el = document.createElement('div');
+  el.className = 'review-item';
+  el.innerHTML = `
+    <div class="review-item-top">
+      <span class="review-item-name"></span>
+      <span class="review-item-stars">${stars}</span>
+      <span class="review-item-date">${date}</span>
+    </div>
+    <div class="review-item-body"></div>`;
+  el.querySelector('.review-item-name').textContent = name;
+  el.querySelector('.review-item-body').textContent = r.content;
+  return el;
+}
+
 function _renderReviewList(data) {
   const wrap = document.getElementById('reviews-list-wrap');
   const list = document.getElementById('reviews-list');
@@ -2415,23 +2442,12 @@ function _renderReviewList(data) {
 
   wrap.style.display = 'block';
   list.innerHTML = '';
-  data.forEach(r => {
-    const stars = '★'.repeat(r.star_rating) + '☆'.repeat(5 - r.star_rating);
-    const date  = new Date(r.created_at).toLocaleDateString('ko-KR');
-    const name  = maskName(r.display_name);
-    const el = document.createElement('div');
-    el.className = 'review-item';
-    el.innerHTML = `
-      <div class="review-item-top">
-        <span class="review-item-name"></span>
-        <span class="review-item-stars">${stars}</span>
-        <span class="review-item-date">${date}</span>
-      </div>
-      <div class="review-item-body"></div>`;
-    el.querySelector('.review-item-name').textContent = name;
-    el.querySelector('.review-item-body').textContent = r.content;
-    list.appendChild(el);
-  });
+
+  // 무한 슬라이드를 위해 아이템 2벌 복사
+  const track = document.createElement('div');
+  track.className = 'reviews-slider-track';
+  [...data, ...data].forEach(r => track.appendChild(_makeReviewEl(r)));
+  list.appendChild(track);
 }
 
 function maskName(name) {
