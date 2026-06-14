@@ -2254,19 +2254,24 @@ function unlock() {
 const SUPA_URL  = 'YOUR_SUPABASE_URL';   // 예: https://xxxx.supabase.co
 const SUPA_KEY  = 'YOUR_SUPABASE_ANON_KEY';
 
-const _supa = supabase.createClient(SUPA_URL, SUPA_KEY);
+const _supa = (SUPA_URL !== 'YOUR_SUPABASE_URL')
+  ? supabase.createClient(SUPA_URL, SUPA_KEY)
+  : null;
 let _authUser = null;
 
 /* ── 인증 상태 관리 ── */
-_supa.auth.getSession().then(({ data: { session } }) => {
-  _authUser = session?.user ?? null;
-  updateAuthUI();
-  loadReviews();
-});
-_supa.auth.onAuthStateChange((_event, session) => {
-  _authUser = session?.user ?? null;
-  updateAuthUI();
-  if (_authUser) closeAuthModal();
+document.addEventListener('DOMContentLoaded', () => {
+  if (!_supa) return;
+  _supa.auth.getSession().then(({ data: { session } }) => {
+    _authUser = session?.user ?? null;
+    updateAuthUI();
+    loadReviews();
+  });
+  _supa.auth.onAuthStateChange((_event, session) => {
+    _authUser = session?.user ?? null;
+    updateAuthUI();
+    if (_authUser) closeAuthModal();
+  });
 });
 
 function updateAuthUI() {
@@ -2292,7 +2297,7 @@ function updateAuthUI() {
 
 function handleAuthClick() {
   if (_authUser) {
-    _supa.auth.signOut();
+    _supa?.auth.signOut();
   } else {
     document.getElementById('auth-modal-bg').classList.add('show');
   }
@@ -2305,6 +2310,7 @@ function closeAuthModal(e) {
 }
 
 async function loginWith(provider) {
+  if (!_supa) { alert('Supabase 설정이 필요합니다.'); return; }
   await _supa.auth.signInWithOAuth({
     provider,
     options: { redirectTo: window.location.href }
@@ -2364,6 +2370,7 @@ async function submitReview() {
     || _authUser.email?.split('@')[0]
     || '익명';
 
+  if (!_supa) { alert('Supabase 설정이 필요합니다.'); return; }
   const { error } = await _supa.from('reviews').insert({
     user_id: _authUser.id,
     display_name,
@@ -2380,6 +2387,7 @@ async function submitReview() {
 
 /* ── 리뷰 목록 로드 ── */
 async function loadReviews() {
+  if (!_supa) return;
   const { data, error } = await _supa.from('reviews')
     .select('display_name,star_rating,content,created_at')
     .order('created_at', { ascending: false })
@@ -2392,20 +2400,24 @@ async function loadReviews() {
   if (!wrap || !list) return;
 
   wrap.style.display = 'block';
-  list.innerHTML = data.map(r => {
+  list.innerHTML = '';
+  data.forEach(r => {
     const stars = '★'.repeat(r.star_rating) + '☆'.repeat(5 - r.star_rating);
     const date  = new Date(r.created_at).toLocaleDateString('ko-KR');
     const name  = maskName(r.display_name);
-    return `
-      <div class="review-item">
-        <div class="review-item-top">
-          <span class="review-item-name">${name}</span>
-          <span class="review-item-stars">${stars}</span>
-          <span class="review-item-date">${date}</span>
-        </div>
-        <div class="review-item-body">${r.content}</div>
-      </div>`;
-  }).join('');
+    const el = document.createElement('div');
+    el.className = 'review-item';
+    el.innerHTML = `
+      <div class="review-item-top">
+        <span class="review-item-name"></span>
+        <span class="review-item-stars">${stars}</span>
+        <span class="review-item-date">${date}</span>
+      </div>
+      <div class="review-item-body"></div>`;
+    el.querySelector('.review-item-name').textContent = name;
+    el.querySelector('.review-item-body').textContent = r.content;
+    list.appendChild(el);
+  });
 }
 
 function maskName(name) {
