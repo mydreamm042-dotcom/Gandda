@@ -1794,8 +1794,8 @@ function renderFateExtra(pillars, h) {
     <div class="compat-wrap reveal"><div class="compat-score-row">${ringHTML}${barsHTML}</div>
       <div style="font-size:13px;color:var(--i2);line-height:1.65;">${md.life}</div>
     </div>
-    <div class="match-card reveal el-blur pw-hide"><div class="match-label">이상적인 인연</div><div class="match-body">${md.ideal}</div></div>
-    <div class="match-card reveal el-blur pw-hide"><div class="match-label">조심해야 할 인연</div><div class="match-body">${md.caution}</div></div>
+    <div class="match-card reveal"><div class="match-label">이상적인 인연</div><div class="match-body el-blur pw-hide">${md.ideal}</div></div>
+    <div class="match-card reveal"><div class="match-label">조심해야 할 인연</div><div class="match-body el-blur pw-hide">${md.caution}</div></div>
     <div class="divider" style="margin:1.2rem 0 .9rem;">인연을 당기는 나만의 행동 전략</div>
     <ul class="fate-action-list reveal">${d.actions.map((a,i)=>`<li${i>0?' class="el-blur pw-hide"':''}>${a}</li>`).join('')}</ul>
     <div class="inline-lock el-lock">
