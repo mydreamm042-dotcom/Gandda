@@ -1269,9 +1269,10 @@ function genInvestHTML(pillars, fiveCnt) {
 
   let html = '';
   html += makeVoice(`태어난 달의 계절 기운과 당신의 타고난 기운으로 재물운을 살펴본다.`);
-  html += `<div class="txt-block reveal">${investStyle[dayCG]}</div>`;
+  html += makeLine(investStyle[dayCG]);
   html += makeQuote(`${FIVE_KO[maxF]}(${FIVE[maxF]})이(가) 강하고 ${FIVE_KO[minF]}(${FIVE[minF]})이(가) 부족하다. 이것이 지금 그대의 재물 상황이다.`);
   html += makeLine(`${FIVE_KO[minF]}(${FIVE[minF]}) 기운이 부족한 것이 지금 재물운에서 꼭 보완해야 할 부분이다.`);
+  html += makeVoice(`내 사주가 가진 약점을 알고 미리 대비하라.`);
   return html;
 }
 
