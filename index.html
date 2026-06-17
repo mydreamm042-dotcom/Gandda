@@ -337,13 +337,13 @@ select option{background:#2A1F0E;}
 .blur-fade-wrap{position:relative;overflow:hidden;border-radius:8px;}
 .blur-fade-wrap .el-blur{-webkit-mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);filter:blur(7px)!important;}
 
-/* ── 인라인 잠금 패널 업데이트 ── */
+/* ── 인라인 잠금 패널 ── */
 .inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
-.inline-lock-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#E8B84B;letter-spacing:2px;margin-bottom:.75rem;}
-.inline-lock-head svg{width:15px;height:15px;flex-shrink:0;}
-.inline-lock-list{margin:0 0 1rem 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:.45rem;}
-.inline-lock-list li{font-size:13px;color:var(--i2);padding-left:1.4rem;position:relative;line-height:1.55;}
-.inline-lock-list li::before{content:'✓';position:absolute;left:0;color:#C8960C;font-weight:700;}
+.inline-lock-head{display:flex;align-items:center;gap:.55rem;font-size:13px;color:#E8B84B;font-weight:700;letter-spacing:1.5px;margin-bottom:.9rem;}
+.inline-lock-head svg{width:18px;height:18px;flex-shrink:0;}
+.inline-lock-list{list-style:none;padding:0;margin:0 0 1rem;display:flex;flex-direction:column;gap:.5rem;}
+.inline-lock-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:#C8B084;line-height:1.45;}
+.inline-lock-list li::before{content:'✓';color:#C8960C;font-weight:700;margin-top:.05rem;flex-shrink:0;}
 .inline-lock-btn{display:block;width:100%;padding:.75rem;margin-top:1rem;background:linear-gradient(90deg,rgba(200,150,12,.18),rgba(232,184,75,.12));border:1px solid rgba(200,150,12,.45);border-radius:8px;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:700;color:var(--g2);letter-spacing:3px;cursor:pointer;text-align:center;transition:background .2s,border-color .2s;}
 .inline-lock-btn:hover{background:linear-gradient(90deg,rgba(200,150,12,.3),rgba(232,184,75,.2));border-color:rgba(200,150,12,.7);}
 
@@ -392,7 +392,7 @@ select option{background:#2A1F0E;}
 
 /* ── 구매 패널 ── */
 .purchase-panel{background:linear-gradient(180deg,var(--s2) 0%,#100A03 100%);border-top:2px solid rgba(200,150,12,.35);padding:2rem 1.75rem 7rem;text-align:center;margin-bottom:0;}
-.purchase-panel.hidden{display:none;}
+.hidden{display:none;}
 .pw-lock{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(200,150,12,.35);border-radius:20px;padding:5px 18px;font-size:12px;color:var(--g);letter-spacing:3px;margin-bottom:.6rem;}
 .pw-title{font-size:21px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.4rem;line-height:1.65;}
 .pw-subtitle{font-size:13px;color:var(--i2);letter-spacing:1px;margin-bottom:1.1rem;line-height:1.7;}
@@ -407,15 +407,6 @@ select option{background:#2A1F0E;}
 @keyframes shimmer-btn{0%,100%{background-position:0%;}50%{background-position:100%;}}
 .pay-btn:hover{opacity:.9;}
 .pw-safe{font-size:11px;color:var(--i3);letter-spacing:.5px;}
-
-
-/* ── 인라인 잠금 패널 ── */
-.inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
-.inline-lock-head{display:flex;align-items:center;gap:.55rem;font-size:13px;color:#E8B84B;font-weight:700;letter-spacing:1.5px;margin-bottom:.9rem;}
-.inline-lock-head svg{width:18px;height:18px;flex-shrink:0;}
-.inline-lock-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;}
-.inline-lock-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:#C8B084;line-height:1.45;}
-.inline-lock-list li::before{content:'✓';color:#C8960C;font-weight:700;margin-top:.05rem;flex-shrink:0;}
 
 /* ── 타이밍 달력 ── */
 .timing-section{margin:1.2rem 0;}
@@ -665,7 +656,7 @@ body.has-results{padding-bottom:64px;}
   <div class="auth-modal">
     <div class="auth-modal-title">로그인</div>
     <div class="auth-modal-sub">소셜 계정으로 간편 로그인 후<br>리뷰를 남길 수 있습니다</div>
-    <button class="auth-social-btn google" onclick="loginWith('google')">
+    <button class="auth-social-btn google" onclick="loginWith()">
       <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
       Google로 계속하기
     </button>
@@ -715,7 +706,7 @@ body.has-results{padding-bottom:64px;}
     <div class="form-step active" id="step1">
       <div class="form-head">
         <div class="form-head-title">운세 풀이를 위해 프로필을 입력해주세요</div>
-        <div class="form-head-sub">"당신에게 황금돼지가 나타났다면 큰 재물복이 찾아온다는 뜻 입니다."</div>부
+        <div class="form-head-sub">"당신에게 황금돼지가 나타났다면 큰 재물복이 찾아온다는 뜻 입니다."</div>
       </div>
       <div class="form-grid">
         <div class="fg full"><label>성함</label><input type="text" id="uname" placeholder="이름을 입력하세요" autocomplete="off"></div>
@@ -1435,7 +1426,7 @@ function calcYongshin(pillars, fiveCnt) {
 /* ══ 운명의 짝 실제 이미지 ══ */
 const _BASE = 'https://raw.githubusercontent.com/mydreamm042-dotcom/lililili/main/images/';
 const FATE_IMGS_F = ['w_image1.jpg','w_image2.jpg','w_image3.png','w_image4.png','w_image5.jpg','w_image6.jpg','w_image7.png','w_image8.png','w_image9.png','w_image10.png'];
-const FATE_IMGS_M = ['m_image1.png','m_image2.png','m_image3.png','m_image4.png','m_image5.png','m_image6.png','m_image7.png','m_image8.png','m_iamge9.png','m_image10.png'];
+const FATE_IMGS_M = ['m_image1.png','m_image2.png','m_image3.png','m_image4.png','m_image5.png','m_image6.png','m_image7.png','m_image8.png','m_image9.png','m_image10.png'];
 
 /* ══ 운명의 짝 데이터 ══ */
 const FATE_BY_CG = {
