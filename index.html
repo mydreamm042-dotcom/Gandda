@@ -870,7 +870,7 @@ body.has-results{padding-bottom:64px;}
       <!-- 게이지 -->
       <div class="divider">투자운 · 사업운 · 명예운 · 인복운</div>
       <div class="gauge-list" id="gauge-list"></div>
-      <div id="gauge-timing-section" class="hidden"></div>
+      <div id="gauge-timing-section"></div>
       <div class="inline-lock el-lock">
         <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>잠긴 분석 · 열람 후 공개</div>
         <ul class="inline-lock-list">
@@ -905,7 +905,7 @@ body.has-results{padding-bottom:64px;}
       <div class="rblock-eye">운명의 짝 · 일부 미리보기</div>
       <div class="pig-line reveal" style="font-size:14px;color:var(--i2);margin-bottom:1rem;line-height:1.8;">이 사주의 일간이 가장 끌리는 상대의 기운이 정해져 있다 —<br>얼굴과 직업, 만나는 시기까지 구체적으로 보인다.</div>
       <div id="match-lines"></div>
-      <div id="fate-extra-section" class="hidden"></div>
+      <div id="fate-extra-section"></div>
     </div>
 
     <!-- ④ 찾아올 위기 — 3개 공개, 2개 블러 -->
@@ -2242,10 +2242,8 @@ function unlock() {
   document.querySelectorAll('.el-lock').forEach(el => el.style.display = 'none');
 
   // 잠긴 확장 섹션 공개
-  ['gauge-timing-section','career-routine-section','fate-extra-section'].forEach(id => {
-    const s = document.getElementById(id);
-    if (s) s.classList.remove('hidden');
-  });
+  const careerEl = document.getElementById('career-routine-section');
+  if (careerEl) careerEl.classList.remove('hidden');
 
   // 클라이맥스 티저 숨김
   const bc = document.getElementById('block-climax');
