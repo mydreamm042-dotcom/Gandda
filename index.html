@@ -1820,7 +1820,7 @@ function renderCrisis(pillars) {
   }
   document.getElementById('crisis-list').innerHTML =
     CRISIS_BY_CG[cg].map((c, i) => {
-      const isBlurred = i >= 1;
+      const isBlurred = i >= 0;
       const meta = CRISIS_META_BY_CG[cg][i];
       const extMeta = `<div class="crisis-item-ext">
         <div class="crisis-ext-tag"><span class="crisis-ext-label">시기</span><span class="crisis-ext-val">${meta[0]}</span></div>
@@ -1830,17 +1830,10 @@ function renderCrisis(pillars) {
         <div class="crisis-ext-tag"><span class="crisis-ext-label">대처</span><span class="crisis-ext-val">${meta[2]}</span></div>
         <div class="crisis-ext-tag" style="margin-top:.3rem"><span class="crisis-ext-label">반등</span><span class="crisis-ext-val crisis-rebound">${meta[3]}</span></div>
       </div>`;
-      if (isBlurred) {
-        return `<div class="crisis-item el-blur pw-hide">
-          <div class="crisis-num">0${i+1}</div>
-          <div class="crisis-body">${c}${extMeta}${copeMeta}</div>
-        </div>`;
-      } else {
-        return `<div class="crisis-item">
-          <div class="crisis-num">01</div>
-          <div class="crisis-body">${c}${extMeta}<div class="el-blur pw-hide">${copeMeta}</div></div>
-        </div>`;
-      }
+      return `<div class="crisis-item el-blur pw-hide">
+        <div class="crisis-num">0${i+1}</div>
+        <div class="crisis-body">${c}${extMeta}${copeMeta}</div>
+      </div>`;
     }).join('');
 }
 
