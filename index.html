@@ -1173,11 +1173,12 @@ body.has-results{padding-bottom:64px;}
 <!-- 결제완료 안내 모달 -->
 <div class="unlock-modal-bg" id="unlock-modal-bg">
   <div class="unlock-modal">
+    <div style="font-size:11px;letter-spacing:3px;color:#E8A87C;margin-bottom:.9rem;">⚠️ 주의</div>
     <div class="unlock-modal-icon">🔓</div>
     <div class="unlock-modal-title">봉인이 해제되었습니다</div>
     <div class="unlock-modal-body">
       본 사주 풀이는 <strong>열람 시점의 날짜·시각·생년월일</strong>을 실시간으로 대입하여 생성됩니다.<br><br>
-      페이지를 <strong>새로고침하면 동일한 결과를 재현할 수 없으며</strong>, 재결제가 필요합니다.<br><br>
+      페이지를 새로고침 시 <strong>재결제가 필요합니다.</strong><br><br>
       📸 지금 바로 <strong>화면을 캡처하거나 스크롤하며 저장</strong>해두시길 권장합니다.
     </div>
     <button class="unlock-modal-confirm" onclick="document.getElementById('unlock-modal-bg').classList.remove('show');setTimeout(()=>{const t=document.getElementById('block-invest');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},200);">확인했습니다</button>
