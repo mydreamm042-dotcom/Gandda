@@ -607,6 +607,17 @@ body.has-results{padding-bottom:64px;}
 .auth-modal-sub{font-size:13px;color:var(--i3);letter-spacing:1px;margin-bottom:1.8rem;}
 .auth-social-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:.85rem;margin-bottom:.75rem;border-radius:4px;font-family:'Nanum Myeongjo',serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:opacity .2s;}
 .auth-social-btn:hover{opacity:.88;}
+
+/* ── 결제완료 안내 모달 ── */
+.unlock-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:1200;align-items:center;justify-content:center;}
+.unlock-modal-bg.show{display:flex;}
+.unlock-modal{background:var(--s);border:1px solid rgba(200,150,12,.35);border-radius:8px;padding:2rem 1.75rem 1.75rem;width:min(340px,90vw);text-align:center;}
+.unlock-modal-icon{font-size:28px;margin-bottom:.6rem;}
+.unlock-modal-title{font-size:16px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:1.2rem;}
+.unlock-modal-body{font-size:13px;color:var(--i2);line-height:2.1;text-align:left;background:rgba(26,18,8,.6);border-radius:5px;padding:.9rem 1.1rem;margin-bottom:1.4rem;border:1px solid rgba(200,150,12,.15);}
+.unlock-modal-body strong{color:var(--g3);}
+.unlock-modal-confirm{display:block;width:100%;padding:.85rem;background:var(--g);border:none;border-radius:4px;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;color:var(--s2);letter-spacing:2px;cursor:pointer;transition:background .2s;}
+.unlock-modal-confirm:hover{background:var(--g2);}
 .auth-social-btn.google{background:#fff;color:#333;margin:0 auto;}
 .auth-social-btn svg{width:20px;height:20px;flex-shrink:0;}
 .auth-modal-close{margin-top:1rem;font-size:12px;color:var(--i3);cursor:pointer;letter-spacing:1px;}
@@ -1004,12 +1015,6 @@ body.has-results{padding-bottom:64px;}
 
     <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
     <div id="block-success" style="display:none;">
-      <div style="background:rgba(42,31,14,.7);border:1px solid rgba(200,150,12,.25);border-radius:5px;padding:1.1rem 1.3rem;margin:1rem 0 1.8rem;font-size:13px;color:#A08060;line-height:2.1;letter-spacing:.3px;">
-        🔓 <strong style="color:var(--g2);">봉인이 해제되었습니다.</strong><br>
-        <span style="font-size:12px;opacity:.85;">본 풀이는 <strong style="color:var(--g3);">열람 시점의 날짜·시각·생년월일을 실시간으로 대입</strong>하여 생성됩니다.<br>
-        페이지를 새로고침하면 시간 기준이 달라져 동일한 결과를 재현할 수 없으며, 재결제가 필요합니다.<br>
-        <strong style="color:var(--g2);">지금 화면을 캡처하거나 스크롤하여 저장해두시길 권장합니다.</strong></span>
-      </div>
       <div class="rblock">
         <div class="rblock-eye">프리미엄 풀이 · 전체 공개</div>
         <div class="rblock-title">성공운 · 재산 흐름 · 대운표 · 올해의 운세</div>
@@ -1164,6 +1169,20 @@ body.has-results{padding-bottom:64px;}
 </div>
 
 <div class="toast" id="toast">전체 풀이가 공개되었습니다</div>
+
+<!-- 결제완료 안내 모달 -->
+<div class="unlock-modal-bg" id="unlock-modal-bg">
+  <div class="unlock-modal">
+    <div class="unlock-modal-icon">🔓</div>
+    <div class="unlock-modal-title">봉인이 해제되었습니다</div>
+    <div class="unlock-modal-body">
+      본 사주 풀이는 <strong>열람 시점의 날짜·시각·생년월일</strong>을 실시간으로 대입하여 생성됩니다.<br><br>
+      페이지를 <strong>새로고침하면 동일한 결과를 재현할 수 없으며</strong>, 재결제가 필요합니다.<br><br>
+      📸 지금 바로 <strong>화면을 캡처하거나 스크롤하며 저장</strong>해두시길 권장합니다.
+    </div>
+    <button class="unlock-modal-confirm" onclick="document.getElementById('unlock-modal-bg').classList.remove('show');setTimeout(()=>{const t=document.getElementById('block-invest');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},200);">확인했습니다</button>
+  </div>
+</div>
 <div class="scroll-nudge" id="scroll-nudge">
   🔒 잠긴 내용이 <strong style="color:var(--g2);margin:0 2px;" id="nudge-count">8</strong>개 남아있습니다
   <span class="scroll-nudge-close" onclick="document.getElementById('scroll-nudge').classList.remove('show')">✕</span>
@@ -2466,15 +2485,8 @@ function unlock() {
   if (cta) cta.classList.remove('visible');
   if (ctaTimerInterval) clearInterval(ctaTimerInterval);
 
-  const toast = document.getElementById('toast');
-  if (toast) {
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }
-  setTimeout(() => {
-    const target = document.getElementById('block-invest');
-    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
-  }, 400);
+  const modal = document.getElementById('unlock-modal-bg');
+  if (modal) modal.classList.add('show');
 
   renderReviewForm();
 }
