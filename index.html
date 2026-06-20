@@ -2431,83 +2431,48 @@ function readFortune() {
   }, 80);
   startCtaTimer();
   document.body.classList.add('has-results');
-
-  // 이전 결제 상태 복원 — 결과 렌더 완료 후 실행
-  _restoreUnlockState();
 }
 
 /* ── 잠금 해제 ── */
-function _applyUnlock(showToast) {
+function unlock() {
+  if (unlocked) return;
   unlocked = true;
 
-  // 요소별 블러 해제
   document.querySelectorAll('.el-blur').forEach(el => el.classList.remove('el-blur'));
-  // 얼굴 사진 블러 해제 + 잠금 뱃지 제거
   document.querySelectorAll('.pw-hide-img').forEach(img => img.classList.remove('blurred'));
   document.querySelectorAll('.fate-photo-lock').forEach(el => el.remove());
-  // 게이지 수치 블러 해제
   document.querySelectorAll('.pw-hide').forEach(el => el.classList.remove('el-blur','pw-hide'));
-
-  // 인라인 잠금 패널 숨김
   document.querySelectorAll('.el-lock').forEach(el => el.style.display = 'none');
 
-  // 잠긴 확장 섹션 공개
   const careerEl = document.getElementById('career-routine-section');
   if (careerEl) careerEl.classList.remove('hidden');
 
-  // 클라이맥스 티저 숨김
   const bc = document.getElementById('block-climax');
   if (bc) bc.style.display = 'none';
 
-  // nudge 숨김
   const nudge = document.getElementById('scroll-nudge');
   if (nudge) nudge.classList.remove('show');
 
-  // 구매 패널 숨김, 성공 블록 공개
   const pp = document.getElementById('purchase-panel');
   if (pp) pp.classList.add('hidden');
   const bs = document.getElementById('block-success');
   if (bs) bs.style.display = 'block';
 
-  // 고정 CTA 숨김
   const cta = document.getElementById('fixed-cta');
   if (cta) cta.classList.remove('visible');
   if (ctaTimerInterval) clearInterval(ctaTimerInterval);
 
-  if (showToast) {
-    const toast = document.getElementById('toast');
-    if (toast) {
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3000);
-    }
-    setTimeout(() => {
-      const target = document.getElementById('block-invest');
-      if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
-    }, 400);
+  const toast = document.getElementById('toast');
+  if (toast) {
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
   }
+  setTimeout(() => {
+    const target = document.getElementById('block-invest');
+    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 400);
 
-  // 리뷰 폼 렌더
   renderReviewForm();
-}
-
-function unlock() {
-  if (unlocked) return;
-
-  // 결제 세션 키: 오늘 날짜 기반 — 당일 결제 유지, 다음날 자동 만료
-  const today = new Date().toISOString().slice(0, 10);
-  try { localStorage.setItem('gp_unlocked', today); } catch(e) {}
-
-  _applyUnlock(true);
-}
-
-// 페이지 로드 시 이전 결제 상태 복원
-function _restoreUnlockState() {
-  const today = new Date().toISOString().slice(0, 10);
-  let saved = null;
-  try { saved = localStorage.getItem('gp_unlocked'); } catch(e) {}
-  if (saved === today) {
-    _applyUnlock(false);
-  }
 }
 
 const firebaseConfig = {
@@ -2546,6 +2511,7 @@ function _incrementAndWatchVisitors() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  try { localStorage.removeItem('gp_unlocked'); } catch(e) {}
   _renderReviewList(_DEMO_REVIEWS);
   _auth.onAuthStateChanged(user => {
     _authUser = user;
