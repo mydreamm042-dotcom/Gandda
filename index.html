@@ -2106,26 +2106,8 @@ function startCtaTimer() {
   tick();
   ctaTimerInterval = setInterval(tick, 1000);
 
-  // 시간 기반 열람자 수 — 같은 시간대 모든 사용자에게 동일한 숫자
-  const el = document.getElementById('pw-viewer-count');
-  if (el) {
-    function calcViewerCount() {
-      const now = new Date();
-      const h = now.getHours();
-      const m = now.getMinutes();
-      // 시간대별 기준값 (새벽 낮고 저녁 높음)
-      const hourBase = [820,640,510,430,390,420,580,860,1240,1680,2150,2640,3020,3310,3580,3790,3940,4080,4160,4210,4100,3870,3520,3080];
-      const base = hourBase[h];
-      const next = hourBase[(h+1) % 24];
-      // 분 단위로 선형 보간 + 1분에 2~5명씩 증가하는 느낌
-      const count = Math.round(base + (next - base) * (m / 60));
-      return count;
-    }
-    el.textContent = calcViewerCount().toLocaleString();
-    setInterval(() => {
-      el.textContent = calcViewerCount().toLocaleString();
-    }, 60000);
-  }
+  // 실시간 방문자 카운터 (Firestore)
+  _incrementAndWatchVisitors();
 
   // 스크롤 60% 트리거 → nudge 표시
   let nudgeShown = false;
@@ -2431,6 +2413,27 @@ const _auth = firebase.auth();
 const _db   = firebase.firestore();
 
 let _authUser = null;
+
+/* ══ 실시간 방문자 카운터 ══ */
+function _incrementAndWatchVisitors() {
+  const ref = _db.collection('meta').doc('visitors');
+  const todayKey = new Date().toISOString().slice(0, 10); // "2026-06-20"
+
+  // 오늘 날짜 카운터 +1 (방문할 때마다)
+  ref.set(
+    { [todayKey]: firebase.firestore.FieldValue.increment(1) },
+    { merge: true }
+  ).catch(() => {});
+
+  // 실시간 구독 → 오늘 카운터 표시
+  ref.onSnapshot(snap => {
+    const el = document.getElementById('pw-viewer-count');
+    if (!el) return;
+    const data = snap.data() || {};
+    const count = data[todayKey] || 0;
+    el.textContent = count.toLocaleString();
+  }, () => {});
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   _renderReviewList(_DEMO_REVIEWS);
