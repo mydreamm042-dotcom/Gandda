@@ -2431,6 +2431,9 @@ function readFortune() {
   }, 80);
   startCtaTimer();
   document.body.classList.add('has-results');
+
+  // 이전 결제 상태 복원 — 결과 렌더 완료 후 실행
+  _restoreUnlockState();
 }
 
 /* ── 잠금 해제 ── */
@@ -2544,7 +2547,6 @@ function _incrementAndWatchVisitors() {
 
 document.addEventListener('DOMContentLoaded', () => {
   _renderReviewList(_DEMO_REVIEWS);
-  _restoreUnlockState();
   _auth.onAuthStateChanged(user => {
     _authUser = user;
     updateAuthUI();
