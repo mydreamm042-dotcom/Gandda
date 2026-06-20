@@ -1004,9 +1004,11 @@ body.has-results{padding-bottom:64px;}
 
     <!-- ⑥ 잠긴 풀이 (구매 후 공개) -->
     <div id="block-success" style="display:none;">
-      <div style="text-align:center;margin:1rem 0 1.5rem;font-size:12px;color:#A08060;letter-spacing:1px;line-height:1.9;opacity:.8;">
-        🔓 오늘 열람이 허용된 콘텐츠입니다.<br>
-        <span style="font-size:11px;opacity:.7;">자정(00:00) 이후 새로고침 시 재결제가 필요합니다.</span>
+      <div style="background:rgba(42,31,14,.7);border:1px solid rgba(200,150,12,.25);border-radius:5px;padding:1.1rem 1.3rem;margin:1rem 0 1.8rem;font-size:13px;color:#A08060;line-height:2.1;letter-spacing:.3px;">
+        🔓 <strong style="color:var(--g2);">봉인이 해제되었습니다.</strong><br>
+        <span style="font-size:12px;opacity:.85;">본 풀이는 <strong style="color:var(--g3);">열람 시점의 날짜·시각·생년월일을 실시간으로 대입</strong>하여 생성됩니다.<br>
+        페이지를 새로고침하면 시간 기준이 달라져 동일한 결과를 재현할 수 없으며, 재결제가 필요합니다.<br>
+        <strong style="color:var(--g2);">지금 화면을 캡처하거나 스크롤하여 저장해두시길 권장합니다.</strong></span>
       </div>
       <div class="rblock">
         <div class="rblock-eye">프리미엄 풀이 · 전체 공개</div>
@@ -2027,7 +2029,7 @@ function renderFateExtra(pillars, h) {
     <div class="match-card reveal"><div class="match-label">이상적인 인연</div><div class="match-body el-blur pw-hide">${md.ideal}</div></div>
     <div class="match-card reveal"><div class="match-label">조심해야 할 인연</div><div class="match-body el-blur pw-hide">${md.caution}</div></div>
     <div class="divider" style="margin:1.2rem 0 .9rem;">인연을 당기는 나만의 행동 전략</div>
-    <ul class="fate-action-list reveal">${d.actions.map((a,i)=>`<li${i>0?' class="el-blur pw-hide"':''}>${a}</li>`).join('')}</ul>
+    <ul class="fate-action-list reveal">${d.actions.map(a=>`<li class="el-blur pw-hide">${a}</li>`).join('')}</ul>
     <div class="inline-lock el-lock">
       <div class="inline-lock-head"><svg viewBox="0 0 24 24" fill="none" stroke="#C8960C" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>잠긴 인연 분석 · 열람 후 공개</div>
       <ul class="inline-lock-list">
@@ -2091,9 +2093,9 @@ function renderFatePartner(pillars, gender, h) {
   const partnerHeight = heightRange[0] + ((h >>> 4) % (heightRange[1] - heightRange[0] + 1));
 
   // 배지: 첫 번째는 보이고 나머지는 블러
-  function badgeLine(arr, cls) {
+  function badgeLine(arr, cls, blurAll) {
     return arr.map((t, i) =>
-      `<div class="fate-badge ${cls}${i > 0 ? ' el-blur pw-hide' : ''}">${t}</div>`
+      `<div class="fate-badge ${cls}${(blurAll || i > 0) ? ' el-blur pw-hide' : ''}">${t}</div>`
     ).join('');
   }
 
@@ -2114,7 +2116,7 @@ function renderFatePartner(pillars, gender, h) {
       <div class="fate-info">
         <div class="fate-category">
           <div class="fate-category-label">직업</div>
-          <div class="fate-badge-row">${badgeLine(d.job,'job')}</div>
+          <div class="fate-badge-row">${badgeLine(d.job,'job', true)}</div>
         </div>
         <div class="fate-category">
           <div class="fate-category-label">외모</div>
@@ -2122,7 +2124,7 @@ function renderFatePartner(pillars, gender, h) {
         </div>
         <div class="fate-category">
           <div class="fate-category-label">성격</div>
-          <div class="fate-badge-row">${badgeLine(d.pers,'pers')}</div>
+          <div class="fate-badge-row">${badgeLine(d.pers,'pers', true)}</div>
         </div>
         <div class="fate-category">
           <div class="fate-category-label">특징</div>
