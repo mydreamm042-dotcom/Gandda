@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>엄선비 황금돼지 사주 — 재물운·금전운·성공운</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -250,7 +250,6 @@ select option{background:#2A1F0E;}
 /* ── 직업 카드 그리드 ── */
 .job-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:1.4rem 0;}
 .job-card{background:rgba(26,18,8,.6);border:1px solid rgba(200,150,12,.25);border-radius:4px;padding:1.1rem 1.2rem;}
-.job-card-title{font-size:12px;letter-spacing:2px;color:var(--g);margin-bottom:.5rem;}
 .job-card-body{font-size:15px;color:var(--i2);line-height:2.1;word-break:keep-all;}
 
 /* ── 인연 카드 ── */
@@ -334,8 +333,6 @@ select option{background:#2A1F0E;}
 .el-blur{filter:blur(5px)!important;user-select:none;pointer-events:none;transition:filter .55s;}
 
 /* ── 페이드아웃 + 블러 콤보 ── */
-.blur-fade-wrap{position:relative;overflow:hidden;border-radius:8px;}
-.blur-fade-wrap .el-blur{-webkit-mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);mask-image:linear-gradient(to bottom,black 0%,black 40%,transparent 90%);filter:blur(7px)!important;}
 
 /* ── 인라인 잠금 패널 ── */
 .inline-lock{background:linear-gradient(135deg,#2A1F0E 0%,#1A1208 100%);border:1px solid rgba(200,150,12,.3);border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0 1.4rem;box-shadow:0 4px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(200,150,12,.12);}
@@ -363,7 +360,6 @@ select option{background:#2A1F0E;}
 .pw-social{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--i3);letter-spacing:1px;margin-bottom:.9rem;}
 .pw-social-dot{width:6px;height:6px;background:#4CAF50;border-radius:50%;animation:pulse-dot 1.8s ease-in-out infinite;}
 @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
-.pw-guarantee{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--i3);margin-top:.7rem;letter-spacing:.5px;}
 
 /* ── 스크롤 urgency 팝업 ── */
 .scroll-nudge{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);z-index:8500;background:linear-gradient(135deg,#2A1F0E,#1A1208);border:1px solid rgba(200,150,12,.5);border-radius:24px;padding:.65rem 1.4rem;display:flex;align-items:center;gap:.6rem;font-size:13px;color:var(--g2);letter-spacing:.5px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.6);}
@@ -541,7 +537,6 @@ body.has-results{padding-bottom:64px;}
   /* 타이밍 캘린더 */
   .timing-cal{gap:2px;}
   .timing-month{padding:4px 2px;}
-  .timing-month-label{font-size:8px;}
 
   /* 잠금 패널 */
   .inline-lock{padding:1rem 1.1rem;}
@@ -637,7 +632,6 @@ body.has-results{padding-bottom:64px;}
 .review-need-login{text-align:center;font-size:13px;color:var(--i3);letter-spacing:1px;padding:1.2rem;border:1px dashed rgba(200,150,12,.2);border-radius:4px;}
 .review-need-login a{color:var(--g2);cursor:pointer;text-decoration:underline;}
 
-.reviews-list-wrap{padding:2.5rem 0 1rem;overflow:hidden;}
 .reviews-list-title{text-align:center;font-size:13px;letter-spacing:4px;color:var(--g);margin-bottom:.6rem;opacity:.85;}
 .reviews-avg{text-align:center;margin-bottom:1.4rem;}
 .reviews-avg-stars{font-size:22px;color:var(--g2);letter-spacing:3px;}
@@ -657,7 +651,7 @@ body.has-results{padding-bottom:64px;}
 <body>
 
 <!-- 우상단 인증 버튼 -->
-<div class="auth-corner" id="auth-corner">
+<div class="auth-corner">
   <span class="auth-user-name" id="auth-user-name" style="display:none"></span>
   <button class="auth-corner-btn" id="auth-corner-btn" onclick="handleAuthClick()">로그인</button>
 </div>
@@ -755,7 +749,7 @@ body.has-results{padding-bottom:64px;}
         </div>
       </div>
       <div class="step-nav">
-        <button class="nav-next" style="flex:1" onclick="goStep(2)"><span>다음으로 →</span></button>
+        <button class="nav-next" onclick="goStep(2)"><span>다음으로 →</span></button>
       </div>
     </div>
 
@@ -1069,10 +1063,10 @@ body.has-results{padding-bottom:64px;}
 </div><!-- /wrap -->
 
 <!-- ══ 사업자 정보 / 이용약관 / 환불정책 ══ -->
-<div id="legal-sections" style="background:#100A03;border-top:1px solid rgba(200,150,12,.15);padding:3rem 1.25rem 2rem;font-family:'Nanum Myeongjo','Noto Serif KR',serif;color:#8B7355;font-size:13px;line-height:2.2;max-width:720px;margin:0 auto;">
+<div style="background:#100A03;border-top:1px solid rgba(200,150,12,.15);padding:3rem 1.25rem 2rem;font-family:'Nanum Myeongjo','Noto Serif KR',serif;color:#8B7355;font-size:13px;line-height:2.2;max-width:720px;margin:0 auto;">
 
   <!-- 사업자 정보 -->
-  <div id="business-info" style="margin-bottom:2.5rem;">
+  <div style="margin-bottom:2.5rem;">
     <div style="font-size:11px;letter-spacing:4px;color:#C8960C;margin-bottom:1rem;opacity:.8;">사업자 정보</div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;color:#8B7355;">
       <tr><td style="padding:5px 0;width:110px;color:#6B5535;letter-spacing:1px;">상호명</td><td style="padding:5px 0;">엔젤벨</td></tr>
@@ -1088,7 +1082,7 @@ body.has-results{padding-bottom:64px;}
   <div style="width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,150,12,.2),transparent);margin-bottom:2.5rem;"></div>
 
   <!-- 이용약관 -->
-  <div id="terms-of-service" style="margin-bottom:2.5rem;">
+  <div style="margin-bottom:2.5rem;">
     <div style="font-size:11px;letter-spacing:4px;color:#C8960C;margin-bottom:1rem;opacity:.8;">이용약관</div>
 
     <div style="font-size:13px;font-weight:700;color:#A08060;margin:1rem 0 .4rem;letter-spacing:1px;">제1조 (목적)</div>
@@ -1121,7 +1115,7 @@ body.has-results{padding-bottom:64px;}
   <div style="width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,150,12,.2),transparent);margin-bottom:2.5rem;"></div>
 
   <!-- 환불 정책 -->
-  <div id="refund-policy" style="margin-bottom:2.5rem;">
+  <div style="margin-bottom:2.5rem;">
     <div style="font-size:11px;letter-spacing:4px;color:#C8960C;margin-bottom:1rem;opacity:.8;">환불 및 취소 정책</div>
 
     <div style="font-size:13px;font-weight:700;color:#A08060;margin:1rem 0 .4rem;letter-spacing:1px;">환불 불가 원칙</div>
@@ -1205,7 +1199,6 @@ document.addEventListener('DOMContentLoaded', bindReveal);
 /* ══ 사주 기초 데이터 ══ */
 const CG_SHORT = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 const CG_NAME  = ['갑','을','병','정','무','기','경','신','임','계'];
-const JIJI     = ['자(子)','축(丑)','인(寅)','묘(卯)','진(辰)','사(巳)','오(午)','미(未)','신(申)','유(酉)','술(戌)','해(亥)'];
 const JJ_SHORT = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 const JJ_NAME  = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
 const ZODIAC   = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
@@ -1313,14 +1306,12 @@ const MATCH_BY_CG = {
 };
 
 /* ── 텍스트 생성 헬퍼 ── */
-function makeLine(text, cls='pig-line') {
+function makeBlock(text, cls='pig-line') {
   return `<div class="${cls} reveal">${text}</div>`;
 }
-function makeQuote(text) {
-  return `<div class="pig-quote reveal">${text}</div>`;
-}
-function makeVoice(text) {
-  return `<div class="pig-voice reveal">${text}</div>`;
+function makeLine(text, cls='pig-line') { return makeBlock(text, cls); }
+function makeQuote(text) { return makeBlock(text, 'pig-quote'); }
+function makeVoice(text) { return makeBlock(text, 'pig-voice'); }
 }
 
 const CG_PERSONALITY_FULL = {
@@ -2081,7 +2072,6 @@ function renderCrisis(pillars) {
   }
   document.getElementById('crisis-list').innerHTML =
     CRISIS_BY_CG[cg].map((c, i) => {
-      const isBlurred = i >= 0;
       const meta = CRISIS_META_BY_CG[cg][i];
       const extMeta = `<div class="crisis-item-ext">
         <div class="crisis-ext-tag"><span class="crisis-ext-label">시기</span><span class="crisis-ext-val">${meta[0]}</span></div>
@@ -2242,7 +2232,6 @@ function startCtaTimer() {
 /* ── 유틸 ── */
 let unlocked = false;
 function hash(str) { let h=0; for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))>>>0; return h; }
-function pick(arr, h, shift) { return arr[((h>>shift)>>>0)%arr.length]; }
 
 /* ── 멀티스텝 폼 ── */
 let currentStep = 1;
@@ -2390,7 +2379,7 @@ function readFortune() {
   document.getElementById('fc-general').textContent = genGeneralText(pillars, fiveCnt);
   document.getElementById('fc-warn').textContent    = genWarnText(pillars, fiveCnt);
   document.getElementById('fc-year').textContent    = genYearText(pillars, fiveCnt);
-  document.getElementById('lucky-txt').textContent  = pick(LUCKY_TEXTS, h, 11);
+  document.getElementById('lucky-txt').textContent  = LUCKY_TEXTS[((h>>11)>>>0) % LUCKY_TEXTS.length];
 
   /* 새 섹션 렌더 */
   renderSingang(pillars, fiveCnt);
@@ -2528,7 +2517,6 @@ function _incrementAndWatchVisitors() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  try { localStorage.removeItem('gp_unlocked'); } catch(e) {}
   _renderReviewList(_DEMO_REVIEWS);
   _auth.onAuthStateChanged(user => {
     _authUser = user;
