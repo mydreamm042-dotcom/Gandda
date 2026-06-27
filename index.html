@@ -2757,11 +2757,20 @@ async function loginWith() {
 function renderReviewForm() {
   const area = document.getElementById('review-form-area');
   if (!area) return;
+  const ctaBlock = `<div style="background:rgba(200,150,12,.08);border:1px solid rgba(200,150,12,.25);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:1.4rem;text-align:center;">
+    <div style="font-size:15px;font-weight:700;color:var(--g2);letter-spacing:2px;margin-bottom:.6rem;">열람 후 황금돼지에게 제물을 올려보세요</div>
+    <div style="font-size:13px;color:var(--i3);letter-spacing:1px;margin-bottom:1rem;">황금돼지의 기운이 당신 곁에 머뭅니다</div>
+    <div style="font-size:13px;color:#A08060;line-height:2;">
+      <div style="color:#C8960C;font-weight:900;letter-spacing:2px;">카카오뱅크</div>
+      <div style="color:#E8D080;font-size:16px;font-weight:900;letter-spacing:3px;">[계좌번호]</div>
+      <div style="color:#8B7355;font-size:12px;">예금주 · 황금돼지 사주</div>
+    </div>
+  </div>`;
   if (!_authUser) {
-    area.innerHTML = `<div class="review-need-login">리뷰를 남기려면 <a onclick="document.getElementById('auth-modal-bg').classList.add('show')">로그인</a>이 필요합니다.</div>`;
+    area.innerHTML = ctaBlock + `<div class="review-need-login">리뷰를 남기려면 <a onclick="document.getElementById('auth-modal-bg').classList.add('show')">로그인</a>이 필요합니다.</div>`;
     return;
   }
-  area.innerHTML = `
+  area.innerHTML = ctaBlock + `
     <div class="review-form-card">
       <div class="review-form-title">별점 & 한마디</div>
       <div class="star-row" id="star-row">
